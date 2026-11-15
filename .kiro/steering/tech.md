@@ -34,6 +34,9 @@
 - Strict mode
 - No "any" unless written reason next to it
 
+## Language rules
+- Code comments, commit messages and all files in the repository are written in English.
+
 ## Command rules
 Commands must all pass before task reported done:
 - `npm run dev`
