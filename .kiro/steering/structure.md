@@ -1,7 +1,12 @@
 # Ghost Tasks - Architecture Steering
 
 ## Four layers
-Layer may only import from layers below it.
+Import rules:
+- src/domain/ imports nothing outside src/domain/.
+- src/storage/ imports the domain only through src/domain/index.ts.
+- src/state/ may import src/domain/index.ts and src/storage/index.ts.
+- src/ui/ may import src/state/ and src/domain/index.ts.
+- Test files may also import src/domain/test-arbitraries.ts.
 
 1. **src/ui/** - React components
    - Display state and emit user intent
