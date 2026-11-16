@@ -45,7 +45,7 @@ import type {
 } from './index.ts'
 // Not in the barrel by design: calendar helpers for generated dates.
 import { formatLocalDate, parseLocalDate } from './calendar.ts'
-// Not in the barrel by design: code point counting for Property 8 checks.
+// Code point counting for Property 8 checks. Also exported by the barrel since GT-04; imported directly like the other helpers above.
 import { codePointLength } from './validation.ts'
 
 // ---------------------------------------------------------------------------

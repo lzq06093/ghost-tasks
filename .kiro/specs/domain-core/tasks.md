@@ -161,7 +161,7 @@ Rules that apply to every task:
     - _Requirements: 2.2, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 13.1_
     - _Properties: P2, P14_
 
-- [~] 5. Checkpoint: foundation modules
+- [x] 5. Checkpoint: foundation modules
   - Run `npx tsc -p tsconfig.app.json` and `npx vitest run src/domain` and show the real output. Ensure all tests pass, ask the user if questions arise.
 
 - [x] 6. Day history
@@ -239,7 +239,7 @@ Rules that apply to every task:
     - _Requirements: 10.5, 10.6, 13.1_
     - _Properties: P7_
 
-- [~] 9. Checkpoint: history, settlement and streak
+- [x] 9. Checkpoint: history, settlement and streak
   - Run `npx tsc -p tsconfig.app.json` and `npx vitest run src/domain` and show the real output. Ensure all tests pass, ask the user if questions arise.
 
 - [x] 10. Task operations
@@ -356,7 +356,7 @@ Rules that apply to every task:
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 11.2_
     - _Properties: P9_
 
-- [~] 12. Checkpoint: all domain tests
+- [x] 12. Checkpoint: all domain tests
   - Run `npx tsc -p tsconfig.app.json` and `npx vitest run src/domain` and show the real output. Ensure all tests pass, ask the user if questions arise.
 
 - [x] 13. Public barrel and Source_Scan_Test
@@ -378,7 +378,7 @@ Rules that apply to every task:
     - _Requirements: 12.2, 12.4, 12.5, 13.3_
     - _Properties: none_
 
-- [ ] 14. Final verification and commit
+- [x] 14. Final verification and commit
   - [x] 14.1 Run the full verification commands
     - Run `npm test`, `npm run build` and `npm run lint` and show the real output of all three
     - If any command fails, fix the cause inside `src/domain/` and rerun all three; report done only when all three pass
@@ -386,7 +386,7 @@ Rules that apply to every task:
     - _Requirements: 13.4_
     - _Properties: P1 to P15 (full suite)_
 
-  - [-] 14.2 Make the single local commit
+  - [x] 14.2 Make the single local commit
     - Run `git status` and show the output; confirm `.kiro/steering/tech.md` has the uncommitted steering change and report it if not
     - Stage by name only (no `git add -A`, no `git add .`): every `src/domain/*.ts` file created in this plan (14 modules including `index.ts` and `test-arbitraries.ts`, plus the 16 test files listed in the design), `.kiro/specs/domain-core/.config.kiro`, `.kiro/specs/domain-core/requirements.md`, `.kiro/specs/domain-core/design.md`, `.kiro/specs/domain-core/tasks.md` and `.kiro/steering/tech.md`
     - Run `git commit -m "GT-03: add domain core with property tests"`, then `git log -1 --stat` and `git status`, and show the real output

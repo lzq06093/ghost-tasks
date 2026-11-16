@@ -1,0 +1,730 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Export `codePointLength` from the domain barrel and update the `test-arbitraries.ts` comment": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763638739
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763652223
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763724469
+      }
+    ],
+    "1.2 Check the import rules in `.kiro/steering/structure.md` without editing it": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763638772
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763653041
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763725496
+      }
+    ],
+    "2.1 Create `src/storage/types.ts` and `src/storage/keys.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763638801
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763653915
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763726308
+      }
+    ],
+    "2.2 Create `src/storage/json.ts` and start `src/storage/validate.ts` with `isPlainObject`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763638831
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763731472
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763843420
+      }
+    ],
+    "3.1 Implement `validateStoredState` in `src/storage/validate.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763638860
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763851823
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763998648
+      }
+    ],
+    "3.2 Write unit tests in `src/storage/validate.test.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763638887
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763999346
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794764181340
+      }
+    ],
+    "4.1 Create `src/storage/fake-storage.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763638913
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763732116
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763843509
+      }
+    ],
+    "5. Checkpoint: Validator and Fake_Storage": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763638945
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794764186433
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794764224033
+      }
+    ],
+    "6.1 Create `src/storage/save.ts` with `isQuotaError`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763638975
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794764235177
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794764318935
+      }
+    ],
+    "6.2 Write `isQuotaError` unit tests in `src/storage/save.test.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639011
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794764325757
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795701352
+      }
+    ],
+    "7.1 Create `src/storage/load.ts` with `isUnsupportedVersionValue` and `findBackupKey`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639035
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794764235846
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794764319963
+      }
+    ],
+    "7.2 Write unit tests for the helpers in `src/storage/load.test.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639063
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794764326787
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795702541
+      }
+    ],
+    "8.1 Create `src/storage/browser-storage.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639094
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794764236601
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794764320860
+      }
+    ],
+    "8.2 Write unit tests in `src/storage/browser-storage.test.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639120
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794764327612
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795703289
+      }
+    ],
+    "9.1 Implement `load` and `recover` in `src/storage/load.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639148
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795708665
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795824285
+      }
+    ],
+    "9.2 Add `load` unit tests to `src/storage/load.test.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639176
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795829929
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795974174
+      }
+    ],
+    "10.1 Implement `save` and `checkedText` in `src/storage/save.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639203
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795709545
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795824973
+      }
+    ],
+    "10.2 Add `save` unit tests to `src/storage/save.test.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639229
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795831128
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795974494
+      }
+    ],
+    "11.1 Create `src/storage/index.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639260
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795831789
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795975294
+      }
+    ],
+    "11.2 Add barrel, round-trip and `-0` unit tests to `src/storage/load.test.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639303
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795980619
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796061051
+      }
+    ],
+    "11.3 Add the jsdom localStorage tests to `src/storage/browser-storage.test.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639329
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795981566
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796062023
+      }
+    ],
+    "12. Checkpoint: storage modules and unit tests": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639361
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796067252
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796100586
+      }
+    ],
+    "13.1 Property 1 (S1): save then load round trip": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639388
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796117128
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796222982
+      }
+    ],
+    "13.2 Property 2 (S2): Validator agrees with appStateViolations": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639417
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796223961
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796615610
+      }
+    ],
+    "13.3 Property 5: the Validator is total and does not modify its input": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639447
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796615760
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796721967
+      }
+    ],
+    "13.4 Property 6: problems name paths and never contain stored text": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639474
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796723017
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796935885
+      }
+    ],
+    "13.5 Property 7: version classification": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639504
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796936835
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794797111543
+      }
+    ],
+    "13.6 Property 8: the backup goes to the first free candidate": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639533
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794797117121
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794797211493
+      }
+    ],
+    "13.7 Property 9: load results are consistent and calls are disciplined": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639565
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794797216574
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794797496196
+      }
+    ],
+    "13.8 Property 3 (S3): no silent loss of stored text": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639592
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794797501165
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794797626432
+      }
+    ],
+    "13.9 Property 10: save writes valid text or nothing": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639620
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794797632297
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794797842216
+      }
+    ],
+    "13.10 Property 11: save classifies write failures": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639667
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794797847454
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794798003818
+      }
+    ],
+    "13.11 Property 4 (S4): load and save never throw": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639695
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794798009103
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794798220500
+      }
+    ],
+    "14. Checkpoint: property tests": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639723
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794798226383
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794798266797
+      }
+    ],
+    "15.1 Write the Storage_Scan_Test in `src/storage/storage-scan.test.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639747
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794798267999
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794798407083
+      }
+    ],
+    "16. Checkpoint: complete storage layer": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639776
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794798412595
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794798445309
+      }
+    ],
+    "17.1 Run the full verification commands": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639803
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794798450870
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794801425586
+      }
+    ],
+    "17.2 Make the single local commit": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763639831
+      },
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794801430827
+      }
+    ],
+    "1. Domain barrel export and steering check": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763725524
+      }
+    ],
+    "2. Storage foundations": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763843456
+      }
+    ],
+    "4. Fake storage": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794763843535
+      }
+    ],
+    "3. Validator": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794764181378
+      }
+    ],
+    "6. Quota detection": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795701405
+      }
+    ],
+    "7. Backup-key search and version check": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795702580
+      }
+    ],
+    "8. Browser storage access": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795703323
+      }
+    ],
+    "9. Load": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795974232
+      }
+    ],
+    "10. Save": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794795974529
+      }
+    ],
+    "11. Public barrel and cross-module unit tests": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794796062056
+      }
+    ],
+    "13. Property tests in `src/storage/storage.property.test.ts`": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794798220542
+      }
+    ],
+    "15. Storage scan test": [
+      {
+        "executionId": "936b3f34-49f2-4ac7-b4f0-db2d159595f0",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794798407138
+      }
+    ]
+  }
+}
