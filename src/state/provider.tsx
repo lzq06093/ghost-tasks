@@ -3,7 +3,13 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
 import type { JSX, ReactNode } from 'react'
-import { computeStreak, createInitialState, deriveGhosts, localDate } from '../domain/index.ts'
+import {
+  computeStreak,
+  createInitialState,
+  deriveGhosts,
+  localDate,
+  parseInstant,
+} from '../domain/index.ts'
 import type { AppState, NewTaskInput, TaskId, TaskPatch } from '../domain/index.ts'
 import { load, save } from '../storage/index.ts'
 import type { LoadResult, SaveResult, StorageLike } from '../storage/index.ts'
@@ -36,6 +42,8 @@ export function StateProvider({
   const [loadResult, setLoadResult] = useState<LoadResult | null>(null)
   const [saveResult, setSaveResult] = useState<SaveResult | null>(null)
   const [demoOffsetMs, setDemoOffsetMs] = useState(0)
+  // DEMO-ONLY (GT-06 D1): Demo_Mode flag, true once the demo panel opens (D3).
+  const [demoMode, setDemoMode] = useState(false)
 
   const started = useRef(false)
   const stateRef = useRef(state)
@@ -135,6 +143,30 @@ export function StateProvider({
     apply({ type: 'loaded', result, now })
   }, [refresh, storage, apply])
 
+  // DEMO-ONLY (GT-06 D1): stable and idempotent (D3).
+  const enableDemoMode = useCallback((): void => setDemoMode(true), [])
+
+  // DEMO-ONLY (GT-06 D1): Backdated_Add (9.4, 9.5, D12). A past dueAt is added
+  // with now = dueAt, so domain rule D5 still holds, then settled at App_Now.
+  const addTaskBackdated = useCallback(
+    (input: Omit<NewTaskInput, 'id'>): boolean => {
+      const now = appNowRef.current
+      if (input.dueAt.endsWith('Z')) return false // state D3
+      const dueMs = parseInstant(input.dueAt)
+      const nowMs = parseInstant(now)
+      if (dueMs === null || nowMs === null) return false
+      if (dueMs >= nowMs) return addTask(input) // 9.5
+      const ok = apply({
+        type: 'addTask',
+        input: { ...input, id: crypto.randomUUID() },
+        now: input.dueAt,
+      })
+      if (ok) apply({ type: 'tick', now })
+      return ok
+    },
+    [apply, addTask],
+  )
+
   const ghosts = useMemo(() => deriveGhosts(state.tasks, appNow), [state, appNow])
   const streak = useMemo(() => computeStreak(state.history, localDate(appNow)), [state, appNow])
 
@@ -157,10 +189,15 @@ export function StateProvider({
             completeTask,
             advanceDemoTime,
             backToRealTime,
+            // DEMO-ONLY (GT-06 D1)
+            demoMode,
+            enableDemoMode,
+            addTaskBackdated,
           },
     [
       state, appNow, ghosts, streak, loadResult, saveResult, demoOffsetMs,
       addTask, updateTask, deleteTask, completeTask, advanceDemoTime, backToRealTime,
+      demoMode, enableDemoMode, addTaskBackdated, // DEMO-ONLY (GT-06 D1)
     ],
   )
 

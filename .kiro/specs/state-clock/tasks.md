@@ -163,7 +163,7 @@ commit.
 - [x] 8. Checkpoint: full suite
   - Run `npx tsc -p tsconfig.app.json` and `npx vitest run` and show the real output. Ensure all tests pass, including the domain and storage suites and their source scans, ask the user if questions arise.
 
-- [ ] 9. Final verification and commit
+- [x] 9. Final verification and commit
   - [x] 9.1 Run the full verification commands
     - Run, in this order, `npm test`, `npm run build` and `npm run lint`, and show the real output of each
     - Then check `npm run dev`: start it as a background process (`control_pwsh_process` with action `start`), read its output for the `Local:` URL (normally `http://localhost:5173/`), run `Invoke-WebRequest -Uri <url> -UseBasicParsing` and show that `StatusCode` is `200` and the content contains `<div id="root"></div>`; also request `<url>?debug=1` and show `StatusCode` `200`; then stop the process and show that it is stopped (for example with `list_processes`)
@@ -173,7 +173,7 @@ commit.
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
     - _Properties: P1 (full suite)_
 
-  - [-] 9.2 Make the single local commit
+  - [x] 9.2 Make the single local commit
     - Run `git status` and show the output
     - Check that every file below exists; if one is missing (for example `tasks.meta.json`), stop and report it instead of committing
     - Stage by name only (no `git add -A`, no `git add .`), exactly these 23 files from the design's Delivery section:

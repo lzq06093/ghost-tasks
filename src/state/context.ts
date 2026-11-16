@@ -35,6 +35,15 @@ export interface StateContextValue {
   completeTask(id: TaskId): boolean
   advanceDemoTime(ms: number): void
   backToRealTime(): void
+  /** DEMO-ONLY (GT-06 D1): true from the first demo panel open until reload (D3). */
+  readonly demoMode: boolean
+  /** DEMO-ONLY (GT-06 D1): sets demoMode to true; idempotent. */
+  enableDemoMode(): void
+  /**
+   * DEMO-ONLY (GT-06 D1): adds a task whose dueAt may lie before App_Now, by
+   * running addTask with now = dueAt and then tick at App_Now (D12).
+   */
+  addTaskBackdated(input: Omit<NewTaskInput, 'id'>): boolean
 }
 
 export const StateContext: Context<StateContextValue | null> =

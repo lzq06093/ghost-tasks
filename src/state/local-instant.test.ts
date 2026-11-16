@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { parseInstant } from '../domain/index.ts'
-import { localInputToInstant, toLocalInstant } from './local-instant.ts'
+import {
+  instantToLocalInput,
+  localInputToInstant,
+  nextFullHourInput,
+  toLocalInstant,
+} from './local-instant.ts'
 
 function pad(value: number): string {
   return String(value).padStart(2, '0')
@@ -73,5 +78,35 @@ describe('localInputToInstant', () => {
   const gap = findGapIn2026()
   it.skipIf(gap === null)(`gives null for a wall time in a DST gap (${gap ?? 'none in host zone'})`, () => {
     expect(localInputToInstant(gap as string)).toBeNull()
+  })
+})
+
+/** Local_Instant of a host-zone wall time (month is 1-based). */
+function localAt(year: number, month: number, day: number, hour: number, minute: number): string {
+  return toLocalInstant(new Date(year, month - 1, day, hour, minute).getTime())
+}
+
+describe('instantToLocalInput', () => {
+  it('gives the host-zone wall time of a known instant', () => {
+    expect(instantToLocalInput(localAt(2026, 10, 31, 10, 5))).toBe('2026-10-31T10:05')
+  })
+
+  it('gives null for an invalid instant', () => {
+    expect(instantToLocalInput('not a date')).toBeNull()
+  })
+})
+
+describe('nextFullHourInput', () => {
+  it('gives 16:00 at 15:20', () => {
+    expect(nextFullHourInput(localAt(2026, 11, 16, 15, 20))).toBe('2026-11-16T16:00')
+  })
+
+  it('gives 16:00 at 15:00 exactly', () => {
+    expect(nextFullHourInput(localAt(2026, 11, 16, 15, 0))).toBe('2026-11-16T16:00')
+  })
+
+  it('gives an empty string for an invalid now', () => {
+    expect(nextFullHourInput('')).toBe('')
+    expect(nextFullHourInput('2026-11-16T15:20')).toBe('')
   })
 })

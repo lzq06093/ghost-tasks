@@ -16,7 +16,7 @@ function formatAppTime(now: string): string {
 }
 
 export function DemoTimeControl(): JSX.Element | null {
-  const { now, demoOffsetMs, advanceDemoTime, backToRealTime } = useAppState()
+  const { now, demoOffsetMs, advanceDemoTime, backToRealTime, enableDemoMode } = useAppState()
   const [open, setOpen] = useState(
     () => new URLSearchParams(window.location.search).get('debug') === '1',
   )
@@ -26,12 +26,14 @@ export function DemoTimeControl(): JSX.Element | null {
 
   useEffect(() => {
     openRef.current = open
+    // DEMO-ONLY (GT-06 D1): any panel open turns Demo_Mode on until reload (D3).
+    if (open) enableDemoMode()
     // Opening by shortcut moves focus into the panel.
     if (open && focusFirst.current) {
       focusFirst.current = false
       firstButton.current?.focus()
     }
-  }, [open])
+  }, [open, enableDemoMode])
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent): void {

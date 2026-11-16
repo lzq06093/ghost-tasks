@@ -260,3 +260,63 @@ describe('StateProvider demo time (5.3, 7.3, 7.6)', () => {
     expect(ctx().state.tasks.map((task) => task.title)).toStrictEqual([soonInput.title])
   })
 })
+
+// DEMO-ONLY (GT-06 D1): Backdated_Add and Demo_Mode; delete with the demo code.
+describe('StateProvider demo-only backdated add and Demo_Mode (9.4, 9.5, D3)', () => {
+  it('a backdated add two days in the past gives one phantom ghost with createdAt === dueAt (9.4)', () => {
+    renderProvider(memoryStorage())
+    const dueAt = toLocalInstant(FAKE_MS - 2 * DAY_MS)
+
+    expect(run((value) => value.addTaskBackdated({ ...validInput, dueAt }))).toBe(true)
+
+    const tasks = ctx().state.tasks
+    expect(tasks).toHaveLength(1)
+    expect(tasks[0].id).toMatch(UUID)
+    expect(tasks[0].dueAt).toBe(dueAt)
+    expect(tasks[0].createdAt).toBe(dueAt)
+    expect(ctx().ghosts).toHaveLength(1)
+    expect(ctx().ghosts[0].kind).toBe('phantom')
+    // The earlier add `now` never rewinds settlement; it stays at App_Now.
+    expect(ctx().state.energyUpdatedAt).toBe(ctx().now)
+  })
+
+  it('a future dueAt behaves as addTask (9.5)', () => {
+    renderProvider(memoryStorage())
+
+    expect(run((value) => value.addTaskBackdated(validInput))).toBe(true)
+
+    const tasks = ctx().state.tasks
+    expect(tasks).toHaveLength(1)
+    expect(tasks[0].dueAt).toBe(validInput.dueAt)
+    expect(tasks[0].createdAt).toBe(ctx().now)
+    expect(ctx().ghosts).toHaveLength(0)
+  })
+
+  it('a dueAt ending in Z returns false and changes nothing', () => {
+    const storage = memoryStorage()
+    renderProvider(storage)
+    const state = ctx().state
+    const saves = storage.setItemCalls
+
+    const zDueAt = new Date(FAKE_MS - 2 * DAY_MS).toISOString()
+    expect(run((value) => value.addTaskBackdated({ ...validInput, dueAt: zDueAt }))).toBe(false)
+
+    expect(ctx().state).toBe(state)
+    expect(storage.setItemCalls).toBe(saves)
+  })
+
+  it('enableDemoMode sets demoMode to true and is idempotent (D3)', () => {
+    renderProvider(memoryStorage())
+    expect(ctx().demoMode).toBe(false)
+
+    act(() => {
+      ctx().enableDemoMode()
+    })
+    expect(ctx().demoMode).toBe(true)
+
+    act(() => {
+      ctx().enableDemoMode()
+    })
+    expect(ctx().demoMode).toBe(true)
+  })
+})

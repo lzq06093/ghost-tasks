@@ -1,7 +1,12 @@
 // Public entry point of the state layer. UI components import state only
 // through this module. test-support.ts is not exported (D10).
 
-export { toLocalInstant, localInputToInstant } from './local-instant.ts'
+export {
+  toLocalInstant,
+  localInputToInstant,
+  instantToLocalInput,
+  nextFullHourInput,
+} from './local-instant.ts'
 export type { ClockSource } from './clock.ts'
 export { systemClock, useClockMs, useClock } from './clock.ts'
 export type { AppAction } from './reducer.ts'
