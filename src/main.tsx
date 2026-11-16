@@ -2,9 +2,14 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { StateProvider } from './state/index.ts'
+import { DemoTimeControl } from './ui/DemoTimeControl.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <StateProvider>
+      <App />
+      <DemoTimeControl />
+    </StateProvider>
   </StrictMode>,
 )

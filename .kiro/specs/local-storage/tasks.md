@@ -341,7 +341,7 @@ Rules that apply to every task:
 - [x] 16. Checkpoint: complete storage layer
   - Run `npx tsc -p tsconfig.app.json` and `npx vitest run` and show the real output. Ensure all tests pass, including the domain Source_Scan_Test and the Storage_Scan_Test, ask the user if questions arise.
 
-- [ ] 17. Final verification and commit
+- [x] 17. Final verification and commit
   - [x] 17.1 Run the full verification commands
     - Run, in this order, `npm test`, `npm run build` and `npm run lint`, and show the real output of each
     - Then check `npm run dev` as the design describes: start it as a background process (`control_pwsh_process` with action `start`), read its output for the `Local:` URL (normally `http://localhost:5173/`), run `Invoke-WebRequest -Uri <url> -UseBasicParsing` and show that `StatusCode` is `200` and the content contains `<div id="root"></div>`, then stop the process and show that it is stopped (for example with `list_processes`)
@@ -351,7 +351,7 @@ Rules that apply to every task:
     - _Requirements: 13.1, 13.2, 13.7_
     - _Properties: P1 to P11 (full suite)_
 
-  - [-] 17.2 Make the single local commit
+  - [x] 17.2 Make the single local commit
     - Run `git status` and show the output
     - Check that every file below exists; if one is missing (for example `tasks.meta.json`), stop and report it instead of committing
     - Stage by name only (no `git add -A`, no `git add .`), exactly these 24 files:

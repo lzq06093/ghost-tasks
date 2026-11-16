@@ -30,3 +30,18 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Demo time control
+
+Ghost Tasks has a hidden control that moves the app clock forward, so a demo
+can show tasks turning into ghosts without waiting.
+
+- **Open it:** add `?debug=1` to the URL, or press Alt+Shift+T anywhere in the
+  app. Press Alt+Shift+T again, press Escape or click "Close" to hide it.
+- **+1 hour, +1 day, +3 days:** each button moves the app clock forward by that
+  amount. The steps add up, and the panel shows the current app time.
+- **Demo time badge:** while the app clock is ahead of real time, a "Demo time"
+  badge shows in the top right corner, also when the panel is closed. Nothing
+  is saved while demo time is on.
+- **Back to real time:** returns the app clock to real time and reloads the
+  last saved data, so changes made during demo time are dropped.
