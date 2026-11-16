@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Core tests on save",
+      "description": "After the agent saves a TypeScript file in src/domain/ or src/storage/, run the tests of both core layers so regressions show up immediately. Output is kept short (dot reporter).",
+      "trigger": "PostFileSave",
+      "matcher": "src[\\\\/](domain|storage)[\\\\/][^\\\\/]+\\.ts$",
+      "action": { "type": "command", "command": "npx vitest run src/domain src/storage --reporter=dot" },
+      "timeout": 120
+    }
+  ]
+}
