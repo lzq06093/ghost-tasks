@@ -1,0 +1,476 @@
+{
+  "pbtResults": {
+    "1.4 Create `src/ui/easter-egg.ts` with `src/ui/easter-egg.test.ts` and `src/ui/easter-egg.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1794979011292
+    },
+    "1.1 Create `src/ui/ghost-model.ts` (Tier table, seeds, names, exits) with `src/ui/ghost-model.test.ts` and `src/ui/ghost-model.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1794979007486
+    },
+    "1.2 Create `src/ui/flame-model.ts` with `src/ui/flame-model.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1794979008666
+    },
+    "1.3 Create `src/ui/figure-geometry.ts` with `src/ui/figure-geometry.test.ts` and `src/ui/figure-geometry.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1794979009865
+    },
+    "1.5 Add slot layout and `reconcile` to `src/ui/ghost-model.ts`, extending `src/ui/ghost-model.test.ts` and `src/ui/ghost-model.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1794979012544
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `src/ui/ghost-model.ts` (Tier table, seeds, names, exits) with `src/ui/ghost-model.test.ts` and `src/ui/ghost-model.property.test.ts`": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931130
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879938784
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794880276604
+      }
+    ],
+    "1.2 Create `src/ui/flame-model.ts` with `src/ui/flame-model.property.test.ts`": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931165
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879939989
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794880277794
+      }
+    ],
+    "1.3 Create `src/ui/figure-geometry.ts` with `src/ui/figure-geometry.test.ts` and `src/ui/figure-geometry.property.test.ts`": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931194
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879941581
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794880278991
+      }
+    ],
+    "1.4 Create `src/ui/easter-egg.ts` with `src/ui/easter-egg.test.ts` and `src/ui/easter-egg.property.test.ts`": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931225
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879942497
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794880279898
+      }
+    ],
+    "1.5 Add slot layout and `reconcile` to `src/ui/ghost-model.ts`, extending `src/ui/ghost-model.test.ts` and `src/ui/ghost-model.property.test.ts`": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931253
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794880286138
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794880775354
+      }
+    ],
+    "2. Checkpoint: pure models": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931283
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794880776024
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794880817284
+      }
+    ],
+    "3.1 Create `src/ui/GhostFigure.tsx`, `src/ui/HeadFlame.tsx`, `src/ui/GhostFace.tsx` and `src/ui/flame-loop.ts` (clock context only)": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931312
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794880816568
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794881257887
+      }
+    ],
+    "3.2 Create the dev-only Preview_Page `ghost-preview.html` and `src/preview.tsx`": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931340
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794881258042
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794881405869
+      }
+    ],
+    "4. Visual checkpoint: static ghosts": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931370
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794881406048
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794929843227
+      }
+    ],
+    "5.1 Add the animation loop and the live flame, pulse, sway and Aura motion": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931398
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794929843548
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794930904452
+      }
+    ],
+    "6. Visual checkpoint: living flame": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931428
+      },
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794930904629
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794933345824
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794962613672
+      }
+    ],
+    "7.1 Complete `src/ui/GhostFace.tsx` and add blinking to `src/ui/GhostFigure.tsx`": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931469
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794962613977
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794963315312
+      }
+    ],
+    "7.2 Create `src/ui/SceneBackdrop.tsx`, `src/ui/GraveyardScene.tsx` and `src/ui/SceneGhost.tsx`, wire them into `src/App.tsx`, and create `src/ui/GraveyardScene.test.ts`": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931497
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794963316597
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794964208534
+      }
+    ],
+    "8. Visual checkpoint: scene": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931523
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794964232522
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794964878574
+      }
+    ],
+    "9.1 Create `src/ui/CardGhost.tsx` and add the Card_Ghost, check circle and highlight to `src/ui/TaskCard.tsx`, `src/ui/TaskList.tsx` and `src/ui/classes.ts`": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931550
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794964883363
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794965436115
+      }
+    ],
+    "9.2 Add leaving ghosts, tier change, the fade exit and the Wisp and Phantom dissolves": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931577
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794965440830
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794966617348
+      }
+    ],
+    "9.3 Add the Wraith dissolve to `src/ui/GhostDissolve.tsx`": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931609
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794966622303
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794974769940
+      }
+    ],
+    "10. Visual checkpoint: dissolves": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931639
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794974774992
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794975674077
+      }
+    ],
+    "11.1 Add the easter egg to `src/ui/SceneGhost.tsx` and the card highlight to `src/App.tsx`": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931678
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794975679086
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794977630407
+      }
+    ],
+    "11.2 Add Busy_Mode and Reduced_Motion": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931711
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794977636767
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794978643066
+      }
+    ],
+    "11.3 Update `src/ui/ui-scan.test.ts`": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931742
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794978648440
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794978904423
+      }
+    ],
+    "12. Checkpoint: full suite": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931775
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794978909885
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794979047832
+      }
+    ],
+    "13.1 Run the full verification commands": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931804
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794979053472
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794979862478
+      }
+    ],
+    "13.2 Make the single local commit": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794879931833
+      },
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794980487089
+      }
+    ],
+    "1. Pure models": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794880775380
+      }
+    ],
+    "3. A static ghost of each Tier": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794881405900
+      }
+    ],
+    "5. Living head flame": [
+      {
+        "executionId": "9a0506cb-ea5d-4d9a-8c8a-030e9dea01a5",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794930904506
+      }
+    ],
+    "7. Faces and scene": [
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794964208580
+      }
+    ],
+    "9. Cards, leaving ghosts and dissolves": [
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794974769974
+      }
+    ],
+    "11. Easter egg, modes and scan rules": [
+      {
+        "executionId": "ad27a984-7095-492e-803a-f85b2347b64d",
+        "chatSessionId": "sess_c4b2392d-8d98-43cc-9843-7aa78642e5f5",
+        "timestamp": 1794978904455
+      }
+    ]
+  }
+}

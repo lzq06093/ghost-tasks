@@ -16,6 +16,8 @@ export interface TaskListProps {
   readonly onEdit: (id: TaskId, opener: HTMLElement) => void
   readonly onDelete: (id: TaskId, opener: HTMLElement) => void
   readonly onComplete: (id: TaskId) => void
+  /** Task whose card glows because its Scene_Ghost was just tapped (GT-07 8.7). */
+  readonly highlightedId?: TaskId | null
 }
 
 const CARD_LIST = 'mt-4 flex flex-col gap-3'
@@ -28,6 +30,7 @@ export function TaskList({
   onEdit,
   onDelete,
   onComplete,
+  highlightedId = null,
 }: TaskListProps): JSX.Element {
   const { open, completed } = groupTasks(tasks, now)
   const cardProps = { now, onEdit, onDelete, onComplete }
@@ -56,7 +59,7 @@ export function TaskList({
       {open.length > 0 && (
         <ul className={CARD_LIST}>
           {open.map((task) => (
-            <TaskCard key={task.id} task={task} {...cardProps} />
+            <TaskCard key={task.id} task={task} highlighted={task.id === highlightedId} {...cardProps} />
           ))}
         </ul>
       )}
@@ -68,7 +71,7 @@ export function TaskList({
           </summary>
           <ul className={CARD_LIST}>
             {completed.map((task) => (
-              <TaskCard key={task.id} task={task} {...cardProps} />
+              <TaskCard key={task.id} task={task} highlighted={task.id === highlightedId} {...cardProps} />
             ))}
           </ul>
         </details>

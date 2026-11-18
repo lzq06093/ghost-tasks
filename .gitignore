@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local design references (Chinese notes and reference drafts). Not project code; never commit.
+/design/

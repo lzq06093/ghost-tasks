@@ -1,1 +1,811 @@
 @import "tailwindcss";
+
+/* ------------------------------------------------------------------------
+   Ghost animations (GT-07 D16, D23)
+
+   Every animated ghost element carries the class gt-anim. Its delay is
+   var(--gt-delay) minus var(--gt-t): --gt-delay is the element's own seeded
+   offset, and --gt-t is the frozen animation time that the scene or preview
+   root sets together with the class gt-frozen. A paused animation then shows
+   its frame at that time.
+
+   Animation classes below this rule set animation-name, -duration,
+   -timing-function and -iteration-count as longhands, never the animation
+   shorthand, so this delay is kept.
+   ------------------------------------------------------------------------ */
+
+.gt-anim {
+  animation-delay: calc(var(--gt-delay, 0ms) - var(--gt-t, 0ms));
+}
+
+.gt-frozen,
+.gt-frozen * {
+  animation-play-state: paused;
+}
+
+/* Aura (GT-07 5.1). Lengths in px inside an SVG are figure units. */
+
+/* Four-point stars: scale and fade about their own centre, 1.6 to 2.4 s. */
+.gt-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: gt-twinkle;
+  animation-duration: var(--gt-dur, 2000ms);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes gt-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.55);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Sparks: rise 30 units from y 80 and fade over 2.2 s. */
+.gt-spark {
+  animation-name: gt-spark;
+  animation-duration: 2200ms;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes gt-spark {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+/* Orbit arc: one dash circles the lower body every 4 s. The end offset is
+   the ellipse circumference, ORBIT_LENGTH in GhostFigure.tsx. */
+.gt-orbit {
+  animation-name: gt-orbit;
+  animation-duration: 4000ms;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes gt-orbit {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -169.77px;
+  }
+}
+
+/* Graveyard_Scene (GT-07 7.2). */
+
+/* Sky stars: fade between about 70% and 25% over 2 to 4 s. */
+.gt-sky-star {
+  animation-name: gt-sky-star;
+  animation-duration: var(--gt-dur, 3000ms);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes gt-sky-star {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Scene_Ghost float: up and down by --gt-float (3 px) over 3 to 5 s, with a
+   seeded phase in --gt-delay (Requirement 2.7). */
+.gt-float {
+  animation-name: gt-float;
+  animation-duration: var(--gt-float-dur, 4000ms);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes gt-float {
+  0%,
+  100% {
+    transform: translateY(calc(-1 * var(--gt-float, 3px)));
+  }
+  50% {
+    transform: translateY(var(--gt-float, 3px));
+  }
+}
+
+/* A new Scene_Ghost fades in and rises 12 px over 600 ms (Requirement 2.2,
+   D21). Fill mode both: hidden before it starts, in place after it ends,
+   also in a frozen frame long after the start. */
+.gt-appear {
+  animation-name: gt-appear;
+  animation-duration: 600ms;
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes gt-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tier change in place (GT-07 9.2, Requirement 2.8, D20): for 400 ms the
+   old figure fades out while scaling to the new size, and the new one fades
+   in from the old size. --gt-tier-scale is that size ratio; the inline
+   transform-origin is the head centre. */
+.gt-tier-in,
+.gt-tier-out {
+  animation-duration: 400ms;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+.gt-tier-in {
+  animation-name: gt-tier-in;
+}
+
+.gt-tier-out {
+  animation-name: gt-tier-out;
+}
+
+@keyframes gt-tier-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--gt-tier-scale, 1));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gt-tier-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(var(--gt-tier-scale, 1));
+  }
+}
+
+/* Fade exit (Requirement 7.2): 300 ms, then hidden until the scene removes
+   the Leaving_Ghost. */
+.gt-fade-out {
+  animation-name: gt-fade-out;
+  animation-duration: 300ms;
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes gt-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Fade in (GT-07 11.2, Requirement 9.6): under Reduced_Motion every appear
+   and the new figure of a tier change is this 300 ms opacity fade. */
+.gt-fade-in {
+  animation-name: gt-fade-in;
+  animation-duration: 300ms;
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes gt-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Dissolves (Requirements 7.5, 7.6). Keyframes run on the dissolve timeline:
+   0% is the moment the task was completed. Percentages of the figure frame
+   (120 x 160 units) keep every Tier and scene width in proportion; inside
+   the SVG overlays, px are figure units. --gt-lift is the distance from the
+   frame bottom to the scene top (GhostDissolve.tsx). */
+
+/* Wisp, 1.5 s: crouch, hop 10 units (6.25% of the frame), land with a
+   squash by 0.6 s, then fly up out of the scene while fading out. */
+.gt-wisp-fly {
+  transform-origin: 50% 91%;
+  animation-name: gt-wisp-fly;
+  animation-duration: 1500ms;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes gt-wisp-fly {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
+  }
+  8% {
+    transform: translateY(0) scale(1.08, 0.9);
+  }
+  22% {
+    transform: translateY(-6.25%) scale(0.94, 1.07);
+  }
+  34% {
+    transform: translateY(0) scale(1.1, 0.88);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.85, 0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--gt-lift, 200px))) scale(0.92, 1.06);
+  }
+}
+
+/* Seven cream stars burst out from 0.6 s and fade by 1.3 s; each star sets
+   its start (--gt-delay), length (--gt-dur) and travel (--gt-dx, --gt-dy). */
+.gt-wisp-star,
+.gt-phantom-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-duration: var(--gt-dur, 600ms);
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+.gt-wisp-star {
+  animation-name: gt-wisp-star;
+}
+
+@keyframes gt-wisp-star {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.2);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(calc(var(--gt-dx, 0px) * 0.55), calc(var(--gt-dy, 0px) * 0.55)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--gt-dx, 0px), var(--gt-dy, 0px)) scale(0.6);
+  }
+}
+
+/* Phantom, 2.2 s. The beam and its pool of light open over 0.4 s, stay,
+   and close from 1.8 s. */
+.gt-phantom-light {
+  transform-origin: 50% 0;
+  animation-name: gt-phantom-light;
+  animation-duration: 2200ms;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes gt-phantom-light {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  18.18% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  81.82% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+
+/* The beam: cream #FFF6E6 at the scene top to pale gold #FFE38A, fading out
+   on the ground; narrow at the top and wide at the bottom. Over the dark sky
+   a warm colour at low alpha mixes to grey-beige, so the shaft keeps a high
+   alpha (0.9 to 0.8) and gets its softness from the sides instead: the
+   wrapper blurs the clipped edges and adds a gold glow, and the shaft is
+   brightest along its middle and dimmer towards its sides (checkpoint 10). */
+.gt-phantom-beam {
+  filter: blur(1px) drop-shadow(0 0 6px rgb(255 227 138 / 0.5));
+}
+
+.gt-phantom-shaft {
+  background:
+    linear-gradient(to right, rgb(255 252 240 / 0) 20%, rgb(255 252 240 / 0.35) 50%, rgb(255 252 240 / 0) 80%),
+    linear-gradient(
+      to bottom,
+      rgb(255 246 230 / 0.9),
+      rgb(255 238 190 / 0.84) 45%,
+      rgb(255 227 138 / 0.8) 78%,
+      rgb(255 227 138 / 0)
+    );
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.45), #000 32%, #000 68%, rgb(0 0 0 / 0.45));
+}
+
+.gt-phantom-pool {
+  background: radial-gradient(closest-side, rgb(255 227 138 / 0.7), rgb(255 246 230 / 0));
+}
+
+/* The ghost pauses until 1.0 s, rises 64 units along the beam while fading
+   to 0.2 by 1.8 s, then is gone. */
+.gt-phantom-rise {
+  transform-origin: 50% 60%;
+  animation-name: gt-phantom-rise;
+  animation-duration: 2200ms;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes gt-phantom-rise {
+  0%,
+  45.45% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation-timing-function: ease-in-out;
+  }
+  81.82% {
+    opacity: 0.2;
+    transform: translateY(-40%) scale(0.92);
+    animation-timing-function: ease-out;
+  }
+  88.64%,
+  100% {
+    opacity: 0;
+    transform: translateY(-44%) scale(0.9);
+  }
+}
+
+/* The body turns lighter: a white copy of the body from 0.5 s to 1.0 s. */
+.gt-phantom-brighten {
+  animation-name: gt-phantom-brighten;
+  animation-duration: 500ms;
+  animation-delay: calc(500ms - var(--gt-t, 0ms));
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes gt-phantom-brighten {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* The halo comes with the calm face at 0.4 s and appears from 0.5 s to
+   0.8 s. It mounts with that face, so its delay counts from the mount;
+   --gt-step adds the face change time in a frozen frame. */
+.gt-dissolve-phantom [data-part='halo'] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: gt-halo-in;
+  animation-duration: 300ms;
+  animation-delay: calc(var(--gt-step, 0ms) + 100ms - var(--gt-t, 0ms));
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes gt-halo-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Eight gold sparkles drift up from 1.4 s to 2.0 s. */
+.gt-phantom-sparkle {
+  animation-name: gt-phantom-sparkle;
+}
+
+@keyframes gt-phantom-sparkle {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(calc(var(--gt-dx, 0px) * 0.3), calc(var(--gt-dy, 0px) * 0.3)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--gt-dx, 0px), var(--gt-dy, 0px)) scale(0.5);
+  }
+}
+
+/* Wraith, 4.5 s (GT-07 9.3, Requirements 7.7 to 7.12): comical, never
+   frightening. Percentages are of 4500 ms; the parts are drawn by
+   WraithDissolve in GhostDissolve.tsx. */
+
+/* The Scene_Ghost box holds its float while the Wraith is dragged into the
+   crack, so the crack stays still in the ground (the float stops where it
+   is, with no jump). */
+.gt-float-hold {
+  animation-play-state: paused;
+}
+
+/* The crack opens from its middle by 0.5 s and closes from 3.4 s to 3.9 s. */
+.gt-wraith-crack {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: gt-wraith-crack;
+  animation-duration: 4500ms;
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes gt-wraith-crack {
+  0% {
+    opacity: 0;
+    transform: scale(0.05, 0.3);
+  }
+  11.11% {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+  75.56% {
+    opacity: 1;
+    transform: scale(1, 1);
+    animation-timing-function: ease-in;
+  }
+  86.67%,
+  100% {
+    opacity: 0;
+    transform: scale(0, 0.5);
+  }
+}
+
+/* One chain link grows in at its own start (--gt-delay), with no overshoot,
+   so it never reaches past the size that Property 10 checks. */
+.gt-wraith-link {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: gt-wraith-link;
+  animation-duration: 80ms;
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes gt-wraith-link {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* The ghost with its chains, about the middle of the crack: squeezed flat
+   when the chains tighten at 1.1 s, one struggle wobble from 1.8 s to 2.3 s,
+   then, after a small upward tug, pulled down into the crack from 2.5 s to
+   3.4 s (the clip box above the crack line hides what has gone in). */
+.gt-wraith-body {
+  animation-name: gt-wraith-body;
+  animation-duration: 4500ms;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes gt-wraith-body {
+  0%,
+  24.44% {
+    opacity: 1;
+    transform: none;
+  }
+  26.11% {
+    transform: scale(1.08, 0.88);
+  }
+  27.78% {
+    transform: scale(0.97, 1.04);
+  }
+  28.89%,
+  40% {
+    transform: none;
+  }
+  42.22% {
+    transform: rotate(-6deg);
+  }
+  46.67% {
+    transform: rotate(6deg);
+  }
+  49.33% {
+    transform: rotate(-3deg);
+  }
+  51.11%,
+  55.56% {
+    transform: none;
+  }
+  57.33% {
+    transform: translateY(-3%) scale(0.96, 1.05);
+    animation-timing-function: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  }
+  72% {
+    opacity: 1;
+  }
+  75.56%,
+  100% {
+    opacity: 0;
+    transform: translateY(100%) scale(0.7, 1.1);
+  }
+}
+
+/* Three round smoke puffs rise and fade from the closing crack; each puff
+   sets its start, length and travel like the Wisp stars. */
+.gt-wraith-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: gt-wraith-smoke;
+  animation-duration: var(--gt-dur, 1000ms);
+  animation-timing-function: ease-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+@keyframes gt-wraith-smoke {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  25% {
+    opacity: 0.5;
+    transform: translate(calc(var(--gt-dx, 0px) * 0.3), calc(var(--gt-dy, 0px) * 0.3)) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--gt-dx, 0px), var(--gt-dy, 0px)) scale(1.35);
+  }
+}
+
+/* Tap easter egg (GT-07 11.1, Requirement 8). Each reaction starts when its
+   class is set, so these classes do not use gt-anim: their delay is minus
+   --gt-egg-t, the time into the reaction that only the Preview_Page sets to
+   freeze a frame. The motion wrapper's inline transform-origin and
+   --gt-egg-dx keep a reacting ghost inside the scene (SceneGhost.tsx). */
+
+.gt-egg-jelly,
+.gt-egg-wobble,
+.gt-egg-burst,
+.gt-egg-angry,
+.gt-egg-blob-out,
+.gt-egg-blob-in {
+  animation-delay: calc(0ms - var(--gt-egg-t, 0ms));
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+/* Tap 1: a jelly squash that springs back, 850 ms. */
+.gt-egg-jelly {
+  animation-name: gt-egg-jelly;
+  animation-duration: 850ms;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes gt-egg-jelly {
+  0% {
+    transform: scale(1, 1);
+  }
+  14% {
+    transform: scale(1.18, 0.82);
+  }
+  30% {
+    transform: scale(0.88, 1.14);
+  }
+  46% {
+    transform: scale(1.08, 0.94);
+  }
+  62% {
+    transform: scale(0.96, 1.04);
+  }
+  80% {
+    transform: scale(1.02, 0.99);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+/* Tap 2: a wobble left and right about the head centre, 850 ms, stepping
+   --gt-egg-dx inwards first where the huff puffs would leave the scene. */
+.gt-egg-wobble {
+  animation-name: gt-egg-wobble;
+  animation-duration: 850ms;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes gt-egg-wobble {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  12% {
+    transform: translateX(var(--gt-egg-dx, 0px)) rotate(-7deg);
+  }
+  32% {
+    transform: translateX(var(--gt-egg-dx, 0px)) rotate(6deg);
+  }
+  52% {
+    transform: translateX(var(--gt-egg-dx, 0px)) rotate(-4deg);
+  }
+  70% {
+    transform: translateX(var(--gt-egg-dx, 0px)) rotate(2.5deg);
+  }
+  86% {
+    transform: translateX(var(--gt-egg-dx, 0px)) rotate(0deg);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+/* Tap 3: the body pops and is gone within 100 ms of the 500 ms burst, and
+   stays hidden while the blobs merge. */
+.gt-egg-burst {
+  animation-name: gt-egg-burst;
+  animation-duration: 500ms;
+  animation-timing-function: ease-out;
+}
+
+@keyframes gt-egg-burst {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  20%,
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+.gt-egg-hidden {
+  opacity: 0;
+}
+
+/* After the merge: back with a pop, angry at 1.15 times the size for 2 s,
+   shrinking to normal over the last 200 ms. */
+.gt-egg-angry {
+  animation-name: gt-egg-angry;
+  animation-duration: 2000ms;
+  animation-timing-function: ease-out;
+}
+
+@keyframes gt-egg-angry {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  7% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  14%,
+  90% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* The 14 blobs fly from the body out to the ring (500 ms), then back
+   together into the angry body (450 ms). */
+.gt-egg-blob-out {
+  animation-name: gt-egg-blob-out;
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes gt-egg-blob-out {
+  0% {
+    opacity: 0;
+    transform: translate(var(--gt-blob-x0, 0px), var(--gt-blob-y0, 0px)) scale(0.5);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(var(--gt-blob-x, 0px), var(--gt-blob-y, 0px)) scale(1);
+  }
+}
+
+.gt-egg-blob-in {
+  animation-name: gt-egg-blob-in;
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.55, 0, 0.8, 0.4);
+}
+
+@keyframes gt-egg-blob-in {
+  0% {
+    opacity: 1;
+    transform: translate(var(--gt-blob-x, 0px), var(--gt-blob-y, 0px)) scale(1);
+  }
+  100% {
+    opacity: 0.85;
+    transform: translate(var(--gt-blob-x1, 0px), var(--gt-blob-y1, 0px)) scale(0.6);
+  }
+}
+
+/* Busy_Mode and Reduced_Motion (GT-07 11.2, Requirement 9). The scene root
+   carries gt-mode-full, gt-mode-busy or gt-mode-reduced (GraveyardScene.tsx).
+   The ghosts themselves switch in script: still figures (no frame loop, no
+   blink, no Aura classes), no float under Reduced_Motion, fades in place of
+   the appear, tier change and exit motions. These rules hold the rest: the
+   backdrop's sky stars, which keep their own twinkle class. */
+
+/* Busy_Mode keeps only the ghosts' up-and-down float (9.1); Reduced_Motion
+   shows one still frame (9.4). */
+.gt-mode-busy .gt-sky-star,
+.gt-mode-reduced .gt-sky-star {
+  animation-name: none;
+}
+
+/* The browser asks for less motion: no looping ghost or sky motion and
+   plain opacity fades, even where script has not switched a ghost to the
+   reduced mode (for example a figure outside a scene). */
+@media (prefers-reduced-motion: reduce) {
+  .gt-float,
+  .gt-twinkle,
+  .gt-spark,
+  .gt-orbit,
+  .gt-sky-star {
+    animation-name: none;
+  }
+
+  .gt-appear,
+  .gt-tier-in {
+    animation-name: gt-fade-in;
+    animation-duration: 300ms;
+  }
+
+  .gt-tier-out {
+    animation-name: gt-fade-out;
+    animation-duration: 300ms;
+  }
+}

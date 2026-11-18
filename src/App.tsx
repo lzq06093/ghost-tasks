@@ -1,7 +1,8 @@
-// The Task_Screen (Requirement 1): heading, empty slots for the graveyard
-// (GT-07) and the status row (GT-08), the Task_List, the fixed Add_Button and
-// at most one dialog. App only holds which dialog is open and where focus goes
-// when it closes (design "Behaviour"); every rule lives in the domain.
+// The Task_Screen (Requirement 1): heading, the Graveyard_Scene (GT-07), an
+// empty slot for the status row (GT-08), the Task_List, the fixed Add_Button
+// and at most one dialog. App only holds which dialog is open, where focus
+// goes when it closes (design "Behaviour") and which card glows after a tap
+// on its ghost (GT-07 8.7); every rule lives in the domain.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { JSX, MouseEvent } from 'react'
@@ -9,6 +10,7 @@ import type { TaskId } from './domain/index.ts'
 import { useAppState } from './state/index.ts'
 import { ADD_BUTTON } from './ui/classes.ts'
 import { DeleteDialog } from './ui/DeleteDialog.tsx'
+import { GraveyardScene } from './ui/GraveyardScene.tsx'
 import { TaskForm } from './ui/TaskForm.tsx'
 import { TaskList } from './ui/TaskList.tsx'
 
@@ -22,12 +24,42 @@ type FocusAfter = 'opener' | 'heading'
 
 const NO_DIALOG: DialogState = { kind: 'none' }
 
+/**
+ * The Task_Card that glows after a tap on its Scene_Ghost (GT-07 8.7, D12).
+ * Each tap gets a new token, so a second tap restarts the 1.2 s glow.
+ */
+interface Highlight {
+  readonly taskId: TaskId
+  readonly token: number
+}
+
+/** How long a card glows after a tap on its ghost, ms (Requirement 8.7). */
+const HIGHLIGHT_MS = 1200
+
 function App(): JSX.Element {
-  const { state, now, completeTask } = useAppState()
+  const { state, now, ghosts, completeTask } = useAppState()
   const [dialog, setDialog] = useState<DialogState>(NO_DIALOG)
   const openerRef = useRef<HTMLElement | null>(null)
   const focusAfterRef = useRef<FocusAfter>('opener')
   const headingRef = useRef<HTMLHeadingElement>(null)
+
+  // A tap on a Scene_Ghost only lights up its card: UI state, no State_Context
+  // action, no save, no scroll and no focus change (8.7, 8.8, D12).
+  const [highlight, setHighlight] = useState<Highlight | null>(null)
+  const tokenRef = useRef(0)
+  const onGhostTap = useCallback((taskId: TaskId): void => {
+    tokenRef.current += 1
+    setHighlight({ taskId, token: tokenRef.current })
+  }, [])
+  useEffect(() => {
+    if (highlight === null) {
+      return undefined
+    }
+    const id = setTimeout(() => {
+      setHighlight((current) => (current === highlight ? null : current))
+    }, HIGHLIGHT_MS)
+    return () => clearTimeout(id)
+  }, [highlight])
 
   // The task of an edit or delete dialog, re-read from the state on each render.
   const dialogTask =
@@ -87,8 +119,8 @@ function App(): JSX.Element {
     <div className="min-h-dvh bg-[#171230] font-sans text-[#EDE7FF]">
       <main className="mx-auto w-full max-w-xl px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]">
         <h1 className="text-3xl font-bold">Ghost Tasks</h1>
-        {/* Empty until GT-07 and GT-08; no height, so nothing meaningless shows (D13). */}
-        <div data-slot="scene" aria-hidden="true" />
+        <GraveyardScene ghosts={ghosts} tasks={state.tasks} now={now} onGhostTap={onGhostTap} />
+        {/* Empty until GT-08; no height, so nothing meaningless shows (D13). */}
         <div data-slot="status-row" aria-hidden="true" />
         <TaskList
           tasks={state.tasks}
@@ -97,6 +129,7 @@ function App(): JSX.Element {
           onEdit={onEdit}
           onDelete={onDelete}
           onComplete={onComplete}
+          highlightedId={highlight?.taskId ?? null}
         />
       </main>
 

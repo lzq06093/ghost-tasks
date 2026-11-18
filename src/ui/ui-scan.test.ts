@@ -1,9 +1,11 @@
-// UI_Scan_Test (Requirements 9.6, 10.6; tasks.md 6.3, D20).
+// UI_Scan_Test (task-list Requirements 9.6, 10.6; tasks.md 6.3, D20;
+// graveyard-ghosts Requirements 5.11, 10.5, 11.1, 11.6; tasks.md 11.3).
 //
 // Reads src/App.tsx and every file in src/ui/ except this one as raw text
 // through Vite's import.meta.glob, like the storage scan, so no file-system
 // API or path is needed. This file holds the forbidden names as samples; it is
-// excluded from the glob and therefore never scanned itself.
+// excluded from the glob and therefore never scanned itself, and the names are
+// built from parts so the file would not flag itself either.
 
 import { describe, expect, it } from 'vitest'
 
@@ -39,18 +41,35 @@ const DEMO_MARKER = 'DEMO-ONLY (GT-06 D1)'
 // Files that exist now. New UI files are scanned too; this list only stops the
 // scan from passing vacuously.
 const KNOWN_PRODUCTION_MODULES = [
+  './CardGhost.tsx',
   './DeleteDialog.tsx',
   './DemoTimeControl.tsx',
+  './GhostDissolve.tsx',
+  './GhostFace.tsx',
+  './GhostFigure.tsx',
+  './GraveyardScene.tsx',
+  './HeadFlame.tsx',
   './Modal.tsx',
+  './SceneBackdrop.tsx',
+  './SceneGhost.tsx',
   './TaskCard.tsx',
   './TaskForm.tsx',
   './TaskList.tsx',
   './classes.ts',
+  './easter-egg.ts',
+  './figure-geometry.ts',
+  './flame-loop.ts',
+  './flame-model.ts',
   './form-logic.ts',
   './format.ts',
+  './ghost-model.ts',
   './messages.ts',
+  './motion.ts',
   './order.ts',
 ]
+
+// The pure ghost modules of GT-07 (graveyard-ghosts Requirement 11.1).
+const PURE_MODULES = ['./easter-egg.ts', './figure-geometry.ts', './flame-model.ts', './ghost-model.ts']
 
 const DEMO_MODULES = [
   '../App.test.ts',
@@ -142,6 +161,65 @@ function markerViolations(moduleId: string, text: string): string[] {
   return text.includes(DEMO_MARKER) ? [] : [`${moduleId}: missing marker "${DEMO_MARKER}" (9.6)`]
 }
 
+// --- GT-07 rules (graveyard-ghosts design, "Changes to existing files") ---------
+
+// Built from parts so the names appear only as samples in this file.
+const WINDOW = ['win', 'dow'].join('')
+const DOCUMENT = ['docu', 'ment'].join('')
+const MATH_RANDOM = ['Math', 'random'].join('.')
+const DATE_NOW = ['Date', 'now'].join('.')
+const PERFORMANCE = ['perfor', 'mance'].join('')
+const REQUEST_ANIMATION_FRAME = ['request', 'Animation', 'Frame'].join('')
+const DESIGN_FOLDER = ['design', '/'].join('')
+
+const PURE_FORBIDDEN_TOKENS: readonly string[] = [
+  WINDOW,
+  DOCUMENT,
+  MATH_RANDOM,
+  DATE_NOW,
+  PERFORMANCE,
+  REQUEST_ANIMATION_FRAME,
+]
+
+const PURE_ALLOWED_SPECIFIERS: ReadonlySet<string> = new Set(['../domain/index.ts', './format.ts'])
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+/**
+ * True when `token` appears as a whole name. A longer identifier that only
+ * contains the name does not count; property access to the bare name, such as
+ * `globalThis.<name>`, does.
+ */
+function containsToken(text: string, token: string): boolean {
+  return new RegExp(`(?<![\\w$])${escapeRegExp(token)}(?![\\w$])`).test(text)
+}
+
+/** A pure ghost module imports only the domain barrel and ./format.ts (11.1). */
+function pureImportViolations(moduleId: string, text: string): string[] {
+  return importSpecifiers(text)
+    .filter((specifier) => !PURE_ALLOWED_SPECIFIERS.has(specifier))
+    .map((specifier) => `${moduleId}: pure module imports "${specifier}" (11.1)`)
+}
+
+/** A pure ghost module touches no browser global, clock or random source (11.1). */
+function pureTokenViolations(moduleId: string, text: string): string[] {
+  return PURE_FORBIDDEN_TOKENS.filter((token) => containsToken(text, token)).map(
+    (token) => `${moduleId}: pure module uses "${token}" (11.1)`,
+  )
+}
+
+/** Every random value in src/ui/ comes from the Seeded_Random (5.11). */
+function randomViolations(moduleId: string, text: string): string[] {
+  return containsToken(text, MATH_RANDOM) ? [`${moduleId}: uses ${MATH_RANDOM} (5.11)`] : []
+}
+
+/** No source or test refers to the reference folder (11.6). */
+function designFolderViolations(moduleId: string, text: string): string[] {
+  return text.includes(DESIGN_FOLDER) ? [`${moduleId}: refers to "${DESIGN_FOLDER}" (11.6)`] : []
+}
+
 // --- Scan -------------------------------------------------------------------------
 
 const uiIds = Object.keys(uiSources).sort()
@@ -180,6 +258,26 @@ describe('UI_Scan_Test', () => {
 
   it.each(DEMO_MODULES)('%s carries the demo-only marker (9.6)', (moduleId) => {
     expect(markerViolations(moduleId, demoSources[moduleId] ?? '')).toStrictEqual([])
+  })
+
+  it('scans every pure ghost module as a production file (11.1)', () => {
+    expect(productionIds).toEqual(expect.arrayContaining(PURE_MODULES))
+  })
+
+  it.each(PURE_MODULES)('%s imports only ../domain/index.ts and ./format.ts (11.1)', (moduleId) => {
+    expect(pureImportViolations(moduleId, uiSources[moduleId] ?? '')).toStrictEqual([])
+  })
+
+  it.each(PURE_MODULES)('%s uses no browser global, clock or random source (11.1)', (moduleId) => {
+    expect(pureTokenViolations(moduleId, uiSources[moduleId] ?? '')).toStrictEqual([])
+  })
+
+  it.each(productionIds)(`%s does not use ${MATH_RANDOM} (5.11)`, (moduleId) => {
+    expect(randomViolations(moduleId, uiSources[moduleId])).toStrictEqual([])
+  })
+
+  it.each(allTextIds)(`%s does not refer to the ${DESIGN_FOLDER} folder (11.6)`, (moduleId) => {
+    expect(designFolderViolations(moduleId, allText[moduleId])).toStrictEqual([])
   })
 })
 
@@ -273,5 +371,69 @@ describe('UI_Scan_Test detectors', () => {
     expect(isProductionModule('./format.test.ts')).toBe(false)
     expect(isProductionModule('./order.property.test.ts')).toBe(false)
     expect(isProductionModule(TEST_DOM_MODULE)).toBe(false)
+  })
+
+  const PURE = './probe-model.ts'
+
+  it.each([
+    "import { useState } from 'react'",
+    "import { useAppState } from '../state/index.ts'",
+    "import type { Task } from '../domain/types.ts'",
+    "import { useAnimationFrame } from './flame-loop.ts'",
+    "import { PILL } from './classes.ts'",
+    "export { durationText } from '../ui/format.ts'",
+    "import './format.css'",
+    "const m = import('./motion.ts')",
+  ])('pure import rule rejects %s', (sample) => {
+    const violations = pureImportViolations(PURE, sample)
+    expect(violations).toHaveLength(1)
+    expect(violations[0]).toContain(PURE)
+  })
+
+  it.each([
+    "import { taskStatus } from '../domain/index.ts'",
+    "import type { Ghost, GhostKind } from '../domain/index.ts'",
+    "import { durationText } from './format.ts'",
+    'export const STILL_T = 1700',
+  ])('pure import rule accepts %s', (sample) => {
+    expect(pureImportViolations(PURE, sample)).toStrictEqual([])
+  })
+
+  it.each([
+    [`const w = ${WINDOW}.innerWidth`, WINDOW],
+    [`const w = globalThis.${WINDOW}`, WINDOW],
+    [`const h = ${DOCUMENT}.hidden`, DOCUMENT],
+    [`const r = ${MATH_RANDOM}()`, MATH_RANDOM],
+    [`const t = ${DATE_NOW}()`, DATE_NOW],
+    [`const t = ${PERFORMANCE}.now()`, PERFORMANCE],
+    [`${REQUEST_ANIMATION_FRAME}(tick)`, REQUEST_ANIMATION_FRAME],
+  ])('pure token rule rejects %s', (sample, token) => {
+    const violations = pureTokenViolations(PURE, sample)
+    expect(violations).toHaveLength(1)
+    expect(violations[0]).toContain(token)
+  })
+
+  it.each([
+    'const r = mulberry32(seed)()',
+    'const u = hash01(seed, 1, 2)',
+    'export function pulseAt(seed: number, t: number): number { return t }',
+    `const ${WINDOW}Ms = 3000`,
+    `// ${DOCUMENT}ed in the design`,
+    'const later = new Date(now + MINUTE_MS)',
+  ])('pure token rule accepts %s', (sample) => {
+    expect(pureTokenViolations(PURE, sample)).toStrictEqual([])
+  })
+
+  it('random rule rejects the built-in random call and accepts the Seeded_Random', () => {
+    expect(randomViolations(UI, `const x = ${MATH_RANDOM}() * 10`)).toHaveLength(1)
+    expect(randomViolations(UI, `const pick = ${MATH_RANDOM}`)).toHaveLength(1)
+    expect(randomViolations(UI, 'const x = mulberry32(seedOf(id))() * 10')).toStrictEqual([])
+    expect(randomViolations(UI, 'const x = Math.round(Math.max(1, y))')).toStrictEqual([])
+  })
+
+  it('design folder rule rejects a reference to the folder and accepts the docs file', () => {
+    expect(designFolderViolations(UI, `// see ${DESIGN_FOLDER}notes.html`)).toHaveLength(1)
+    expect(designFolderViolations(UI, `const url = '../${DESIGN_FOLDER}x.html'`)).toHaveLength(1)
+    expect(designFolderViolations(UI, '// see docs/visual-design.md and design.md D26')).toStrictEqual([])
   })
 })

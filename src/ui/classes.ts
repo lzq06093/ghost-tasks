@@ -9,8 +9,32 @@ export const FOCUS_RING =
 export const PILL =
   'rounded-full bg-[#FF8A2B] px-4 min-h-11 text-sm font-semibold text-[#3A2028] ' + FOCUS_RING
 
+/** Card box without its shadow; the shadow is the only part the highlight changes. */
+const CARD_SHELL =
+  'rounded-2xl bg-[#2B2257] p-4 [overflow-wrap:anywhere] transition-shadow motion-reduce:transition-none'
+
 /** Rounded task card; long words wrap instead of widening the page. */
-export const CARD = 'rounded-2xl bg-[#2B2257] p-4 shadow-md [overflow-wrap:anywhere]'
+export const CARD = CARD_SHELL + ' shadow-md'
+
+/**
+ * The same card while its Scene_Ghost was tapped: a lavender glow in place of
+ * the drop shadow (GT-07 Requirement 8.7). A separate string, so the two
+ * shadows never compete in one class list.
+ */
+export const CARD_HIGHLIGHTED = CARD_SHELL + ' shadow-[0_0_0_3px_#C9B6FF,0_0_18px_#C9B6FF]'
+
+/**
+ * Round check circle that completes an Open_Task (GT-07 D31): a 44 x 44 px
+ * hit area with the focus ring around a 26 px ring. `group` lets CHECK_MARK
+ * brighten on hover and keyboard focus.
+ */
+export const CHECK_CIRCLE =
+  'group grid size-11 shrink-0 cursor-pointer place-items-center rounded-full ' + FOCUS_RING
+
+/** Check mark inside CHECK_CIRCLE: a hint at 35% opacity, full on hover and focus. */
+export const CHECK_MARK =
+  'opacity-35 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ' +
+  'motion-reduce:transition-none'
 
 /** Text and date inputs with a lavender border, 3:1 against the dialog (D22). */
 export const INPUT =
