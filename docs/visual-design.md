@@ -73,7 +73,7 @@ Longer overdue means bigger, more purple, stronger flame, angrier face.
 
 | Tier | Overdue | Size | Main gradient (bottom -> top) | Middle gradient | Flame | Default face |
 |---|---|---|---|---|---|---|
-| Wisp | under 24 h | about 0.6 | `#B6FFD0` -> `#6FE8E0` -> `#3C9CF2` | `#E2FFE9` -> `#8FDCFF` | fewest, shortest, slowest (about 12 tongues) | shy: open eyes, small open smile with tongue |
+| Wisp | under 24 h | about 0.6 | `#B6FFD0` -> `#6FE8E0` -> `#3C9CF2` | `#E2FFE9` -> `#8FDCFF` (Wisp gradients run diagonally: mint at the lower left, blue only as a small accent at the upper right) | fewest, shortest, slowest (about 12 tongues) | shy: open eyes, small open smile with tongue |
 | Phantom | 24-72 h | about 0.8 | `#B9E4FF` -> `#9FA6FF` -> `#6A55E6` | `#E6F2FF` -> `#B7B0FF` | medium (about 15 tongues) | pout: eyes, slanted brows, mouth turned down |
 | Wraith | 72 h or more | 1.0 | `#FFB4E4` -> `#C084FF` -> `#5B33C8` | `#FFE0F4` -> `#C9A2FF` | most, tallest (about 1.7x Wisp), fastest (about 18 tongues) | angry: thick slanted brows, wavy mouth, bigger blush, red anger mark beside the head |
 

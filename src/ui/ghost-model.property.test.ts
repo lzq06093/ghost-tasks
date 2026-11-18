@@ -5,7 +5,7 @@ import type { GhostKind, Task } from '../domain/index.ts'
 import { NUM_RUNS, arbEpochMs, arbInvalidInstant, arbSpellingOf, arbTask } from '../domain/test-arbitraries.ts'
 import { BODY_PIVOT, FACE, HANDS, HEAD, bodyOutline, insideBody } from './figure-geometry.ts'
 import type { Box, Point } from './figure-geometry.ts'
-import { bedFrame, tongueFrame } from './flame-model.ts'
+import { layerBedFrame, tongueFrame } from './flame-model.ts'
 import type { FlameEllipse, FlameLayer } from './flame-model.ts'
 import { statusLine } from './format.ts'
 import {
@@ -372,7 +372,7 @@ function flameBoxes(g: Placed): Box[] {
     const t = g.t + step
     for (const layer of [0, 1, 2] as const satisfies readonly FlameLayer[]) {
       const s = LAYER_SCALES[layer]
-      const pieces: FlameEllipse[] = [bedFrame(g.seed, tier, t)]
+      const pieces: FlameEllipse[] = [layerBedFrame(g.seed, tier, layer, t)]
       for (let n = 0; n < tier.tongues[layer]; n += 1) {
         const frame = tongueFrame(g.seed, tier, layer, n, t)
         pieces.push(frame)

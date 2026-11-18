@@ -287,7 +287,7 @@ the commit.
 - [x] 12. Checkpoint: full suite
   - Run `npx tsc -p tsconfig.app.json`, `npx vitest run` and `npm run lint` and show the real output. Ensure all tests pass, including the domain, storage, state and GT-06 suites and their source scans, ask the user if questions arise.
 
-- [ ] 13. Final verification and commit
+- [x] 13. Final verification and commit
   - [x] 13.1 Run the full verification commands
     - Run, in this order, `npm test`, `npm run build` and `npm run lint`, and show the real output of each
     - Build output: show that `Test-Path dist/ghost-preview.html` is `False`, that no file under `dist/` has `preview` in its name, and that `Get-ChildItem dist -Recurse -File | Select-String -SimpleMatch 'DEV-ONLY preview (GT-07 D10)'` returns nothing
@@ -302,7 +302,7 @@ the commit.
     - _Requirements: 1.2, 11.4, 11.5, 11.6, 11.7_
     - _Properties: P1 to P11 (full suite)_
 
-  - [-] 13.2 Make the single local commit
+  - [x] 13.2 Make the single local commit
     - Run `git status` and show the output
     - Check that every file below exists and that `.gitignore` contains the `/design/` line; if one is missing (for example `tasks.meta.json`), stop and report it instead of committing
     - Stage by name only (no `git add -A`, no `git add .`), exactly these 39 files:

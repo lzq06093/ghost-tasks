@@ -41,13 +41,69 @@ export interface TierParams {
   readonly main: readonly [string, string, string]
   /** Inner (middle layer) gradient, bottom to top. */
   readonly inner: readonly [string, string]
+  /** Paint of the outer and middle Body_Layer, body and flame together (D67, D68). */
+  readonly paint: TierPaint
   readonly glow: string
   readonly spark: string
   /** Default Expression while no reaction or Dissolve plays (Requirement 4.2). */
   readonly face: Expression
 }
-
-/** Tier table from docs/visual-design.md sections 2 and 5 and design D17. */
+export interface GradientStop {
+  readonly offset: number
+  readonly color: string
+}
+/** A userSpaceOnUse linear gradient in figure units. */
+export interface LayerPaint {
+  readonly x1: number
+  readonly y1: number
+  readonly x2: number
+  readonly y2: number
+  readonly stops: readonly GradientStop[]
+}
+/** One gradient per layer covers its body and its Head_Flame (D67). The inner layer is plain white. */
+export interface TierPaint {
+  readonly outer: LayerPaint
+  readonly middle: LayerPaint
+}
+/** Tail tip (y 145) to the flame top (y 24): the old body stops at y 105.5 and y 66 fall at these offsets. */
+const MID_OFFSET = 39.5 / 121
+const TOP_OFFSET = 79 / 121
+/**
+ * Phantom and Wraith: the body keeps its bottom-to-top gradient (main from
+ * y 145 to 66 with the middle colour halfway). Above the head the outer
+ * layer stays at its dark top colour up to the flame tips; the middle layer
+ * turns back to its light bottom colour at the tips (D67).
+ */
+function verticalPaint(main: readonly [string, string, string], inner: readonly [string, string]): TierPaint {
+  return {
+    outer: {
+      x1: 0,
+      y1: 145,
+      x2: 0,
+      y2: 24,
+      stops: [
+        { offset: 0, color: main[0] },
+        { offset: MID_OFFSET, color: main[1] },
+        { offset: TOP_OFFSET, color: main[2] },
+      ],
+    },
+    middle: {
+      x1: 0,
+      y1: 145,
+      x2: 0,
+      y2: 24,
+      stops: [
+        { offset: 0, color: inner[0] },
+        { offset: TOP_OFFSET, color: inner[1] },
+        { offset: 1, color: inner[0] },
+      ],
+    },
+  }
+}
+const PHANTOM_MAIN = ['#B9E4FF', '#9FA6FF', '#6A55E6'] as const
+const PHANTOM_INNER = ['#E6F2FF', '#B7B0FF'] as const
+const WRAITH_MAIN = ['#FFB4E4', '#C084FF', '#5B33C8'] as const
+const WRAITH_INNER = ['#FFE0F4', '#C9A2FF'] as const/** Tier table from docs/visual-design.md sections 2 and 5 and design D17. */
 export const TIERS: Readonly<Record<GhostKind, TierParams>> = {
   wisp: {
     scale: 0.6,
@@ -58,6 +114,36 @@ export const TIERS: Readonly<Record<GhostKind, TierParams>> = {
     periodS: 3.4,
     main: ['#B6FFD0', '#6FE8E0', '#3C9CF2'],
     inner: ['#E2FFE9', '#8FDCFF'],
+    // D68: diagonal gradients, mint at the lower left, blue only past the
+    // upper-right shoulder. The body reaches offset 0.697 (outer) and 0.462
+    // (middle); the stops at 0.70 and 0.47 hold the colour the original
+    // two- and three-stop gradients have there, so the body is unchanged. Past
+    // them the flame turns back to teal and pale mint (D67).
+    paint: {
+      outer: {
+        x1: 30,
+        y1: 146,
+        x2: 110,
+        y2: 50,
+        stops: [
+          { offset: 0, color: '#B6FFD0' },
+          { offset: 0.62, color: '#6FE8E0' },
+          { offset: 0.7, color: '#64D8E4' },
+          { offset: 0.85, color: '#6FE8E0' },
+        ],
+      },
+      middle: {
+        x1: 30,
+        y1: 146,
+        x2: 150,
+        y2: 0,
+        stops: [
+          { offset: 0, color: '#E2FFE9' },
+          { offset: 0.47, color: '#BBEFF3' },
+          { offset: 0.6, color: '#E2FFE9' },
+        ],
+      },
+    },
     glow: '#7FF0E0',
     spark: '#A8F5E0',
     face: 'shy',
@@ -69,8 +155,9 @@ export const TIERS: Readonly<Record<GhostKind, TierParams>> = {
     speed: 1,
     pulse: 1,
     periodS: 3.0,
-    main: ['#B9E4FF', '#9FA6FF', '#6A55E6'],
-    inner: ['#E6F2FF', '#B7B0FF'],
+    main: PHANTOM_MAIN,
+    inner: PHANTOM_INNER,
+    paint: verticalPaint(PHANTOM_MAIN, PHANTOM_INNER),
     glow: '#C9B6FF',
     spark: '#C2C0FF',
     face: 'pout',
@@ -82,8 +169,9 @@ export const TIERS: Readonly<Record<GhostKind, TierParams>> = {
     speed: 1.4,
     pulse: 1.4,
     periodS: 2.6,
-    main: ['#FFB4E4', '#C084FF', '#5B33C8'],
-    inner: ['#FFE0F4', '#C9A2FF'],
+    main: WRAITH_MAIN,
+    inner: WRAITH_INNER,
+    paint: verticalPaint(WRAITH_MAIN, WRAITH_INNER),
     glow: '#7C5CD6',
     spark: '#D79BFF',
     face: 'angry',

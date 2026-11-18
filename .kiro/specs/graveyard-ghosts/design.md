@@ -381,6 +381,9 @@ All tasks are implemented. Each entry records where the code departs from the se
 
 - D66: an extra ui-scan rule fails when any `.ts` or `.tsx` file in `src/ui/` (tests included; `ui-scan.test.ts` builds the text from parts and is not scanned) or `src/App.tsx` contains the text `design/`, with a detector self-check. Reason: Requirement 11.6.
 
+- D67: the head and flame read as one shape. Each Body_Layer is one painted shape: its mask holds the layer's body path, filled white without the gooey filter so the outline stays smooth, and the layer's tongues and bed through the gooey filter; one rectangle painted with one `userSpaceOnUse` gradient for body and flame is cut out by that mask, so no join lies inside a layer and the edge between two layers above the eyes is the flame outline. `TIERS[tier].paint.outer` and `.middle` hold the gradients from the tail tip (y 145) to the flame top (y 24): Phantom and Wraith keep the old body stops (main[0], main[1] at y 105.5, main[2] at y 66; inner[0] to inner[1] at y 66), the outer flame stays main[2] (dark violet tips on the Wraith) and the middle flame turns back to inner[0] at the tips; the Wisp keeps its D68 diagonal body colours through a stop at the body's last offset and turns back to teal (#6FE8E0) and pale mint (#E2FFE9) in the flame. The inner layer is plain white. The middle layer's bed is wider (`layerBedFrame`, rx 26 instead of 22) so its flame covers its dome down to the brow line; drawn at 0.8 scale it stays inside the outer bed, so the flame envelope and Property 3 are unchanged. The round-1 downward flame fade is removed. Reason: developer feedback 2026-11-18.
+- D68: the Wisp body gradients run diagonally across the body box, mint at the lower left and blue only as a small accent at the upper right. Outer (`TIERS.wisp.paint.outer`): (30,146) to (110,50), stops #B6FFD0 at 0, #6FE8E0 at 0.62, #64D8E4 at 0.7, #6FE8E0 at 0.85 (the body reaches about 0.7, so the blue-ish #3C9CF2 end only tints the upper-right shoulder through #64D8E4 and the flame turns back to teal). Middle (`paint.middle`): (30,146) to (150,0), stops #E2FFE9 at 0, #BBEFF3 at 0.47, #E2FFE9 at 0.6. `main` and `inner` keep the steering colours. Phantom and Wraith keep the vertical gradient. Reason: developer feedback 2026-11-18.
+
 ## Notes for review
 
 - D30: when the 7th ghost appears the scene grows by 60 px and the Task_List moves down with it; check `14-scene6` and `15-scene7`.
@@ -395,4 +398,6 @@ All tasks are implemented. Each entry records where the code departs from the se
 - D48: Phantom beam brightness and the orange sparkle rim; check `08-dissolve-phantom-t1200`.
 - D44: a Wisp Card_Ghost shows about 24 px of body and flame in its 32 px box.
 - D66: the extra ui-scan rule against the text `design/`.
+- D67: one masked shape per layer; check on the new `01-wisp`, `02-phantom` and `03-wraith` shots that no dome-shaped edge crosses the head above the eyes. The flame-shaped edge between the dark outer flame and the lighter middle flame stays visible by design (dark tips, lighter inner layers).
+- D68: mint Wisp; check that the Wisp reads mint with only a small blue-teal accent at the upper right (outer stop #64D8E4 at 0.7) and the Phantom blue-lavender on 4-trio.
 - D53: in the rightmost column the Wraith anger mark sits 1.27 to 7.2 px inside the scene edge (measured).

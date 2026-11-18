@@ -88,6 +88,13 @@ const LEN_GROWTH = 1.8
 const BED_Y = 79
 const BED_RX = 22
 const BED_RY = 20
+/**
+ * Bed half-width of the middle layer (D67). At its 0.8 scale about P0 the
+ * middle layer's dome reaches local x 35 to 85 above the brow line (core y
+ * 89, local y 81.75), which needs rx 25.2; 26 covers it with a margin. Scaled
+ * about P0 it stays inside the outer bed's box, so the envelope is unchanged.
+ */
+const MIDDLE_BED_RX = 26
 // Break-off (step 7, tuned at the GT-07 living-flame checkpoint). At the
 // split the tip pinches off the tongue's upper end: the tip keeps climbing
 // and shrinks on its own, while the tongue below shrinks back to a shorter
@@ -308,6 +315,16 @@ export function bedFrame(seed: number, tier: FlameTier, t: number): FlameEllipse
   // outline, so head and flame read as one teardrop. Its lower half is hidden
   // behind the body.
   return { x: HEAD_X, y: BED_Y, rx: BED_RX, ry: BED_RY * surgeFor(tier, pulseAt(seed, tier, t)), angle: 0 }
+}
+
+/**
+ * The bed of one Body_Layer: the middle layer's is wider, so its flame covers
+ * its whole dome above the brows and the edge between the outer and middle
+ * layers there follows the flame (D67).
+ */
+export function layerBedFrame(seed: number, tier: FlameTier, layer: FlameLayer, t: number): FlameEllipse {
+  const bed = bedFrame(seed, tier, t)
+  return layer === 1 ? { ...bed, rx: MIDDLE_BED_RX } : bed
 }
 
 function round2(n: number): number {

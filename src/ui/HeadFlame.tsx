@@ -1,14 +1,16 @@
-// Head_Flame of one Body_Layer (GT-07 design, "Flame algorithm").
+// One Body_Layer with its Head_Flame as a single painted shape (GT-07 design,
+// "Flame algorithm", D67).
 //
 // Every Flame_Tongue, break-off tip and the bed is a unit ellipse placed by a
 // single `transform`. The ellipses are drawn white through the figure's gooey
 // filter (blur, then a steep alpha threshold, so close tongues merge and far
-// pieces split apart) into a mask. The mask cuts the flame out of a rectangle
-// painted with the layer's flame gradient. Painting the ellipses directly
-// would not work: a userSpaceOnUse gradient would follow each ellipse's own
-// transform. The bed is a tall dome over the narrow head top, so the flame
-// base is about as wide as the head where it leaves the outline and head and
-// flame read as one teardrop.
+// pieces split apart) into the layer's mask, next to the layer's body path,
+// which is drawn white without the filter so its outline stays smooth. One
+// rectangle painted with the layer's gradient (body and flame together) is
+// cut out by that mask, so body and flame are one shape with no join inside
+// the layer, and the edge between two layers above the eyes is the flame
+// outline. Painting the ellipses directly would not work: a userSpaceOnUse
+// gradient would follow each ellipse's own transform.
 //
 // The first render writes the frame at `frozenAt ?? STILL_T` (live) or
 // STILL_T (still), so jsdom and browsers without requestAnimationFrame show a
@@ -17,10 +19,10 @@
 // re-renders React. A still flame registers nothing.
 
 import { useCallback, useContext, useRef } from 'react'
-import type { JSX } from 'react'
+import type { JSX, ReactNode } from 'react'
 import type { GhostKind } from '../domain/index.ts'
 import { AnimationClockContext, useAnimationFrame } from './flame-loop.ts'
-import { STILL_T, bedFrame, ellipseTransform, tongueFrame } from './flame-model.ts'
+import { STILL_T, ellipseTransform, layerBedFrame, tongueFrame } from './flame-model.ts'
 import type { FlameLayer } from './flame-model.ts'
 import { TIERS } from './ghost-model.ts'
 
@@ -30,10 +32,12 @@ export interface HeadFlameProps {
   readonly layer: FlameLayer
   /** Id of the figure's gooey filter. */
   readonly filterId: string
-  /** Id of this layer's flame gradient. */
-  readonly gradientId: string
-  /** Id for this layer's flame mask; unique per figure and layer. */
+  /** Paint of the whole layer, body and flame (a gradient url or a colour). */
+  readonly fill: string
+  /** Id for this layer's mask; unique per figure and layer. */
   readonly maskId: string
+  /** The layer's body path, filled white; it goes into the mask unfiltered. */
+  readonly body: ReactNode
   /** Live flames follow the animation clock; still flames always show STILL_T. */
   readonly live: boolean
 }
@@ -41,8 +45,8 @@ export interface HeadFlameProps {
 /** Transform of a tip slot whose tongue has no tip in this cycle. */
 const HIDDEN = 'scale(0)'
 
-/** Area the flame may cover, in figure units (head top at y 64). */
-const FLAME_AREA = { x: -10, y: -30, width: 140, height: 120 } as const
+/** Area the layer (flame from y -30, body down to the tail at y 146) may cover, in figure units. */
+const LAYER_AREA = { x: -10, y: -30, width: 140, height: 190 } as const
 
 /** Writes a transform only when it changed, so idle tip slots cost nothing. */
 function writeTransform(el: Element | null | undefined, value: string): void {
@@ -56,8 +60,9 @@ export function HeadFlame({
   tier,
   layer,
   filterId,
-  gradientId,
+  fill,
   maskId,
+  body,
   live,
 }: HeadFlameProps): JSX.Element {
   const { frozenAt } = useContext(AnimationClockContext)
@@ -78,7 +83,7 @@ export function HeadFlame({
       }
       const tierParams = TIERS[tier]
       const children = group.children
-      writeTransform(children[0], ellipseTransform(bedFrame(seed, tierParams, now)))
+      writeTransform(children[0], ellipseTransform(layerBedFrame(seed, tierParams, layer, now)))
       const n = tierParams.tongues[layer]
       const stride = layer === 2 ? 1 : 2
       for (let i = 0; i < n; i += 1) {
@@ -109,13 +114,14 @@ export function HeadFlame({
 
   return (
     <g ref={rootRef}>
-      <mask id={maskId} maskUnits="userSpaceOnUse" {...FLAME_AREA}>
+      <mask id={maskId} maskUnits="userSpaceOnUse" {...LAYER_AREA}>
+        {body}
         <g ref={piecesRef} filter={`url(#${filterId})`} fill="#FFFFFF">
-          <ellipse rx={1} ry={1} transform={ellipseTransform(bedFrame(seed, params, t))} />
+          <ellipse rx={1} ry={1} transform={ellipseTransform(layerBedFrame(seed, params, layer, t))} />
           {pieces}
         </g>
       </mask>
-      <rect {...FLAME_AREA} fill={`url(#${gradientId})`} mask={`url(#${maskId})`} />
+      <rect {...LAYER_AREA} fill={fill} mask={`url(#${maskId})`} />
     </g>
   )
 }

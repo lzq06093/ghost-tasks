@@ -47,6 +47,7 @@ Top to bottom:
 - Round face narrows into small pointed tail
 - Tail curves to lower left
 - Smooth curves everywhere
+- Head and flame read as one shape: no visible edge where the head meets the flame
 - Only tail tip sharp
 - Drawn as SVG and CSS
 - No bitmap images
@@ -98,6 +99,8 @@ Must look like real fire, not wobbling shape.
 - Small (about 0.6)
 - Main gradient: #B6FFD0 → #6FE8E0 → #3C9CF2
 - Inner gradient: #E2FFE9 → #8FDCFF
+- Gradients run diagonally across the body: mint at lower left, blue only as a small accent at upper right
+- Body, flame and glow read mint or teal
 - Fewest, shortest, slowest flames
 - Happy face with open smile
 

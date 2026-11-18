@@ -4,12 +4,14 @@
 import * as fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 import { NUM_RUNS } from '../domain/test-arbitraries.ts'
+import { BODY_PIVOT } from './figure-geometry.ts'
 import {
   blinkClosed,
   blinkInterval,
   bodyScaleAt,
   ellipseTransform,
   floatParams,
+  layerBedFrame,
   peakHeight,
   pulseAt,
   surgeFor,
@@ -164,6 +166,26 @@ describe('flame-model (property)', () => {
         expect(float.amplitudePx).toBeLessThanOrEqual(4)
         expect(float.durationMs).toBeGreaterThanOrEqual(3000)
         expect(float.durationMs).toBeLessThanOrEqual(5000)
+      }),
+      { numRuns: NUM_RUNS },
+    )
+  })
+
+  // D67: the middle layer's wider bed, drawn at its 0.8 scale about P0,
+  // stays inside the outer bed's box, so the flame envelope is unchanged.
+  it('the middle-layer bed stays inside the outer bed', () => {
+    fc.assert(
+      fc.property(arbSeed, arbTier, arbTime, (seed, tier, t) => {
+        const outer = layerBedFrame(seed, tier, 0, t)
+        const middle = layerBedFrame(seed, tier, 1, t)
+        expect(layerBedFrame(seed, tier, 2, t)).toEqual(outer)
+        expect(middle.rx).toBeGreaterThan(outer.rx)
+        const s = 0.8
+        const cx = BODY_PIVOT.x + (middle.x - BODY_PIVOT.x) * s
+        const cy = BODY_PIVOT.y + (middle.y - BODY_PIVOT.y) * s
+        expect(cx - middle.rx * s).toBeGreaterThanOrEqual(outer.x - outer.rx)
+        expect(cx + middle.rx * s).toBeLessThanOrEqual(outer.x + outer.rx)
+        expect(cy - middle.ry * s).toBeGreaterThanOrEqual(outer.y - outer.ry)
       }),
       { numRuns: NUM_RUNS },
     )

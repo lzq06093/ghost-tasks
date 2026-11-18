@@ -3,8 +3,9 @@
 // One aria-hidden SVG in figure units (viewBox 0 0 120 160, head centre
 // (60, 96), body 60 units wide, so the body is half the rendered width).
 // Back to front: the radial glow spot, then the core group that the pulse
-// scales about P0 = (58, 118): blurred halo, outer layer with its flame,
-// hands, middle layer with its flame, white inner layer with its core flame,
+// scales about P0 = (58, 118): blurred halo, outer layer, hands, middle
+// layer and white inner layer (each layer's body and flame are one masked
+// shape with one gradient, D67),
 // the optional white overlay (Phantom Dissolve), the optional front overlay
 // (Wraith Dissolve chains), face and orbit arc. The stars and sparks of the
 // Aura sit outside the core.
@@ -35,6 +36,7 @@ import type { FlameLayer } from './flame-model.ts'
 import { GhostFace } from './GhostFace.tsx'
 import { HeadFlame } from './HeadFlame.tsx'
 import { TIERS, hash01 } from './ghost-model.ts'
+import type { LayerPaint } from './ghost-model.ts'
 
 export type FigureMotion = 'live' | 'still'
 
@@ -101,6 +103,16 @@ function writeBlink(el: SVGGElement | null, closed: boolean): void {
   }
 }
 
+/** One userSpaceOnUse gradient that paints a whole layer, body and flame (D67). */
+function layerGradient(id: string, paint: LayerPaint): JSX.Element {
+  return (
+    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={paint.x1} y1={paint.y1} x2={paint.x2} y2={paint.y2}>
+      {paint.stops.map((s) => (
+        <stop key={s.offset} offset={s.offset} stopColor={s.color} />
+      ))}
+    </linearGradient>
+  )
+}
 function toIdPart(text: string): string {
   return text.replace(/[^A-Za-z0-9]/g, '-')
 }
@@ -223,7 +235,6 @@ export function GhostFigure({
     eye: `${base}-eye`,
     goo: `${base}-goo`,
     halo: `${base}-halo`,
-    flame: [`${base}-flame0`, `${base}-flame1`, `${base}-flame2`] as const,
     mask: [`${base}-mask0`, `${base}-mask1`, `${base}-mask2`] as const,
     orbitClip: `${base}-orbit`,
     orbitBackClip: `${base}-orbit-back`,
@@ -304,28 +315,8 @@ export function GhostFigure({
       className="block"
     >
       <defs>
-        <linearGradient id={ids.main} gradientUnits="userSpaceOnUse" x1={0} y1={145} x2={0} y2={66}>
-          <stop offset={0} stopColor={params.main[0]} />
-          <stop offset={0.5} stopColor={params.main[1]} />
-          <stop offset={1} stopColor={params.main[2]} />
-        </linearGradient>
-        <linearGradient id={ids.inner} gradientUnits="userSpaceOnUse" x1={0} y1={145} x2={0} y2={66}>
-          <stop offset={0} stopColor={params.inner[0]} />
-          <stop offset={1} stopColor={params.inner[1]} />
-        </linearGradient>
-        {/* Flame paints, bottom (head top) to tip. */}
-        <linearGradient id={ids.flame[0]} gradientUnits="userSpaceOnUse" x1={0} y1={72} x2={0} y2={24}>
-          <stop offset={0} stopColor={params.main[1]} />
-          <stop offset={1} stopColor={params.main[2]} />
-        </linearGradient>
-        <linearGradient id={ids.flame[1]} gradientUnits="userSpaceOnUse" x1={0} y1={72} x2={0} y2={24}>
-          <stop offset={0} stopColor={params.inner[0]} />
-          <stop offset={1} stopColor={params.inner[1]} />
-        </linearGradient>
-        <linearGradient id={ids.flame[2]} gradientUnits="userSpaceOnUse" x1={0} y1={72} x2={0} y2={24}>
-          <stop offset={0} stopColor="#FFFFFF" />
-          <stop offset={1} stopColor="#FFFFFF" />
-        </linearGradient>
+        {layerGradient(ids.main, params.paint.outer)}
+        {layerGradient(ids.inner, params.paint.middle)}
         <radialGradient id={ids.glow}>
           <stop offset={0} stopColor={params.glow} stopOpacity={0.5} />
           <stop offset={1} stopColor={params.glow} stopOpacity={0} />
@@ -368,19 +359,16 @@ export function GhostFigure({
 
         {LAYERS.map(({ layer, scale, opacity }) => (
           <g key={layer} transform={scaleAboutPivot(scale) || undefined} opacity={opacity}>
+            {/* Body and flame of the layer are one masked shape with one gradient (D67). */}
             <HeadFlame
               seed={seed}
               tier={tier}
               layer={layer}
               filterId={ids.goo}
-              gradientId={ids.flame[layer]}
-              maskId={ids.mask[layer]}
-              live={live}
-            />
-            <path
-              ref={pathRef(layer + 1)}
-              d={d}
               fill={layer === 0 ? `url(#${ids.main})` : layer === 1 ? `url(#${ids.inner})` : '#FFFFFF'}
+              maskId={ids.mask[layer]}
+              body={<path ref={pathRef(layer + 1)} d={d} fill="#FFFFFF" />}
+              live={live}
             />
             {layer === 0 &&
               HANDS.map((h) => (
