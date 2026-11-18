@@ -42,6 +42,7 @@ Developer tracks status outside the repo.
 - GT-09 Mobile and accessibility
   - Everything works at 360 px width and with the keyboard only
   - prefers-reduced-motion, contrast, a Lighthouse accessibility run
+  - Storage notices: show a one-line notice when loading reports 'recovered' (name the backup key) or 'unavailable', and when a save fails; without it, data loss looks silent to the user
 - GT-10 Visual polish
   - Fonts, colours, fog, transitions, first-run hint, empty-state art
   - Stops on 2026-11-28 whatever its state
