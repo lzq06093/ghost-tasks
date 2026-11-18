@@ -32,7 +32,7 @@ Page and UI colours are listed in ui-style.md. Extra tokens for the ghosts:
 
 ## 3. The ghost ("flame spirit")
 - Body: a round face that narrows into a small tail curving to the lower left.
-  The top of the head is a smooth arc; the flame is not part of the outline.
+  The head and the flame read as one shape, with no visible edge where they meet.
   All curves are smooth; only the tail tip is sharp. The tail tip sways.
 - Three translucent layers of the same shape, scaled about the lower body:
   outer 100% (tier main gradient, about 93% opacity), middle 80% (lighter

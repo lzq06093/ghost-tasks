@@ -103,7 +103,8 @@ function verticalPaint(main: readonly [string, string, string], inner: readonly 
 const PHANTOM_MAIN = ['#B9E4FF', '#9FA6FF', '#6A55E6'] as const
 const PHANTOM_INNER = ['#E6F2FF', '#B7B0FF'] as const
 const WRAITH_MAIN = ['#FFB4E4', '#C084FF', '#5B33C8'] as const
-const WRAITH_INNER = ['#FFE0F4', '#C9A2FF'] as const/** Tier table from docs/visual-design.md sections 2 and 5 and design D17. */
+const WRAITH_INNER = ['#FFE0F4', '#C9A2FF'] as const
+/** Tier table from docs/visual-design.md sections 2 and 5 and design D17. */
 export const TIERS: Readonly<Record<GhostKind, TierParams>> = {
   wisp: {
     scale: 0.6,
