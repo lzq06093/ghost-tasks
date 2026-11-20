@@ -1,6 +1,7 @@
 // UI_Scan_Test (task-list Requirements 9.6, 10.6; tasks.md 6.3, D20;
 // graveyard-ghosts Requirements 5.11, 10.5, 11.1, 11.6; tasks.md 11.3;
-// soul-energy-display Requirement 6.1; tasks.md 1.3).
+// soul-energy-display Requirement 6.1; tasks.md 1.3;
+// mobile-accessibility Requirement 4.1; tasks.md 2.2, D18).
 //
 // Reads src/App.tsx and every file in src/ui/ except this one as raw text
 // through Vite's import.meta.glob, like the storage scan, so no file-system
@@ -22,9 +23,11 @@ const appSources = import.meta.glob<string>('../App.tsx', {
   eager: true,
 })
 
-// Every file that holds demo-only code (tasks.md 6.3).
+// Every file that holds demo-only code (tasks.md 6.3). App.tsx renders the
+// demo-only DemoPill (GT-09 D18).
 const demoSources = import.meta.glob<string>(
   [
+    '../App.tsx',
     '../state/context.ts',
     '../state/provider.tsx',
     '../state/provider.test.ts',
@@ -52,8 +55,10 @@ const KNOWN_PRODUCTION_MODULES = [
   './HeadFlame.tsx',
   './Modal.tsx',
   './SceneBackdrop.tsx',
+  './OverdueAnnouncer.tsx',
   './SceneGhost.tsx',
   './StatusRow.tsx',
+  './StorageNotice.tsx',
   './TaskCard.tsx',
   './TaskForm.tsx',
   './TaskList.tsx',
@@ -69,20 +74,26 @@ const KNOWN_PRODUCTION_MODULES = [
   './messages.ts',
   './motion.ts',
   './order.ts',
+  './overdue-announcement.ts',
+  './storage-notice.ts',
 ]
 
-// The pure ghost modules of GT-07 (graveyard-ghosts Requirement 11.1) and the
-// pure energy display helper of GT-08 (soul-energy-display Requirement 6.1).
+// The pure ghost modules of GT-07 (graveyard-ghosts Requirement 11.1), the
+// pure energy display helper of GT-08 (soul-energy-display Requirement 6.1)
+// and the two Notice_Helpers of GT-09 (mobile-accessibility Requirement 4.1).
 const PURE_MODULES = [
   './easter-egg.ts',
   './energy-display.ts',
   './figure-geometry.ts',
   './flame-model.ts',
   './ghost-model.ts',
+  './overdue-announcement.ts',
+  './storage-notice.ts',
 ]
 
 const DEMO_MODULES = [
   '../App.test.ts',
+  '../App.tsx',
   '../state/context.ts',
   '../state/provider.test.ts',
   '../state/provider.tsx',

@@ -183,9 +183,12 @@ describe('Graveyard_Scene in the Task_Screen', () => {
     const group = scene(root)
     const buttons = ghostButtons(root)
 
-    // The scene sits between the heading and the empty status row slot.
+    // The scene sits between the heading and the empty status row slot. Since
+    // GT-09 the heading is in a header row, followed by the Storage_Notice and
+    // the Overdue_Announcer, so the order is checked in the document.
     const heading = root.querySelector('h1')
-    expect(heading?.nextElementSibling).toBe(group)
+    if (heading === null) throw new Error('no heading')
+    expect(heading.compareDocumentPosition(group) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(group.nextElementSibling?.getAttribute('data-slot')).toBe('status-row')
     expect(group.getAttribute('aria-label')).toBe('Graveyard, 3 ghosts')
     // Three ghosts fill one row, so the scene has the one-row height at 328 px (D30).

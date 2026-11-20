@@ -5,7 +5,7 @@ import { StateProvider, toLocalInstant } from '../state/index.ts'
 import type { ClockSource } from '../state/index.ts'
 import { memoryStorage, mount } from '../state/test-support.ts'
 import type { Mounted } from '../state/test-support.ts'
-import { DemoTimeControl } from './DemoTimeControl.tsx'
+import { DemoPill, DemoTimeControl } from './DemoTimeControl.tsx'
 
 // A fixed time years away from the system time.
 const FAKE_MS = Date.UTC(2031, 2, 14, 9, 26, 0)
@@ -13,11 +13,13 @@ const fakeClock: ClockSource = { now: () => FAKE_MS }
 
 let mounted: Mounted | null = null
 
+/** The panel and the DemoPill, which App places in its header row (GT-09 D9). */
 function renderControl(): Mounted {
   mounted = mount(
     createElement(
       StateProvider,
       { clock: fakeClock, storage: memoryStorage() },
+      createElement(DemoPill),
       createElement(DemoTimeControl),
     ),
   )

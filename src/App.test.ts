@@ -54,8 +54,21 @@ function seeded(state: AppState): MemoryStorage {
   return memoryStorage([[STORAGE_KEY, JSON.stringify(state)]])
 }
 
-function renderApp(storage: MemoryStorage = memoryStorage()): HTMLElement {
-  mounted = mount(createElement(StateProvider, { clock: fakeClock, storage }, createElement(App)))
+function renderApp(storage: MemoryStorage = memoryStorage(), clock: ClockSource = fakeClock): HTMLElement {
+  mounted = mount(createElement(StateProvider, { clock, storage }, createElement(App)))
+  return mounted.container
+}
+
+/** DEMO-ONLY (GT-06 D1): App with the DemoTimeControl beside it, as in main.tsx. */
+function renderWithDemoControl(storage: MemoryStorage = memoryStorage()): HTMLElement {
+  mounted = mount(
+    createElement(
+      StateProvider,
+      { clock: fakeClock, storage },
+      createElement(App),
+      createElement(DemoTimeControl),
+    ),
+  )
   return mounted.container
 }
 
@@ -325,19 +338,6 @@ describe('Task_Screen delete (8.1, 8.2, 8.3, 8.5, 10.2, 10.3)', () => {
 describe('Task_Screen demo past-due checkbox (9.1, 9.2, 9.3), DEMO-ONLY (GT-06 D1)', () => {
   const DEMO_LABEL = 'Allow past due time (demo)'
 
-  /** App with the DemoTimeControl beside it, as in main.tsx. */
-  function renderWithDemoControl(storage: MemoryStorage = memoryStorage()): HTMLElement {
-    mounted = mount(
-      createElement(
-        StateProvider,
-        { clock: fakeClock, storage },
-        createElement(App),
-        createElement(DemoTimeControl),
-      ),
-    )
-    return mounted.container
-  }
-
   function hasDemoCheckbox(root: HTMLElement): boolean {
     return Array.from(root.querySelectorAll('label')).some(
       (label) => label.textContent === DEMO_LABEL,
@@ -507,5 +507,346 @@ describe('Status_Row and Scene_Brightness (GT-08 1.1, 4.1, 4.2, 4.3, 6.3)', () =
       if (element === null) throw new Error('missing element')
       expectUndimmed(element)
     }
+  })
+})
+
+// ---------------------------------------------------------------------------
+// GT-09 task 2.3: the Storage_Notice and the Overdue_Announcer
+// (mobile-accessibility Requirements 1, 2 and 4.2).
+
+// The notice texts of Requirement 1, written out here rather than imported,
+// so the test checks the components against the requirement itself.
+const UNAVAILABLE_NOTICE =
+  "This browser isn't letting us save, so your changes will be lost when you close the page."
+const RECOVERED_NO_BACKUP_NOTICE =
+  "We couldn't read your saved tasks, so nothing will be saved in this session to keep them safe."
+const SAVE_FAILED_NOTICE = "We couldn't save your latest change. We'll try again with your next one."
+
+function recoveredNotice(backupKey: string): string {
+  return `We couldn't read your saved tasks, so we kept a copy under "${backupKey}" and started a fresh list.`
+}
+
+const CORRUPT_TEXT = '{not json'
+/** The first Backup_Candidate at App_Now, where load backs up unreadable text. */
+const BACKUP_KEY = `ghost-tasks:corrupt:${NOW}`
+
+/** A MemoryStorage whose setItem throws a quota error while `failSet` is true. */
+interface SwitchableStorage extends MemoryStorage {
+  failSet: boolean
+}
+
+function switchableStorage(entries: Iterable<readonly [string, string]> = []): SwitchableStorage {
+  const base = memoryStorage(entries)
+  const storage: SwitchableStorage = {
+    failSet: false,
+    get getItemCalls(): number {
+      return base.getItemCalls
+    },
+    get setItemCalls(): number {
+      return base.setItemCalls
+    },
+    getItem: (key) => base.getItem(key),
+    setItem(key, value): void {
+      if (storage.failSet) {
+        throw new DOMException('The quota has been exceeded.', 'QuotaExceededError')
+      }
+      base.setItem(key, value)
+    },
+    removeItem: (key) => base.removeItem(key),
+    peek: (key) => base.peek(key),
+  }
+  return storage
+}
+
+function storageNotice(root: HTMLElement): HTMLElement {
+  const found = root.querySelector<HTMLElement>('[data-slot="storage-notice"]')
+  if (found === null) throw new Error('no Storage_Notice region')
+  return found
+}
+
+function announcer(root: HTMLElement): HTMLElement {
+  const found = root.querySelector<HTMLElement>('[data-slot="overdue-announcer"]')
+  if (found === null) throw new Error('no Overdue_Announcer region')
+  return found
+}
+
+/** The `aria-label` of every Scene_Ghost. */
+function ghostLabels(root: HTMLElement): string[] {
+  return Array.from(sceneRoot(root).querySelectorAll('button[aria-label]')).map(
+    (button) => button.getAttribute('aria-label') ?? '',
+  )
+}
+
+/** True when `later` comes after `earlier` in document order. */
+function follows(earlier: Node, later: Node): boolean {
+  return (earlier.compareDocumentPosition(later) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
+}
+
+/** The datetime-local value for `ms` in the local time zone. */
+function localInput(ms: number): string {
+  const value = instantToLocalInput(toLocalInstant(ms))
+  if (value === null) throw new Error('no local input value')
+  return value
+}
+
+/** Adds a task through the add form; Due keeps its default unless `due` is given. */
+function addThroughForm(root: HTMLElement, title: string, due?: string): void {
+  click(buttonNamed(root, 'Add task'))
+  typeInto(field(root, 'Title'), title)
+  if (due !== undefined) typeInto(field(root, 'Due'), due)
+  click(buttonNamed(root, 'Save'))
+  if (openDialog(root) !== null) throw new Error(`the add form for "${title}" stayed open`)
+}
+
+/** Collects the mutation records of `target` and its subtree. */
+interface MutationRecorder {
+  /** Every record since the last call, delivered or still queued. */
+  take(): MutationRecord[]
+}
+
+const observers: MutationObserver[] = []
+
+function recordMutations(target: Node): MutationRecorder {
+  const seen: MutationRecord[] = []
+  const observer = new MutationObserver((records) => {
+    seen.push(...records)
+  })
+  observer.observe(target, { childList: true, subtree: true, characterData: true, attributes: true })
+  observers.push(observer)
+  return {
+    take(): MutationRecord[] {
+      seen.push(...observer.takeRecords())
+      return seen.splice(0)
+    },
+  }
+}
+
+/** Text nodes the records added, directly or inside an added element, each once. */
+function addedTextNodes(records: readonly MutationRecord[]): Text[] {
+  const found = new Set<Text>()
+  for (const record of records) {
+    for (const node of Array.from(record.addedNodes)) {
+      if (node instanceof Text) {
+        found.add(node)
+        continue
+      }
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)
+      for (let text = walker.nextNode(); text !== null; text = walker.nextNode()) {
+        if (text instanceof Text) found.add(text)
+      }
+    }
+  }
+  return Array.from(found)
+}
+
+describe('Storage_Notice (GT-09 1.1 to 1.8, 4.2)', () => {
+  afterEach(() => {
+    window.history.replaceState(null, '', '/')
+  })
+
+  it('recovered with a key: shows the full key below the heading, above the scene, in a polite region with no button (1.1, 1.7)', () => {
+    const storage = memoryStorage([[STORAGE_KEY, CORRUPT_TEXT]])
+    const root = renderApp(storage)
+
+    // The unreadable text was kept under the key the notice names.
+    expect(storage.peek(BACKUP_KEY)).toBe(CORRUPT_TEXT)
+
+    const region = storageNotice(root)
+    const paragraphs = region.querySelectorAll('p')
+    expect(paragraphs).toHaveLength(1)
+    const notice = paragraphs[0]
+    expect(notice.textContent).toBe(recoveredNotice(BACKUP_KEY))
+    expect(region.textContent).toBe(recoveredNotice(BACKUP_KEY))
+
+    // Inside the polite live region, with no dismiss control (1.7, D4).
+    expect(region.getAttribute('role')).toBe('status')
+    expect(notice.closest('[role="status"]')).toBe(region)
+    expect(region.querySelector('button')).toBeNull()
+
+    // In the page flow, directly below the heading row and above the scene (1.7, D3).
+    const h1 = root.querySelector('h1')
+    if (h1 === null) throw new Error('no page heading')
+    expect(region.previousElementSibling).toBe(h1.closest('header'))
+    expect(follows(h1, notice)).toBe(true)
+    expect(follows(notice, sceneRoot(root))).toBe(true)
+    for (const element of [region, notice]) {
+      expect(element.className).not.toMatch(/\b(fixed|absolute|sticky)\b/)
+    }
+  })
+
+  it('recovered with a null key: no backup could be written, so nothing will be saved (1.2)', () => {
+    // getItem finds the unreadable text and every setItem throws, so load
+    // cannot write the backup and turns saving off.
+    const storage = switchableStorage([[STORAGE_KEY, CORRUPT_TEXT]])
+    storage.failSet = true
+    const root = renderApp(storage)
+
+    expect(storage.peek(STORAGE_KEY)).toBe(CORRUPT_TEXT)
+    expect(storageNotice(root).textContent).toBe(RECOVERED_NO_BACKUP_NOTICE)
+  })
+
+  it('unavailable: getItem throws (1.3)', () => {
+    const root = renderApp(memoryStorage([], { failGet: true }))
+
+    expect(storageNotice(root).textContent).toBe(UNAVAILABLE_NOTICE)
+  })
+
+  it('save failed: shows the save-failure notice, and the next successful save removes it (1.4, 1.8)', () => {
+    const storage = switchableStorage()
+    const root = renderApp(storage)
+    expect(storageNotice(root).textContent).toBe('')
+
+    storage.failSet = true
+    addThroughForm(root, 'Lab report')
+    expect(storageNotice(root).textContent).toBe(SAVE_FAILED_NOTICE)
+
+    storage.failSet = false
+    addThroughForm(root, 'Essay draft')
+    const region = storageNotice(root)
+    expect(region.textContent).toBe('')
+    expect(region.querySelector('p')).toBeNull()
+    expect(storedState(storage).tasks.map((task) => task.title).sort()).toStrictEqual([
+      'Essay draft',
+      'Lab report',
+    ])
+  })
+
+  it('priority: a failing save after a recovery with a key shows only the save-failure notice (1.6)', () => {
+    const storage = switchableStorage([[STORAGE_KEY, CORRUPT_TEXT]])
+    const root = renderApp(storage)
+    expect(storageNotice(root).textContent).toBe(recoveredNotice(BACKUP_KEY))
+
+    storage.failSet = true
+    addThroughForm(root, 'Lab report')
+
+    const region = storageNotice(root)
+    expect(region.querySelectorAll('p')).toHaveLength(1)
+    expect(region.textContent).toBe(SAVE_FAILED_NOTICE)
+  })
+
+  it('demo pause: "+1 hour" then an add saves nothing and shows no notice (1.5), DEMO-ONLY (GT-06 D1)', () => {
+    window.history.replaceState(null, '', '/?debug=1')
+    const storage = memoryStorage()
+    const root = renderWithDemoControl(storage)
+
+    click(buttonNamed(root, '+1 hour'))
+    const savesBefore = storage.setItemCalls
+    addThroughForm(root, 'Lab report')
+
+    // Saving is paused in demo time, so the add was not written.
+    expect(openCards(root).map(cardTitle)).toStrictEqual(['Lab report'])
+    expect(storage.setItemCalls).toBe(savesBefore)
+    const region = storageNotice(root)
+    expect(region.textContent).toBe('')
+    expect(region.querySelector('p')).toBeNull()
+  })
+
+  it.each([
+    { kind: 'empty', storage: (): MemoryStorage => memoryStorage() },
+    {
+      kind: 'loaded',
+      storage: (): MemoryStorage => seeded(buildState({ current: [input('essay', 'Essay draft', DAY_MS)] })),
+    },
+  ])('normal ($kind storage): the region is present and empty (1.8)', ({ storage }) => {
+    const root = renderApp(storage())
+
+    const region = storageNotice(root)
+    expect(region.getAttribute('role')).toBe('status')
+    expect(region.textContent).toBe('')
+    expect(region.childElementCount).toBe(0)
+  })
+})
+
+// DEMO-ONLY (GT-06 D1): the jumps use the demo time control.
+describe('Overdue_Announcer (GT-09 2.1, 2.2, 2.4, 2.5, 4.2)', () => {
+  afterEach(() => {
+    for (const observer of observers.splice(0)) observer.disconnect()
+    window.history.replaceState(null, '', '/')
+  })
+
+  interface Jump {
+    readonly root: HTMLElement
+    readonly region: HTMLElement
+    readonly recorder: MutationRecorder
+    /** Text nodes the "+3 days" jump added to the region. */
+    readonly added: readonly Text[]
+  }
+
+  /**
+   * A task titled `title` due in one day, then "+3 days": it turns overdue.
+   * `hauntedTitle` adds a task that is already overdue at real time.
+   */
+  function jumpThreeDays(title: string, hauntedTitle?: string): Jump {
+    window.history.replaceState(null, '', '/?debug=1')
+    const earlier = hauntedTitle === undefined ? [] : [input('haunted', hauntedTitle, -HOUR_MS)]
+    const storage = seeded(buildState({ earlier, current: [input('task', title, DAY_MS)] }))
+    const root = renderWithDemoControl(storage)
+    const region = announcer(root)
+    expect(region.textContent).toBe('')
+    expect(ghostLabels(root)).toHaveLength(earlier.length)
+
+    const recorder = recordMutations(region)
+    click(buttonNamed(root, '+3 days'))
+    const labels = ghostLabels(root)
+    expect(labels).toContain(`${title}, 2 days overdue`)
+    expect(labels).toHaveLength(earlier.length + 1)
+    return { root, region, recorder, added: addedTextNodes(recorder.take()) }
+  }
+
+  it('announce: "+3 days" says "<title> is now overdue" with exactly one added text node (2.1, 2.5)', () => {
+    const { region, added } = jumpThreeDays('Essay draft')
+
+    expect(region.getAttribute('role')).toBe('status')
+    expect(region.textContent).toBe('Essay draft is now overdue')
+    expect(added).toHaveLength(1)
+    expect(added[0].data).toBe('Essay draft is now overdue')
+  })
+
+  it('Back to real time: a new Load_Result is a new baseline, with no further mutation (2.2)', () => {
+    const { root, region, recorder, added } = jumpThreeDays('Essay draft', 'Lab report')
+    // "Lab report" was already overdue, so only the new ghost is named.
+    expect(region.textContent).toBe('Essay draft is now overdue')
+    expect(added).toHaveLength(1)
+
+    // Delete the already-overdue task in demo time; demo changes are not saved.
+    click(buttonNamed(root, 'Delete Lab report'))
+    click(buttonNamed(root, 'Delete'))
+    expect(ghostLabels(root)).toStrictEqual(['Essay draft, 2 days overdue'])
+    expect(recorder.take()).toStrictEqual([])
+
+    click(buttonNamed(root, 'Back to real time'))
+
+    // The reload brings "Lab report" back as a ghost that the previous render
+    // did not have; only the new-baseline rule keeps the region silent.
+    expect(Array.from(root.querySelectorAll('span')).some((span) => span.textContent === 'Demo time')).toBe(false)
+    expect(ghostLabels(root)).toStrictEqual(['Lab report, 1 hour overdue'])
+    expect(recorder.take()).toStrictEqual([])
+    expect(region.textContent).toBe('Essay draft is now overdue')
+  })
+
+  it('first render with an overdue task already saved: the region is present and empty (2.2, 2.5)', () => {
+    const storage = memoryStorage()
+    const first = renderApp(storage)
+    addThroughForm(first, 'Essay draft', localInput(FAKE_MS + HOUR_MS))
+    expect(storedState(storage).tasks.map((task) => task.title)).toStrictEqual(['Essay draft'])
+    mounted?.unmount()
+    mounted = null
+
+    const later: ClockSource = { now: () => FAKE_MS + 5 * HOUR_MS }
+    const root = renderApp(storage, later)
+
+    // The task is a ghost from the first render on, and nothing was said.
+    expect(ghostLabels(root)).toStrictEqual(['Essay draft, 4 hours overdue'])
+    const region = announcer(root)
+    expect(region.getAttribute('role')).toBe('status')
+    expect(region.textContent).toBe('')
+  })
+
+  it('literal title: "<b>x</b>" is read as text and creates no element (2.4)', () => {
+    const { region, added } = jumpThreeDays('<b>x</b>')
+
+    expect(region.textContent).toBe('<b>x</b> is now overdue')
+    expect(region.querySelector('b')).toBeNull()
+    expect(added).toHaveLength(1)
   })
 })

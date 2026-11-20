@@ -1,5 +1,6 @@
-// The Task_Screen (Requirement 1): heading, the Graveyard_Scene (GT-07), the
-// Status_Row (GT-08), the Task_List, the fixed Add_Button
+// The Task_Screen (Requirement 1): the heading row with the Demo_Pill, the
+// Storage_Notice and the Overdue_Announcer (GT-09), the Graveyard_Scene
+// (GT-07), the Status_Row (GT-08), the Task_List, the fixed Add_Button
 // and at most one dialog. App only holds which dialog is open, where focus
 // goes when it closes (design "Behaviour") and which card glows after a tap
 // on its ghost (GT-07 8.7); every rule lives in the domain.
@@ -10,8 +11,11 @@ import type { TaskId } from './domain/index.ts'
 import { useAppState } from './state/index.ts'
 import { ADD_BUTTON } from './ui/classes.ts'
 import { DeleteDialog } from './ui/DeleteDialog.tsx'
+import { DemoPill } from './ui/DemoTimeControl.tsx'
 import { GraveyardScene } from './ui/GraveyardScene.tsx'
+import { OverdueAnnouncer } from './ui/OverdueAnnouncer.tsx'
 import { StatusRow } from './ui/StatusRow.tsx'
+import { StorageNotice } from './ui/StorageNotice.tsx'
 import { TaskForm } from './ui/TaskForm.tsx'
 import { TaskList } from './ui/TaskList.tsx'
 
@@ -119,7 +123,14 @@ function App(): JSX.Element {
   return (
     <div className="min-h-dvh bg-[#171230] font-sans text-[#EDE7FF]">
       <main className="mx-auto w-full max-w-xl px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]">
-        <h1 className="text-3xl font-bold">Ghost Tasks</h1>
+        {/* The pill is a flex item beside the heading, so it covers nothing (GT-09 D9). */}
+        <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <h1 className="text-3xl font-bold">Ghost Tasks</h1>
+          {/* DEMO-ONLY (GT-06 D1): badge while demo time is on. */}
+          <DemoPill />
+        </header>
+        <StorageNotice />
+        <OverdueAnnouncer />
         <GraveyardScene
           ghosts={ghosts}
           tasks={state.tasks}
