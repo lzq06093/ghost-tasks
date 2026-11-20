@@ -1213,7 +1213,7 @@ staged by name, not pushed and not amended. Staged files:
 - `.kiro/specs/domain-core/tasks.md`, `.kiro/specs/domain-core/tasks.meta.json`
 
 `.kiro/steering/structure.md` is not staged (it was committed in
-`dfc0671`). No dependency is added, so `package.json` and
+`d568cfc`). No dependency is added, so `package.json` and
 `package-lock.json` stay out of the commit. After the commit, the report
 shows `git status` and lists any tracker changes made after it.
 

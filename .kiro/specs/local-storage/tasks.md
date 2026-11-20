@@ -61,7 +61,7 @@ Rules that apply to every task:
 
   - [x] 1.2 Check the import rules in `.kiro/steering/structure.md` without editing it
     - Run `Select-String -Path .kiro/steering/structure.md -SimpleMatch -Pattern '## Four layers','src/domain/ imports nothing outside src/domain/.','src/storage/ imports the domain only through src/domain/index.ts.','src/state/ may import src/domain/index.ts and src/storage/index.ts.','src/ui/ may import src/state/ and src/domain/index.ts.','Test files may also import src/domain/test-arbitraries.ts.','Layer may only import'` and show the output: the five import rules from Requirement 1.1 appear right after `## Four layers`, and the sentence "Layer may only import from layers below it." does not appear
-    - Run `git diff --stat -- .kiro/steering/structure.md` and show that it is empty (the file is as committed in `dfc0671`)
+    - Run `git diff --stat -- .kiro/steering/structure.md` and show that it is empty (the file is as committed in `d568cfc`)
     - If a check fails, stop and report it; do not edit the file
     - _Requirements: 1.1, 1.2, 1.3_
     - _Properties: none_

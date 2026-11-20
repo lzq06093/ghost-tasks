@@ -71,7 +71,7 @@ Build the pure helpers first, then the Status_Row components, then wire brightne
     - Allow at most two rounds of fixes; if a shot still fails, stop before the commit and ask the developer, naming the failing shot
     - _Requirements: 1.2, 1.3, 4.1, 4.2, 6.4, 6.5, 6.6_
 
-- [-] 5. Final checkpoint and commit
+- [x] 5. Final checkpoint and commit
   - Run `npm test`, `npm run build` and `npm run lint` and show each output with exit code 0; start `npm run dev` with `control_pwsh_process`, show `Invoke-WebRequest -UseBasicParsing` on the `Local:` URL returning `StatusCode` 200, then stop the process
   - Show that `git status --porcelain -- src/domain src/storage src/state package.json package-lock.json` prints nothing, so no layer outside `src/ui/` changed and no dependency was added
   - Only when task 4.2 and every check above passed: stage by name `src/ui/energy-display.ts`, `src/ui/energy-display.test.ts`, `src/ui/energy-display.property.test.ts`, `src/ui/StatusRow.tsx`, `src/ui/StatusRow.test.ts`, `src/ui/ui-scan.test.ts`, `src/ui/SceneBackdrop.tsx`, `src/ui/GraveyardScene.tsx`, `src/App.tsx`, `src/App.test.ts`, `src/index.css`, `src/preview.tsx`, and `.kiro/specs/soul-energy-display/` `requirements.md`, `design.md`, `tasks.md`, `.config.kiro`; commit "GT-08: add Soul Energy meter, streak badge and scene brightness"; never push

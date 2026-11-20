@@ -6,13 +6,13 @@ This spec (backlog item GT-04) covers the storage layer of Ghost Tasks in
 `src/storage/`: reading the AppState from localStorage, validating it,
 backing up stored data that cannot be used, and writing the AppState back.
 It also covers one documentation fix in `.kiro/steering/structure.md`
-(Requirement 1), which was already committed separately in `dfc0671`.
+(Requirement 1), which was already committed separately in `d568cfc`.
 
 In scope:
 
 - `src/storage/` with its public entry point `src/storage/index.ts`.
 - The import-rule fix in `.kiro/steering/structure.md` (already committed in
-  `dfc0671`; checked, not changed, by this item).
+  `d568cfc`; checked, not changed, by this item).
 - New exports of existing helpers in `src/domain/index.ts` (Requirement 10).
 
 Out of scope: UI, the state layer (reducer, Context, clock), settling energy
@@ -20,7 +20,7 @@ after a load (done by the state layer in GT-05), any change to the behavior of
 files in `src/domain/`, and new dependencies.
 
 The domain layer built in GT-03 (spec `.kiro/specs/domain-core/`, commit
-`6695c00`) is used through `src/domain/index.ts` only.
+`b0ddbd7`) is used through `src/domain/index.ts` only.
 
 Process constraints for the later phases (from the brief): every checkpoint
 in the task list runs in dependency order before the commit, and the task list
@@ -139,7 +139,7 @@ Notes, no decision needed:
 2. THE file `.kiro/steering/structure.md` SHALL contain the import rules of criterion 1 in place of the sentence "Layer may only import from layers below it.", which no longer appears in the file.
 3. THE file `.kiro/steering/structure.md` SHALL keep every line outside the replaced sentence unchanged.
 
-Note: this change was committed separately in `dfc0671` ("Add roadmap steering
+Note: this change was committed separately in `d568cfc` ("Add roadmap steering
 and explicit import rules"). The criteria above still hold and are checked
 against the current file, but the Delivery commit does not include
 `.kiro/steering/structure.md`.
@@ -311,6 +311,6 @@ against the current file, but the Delivery commit does not include
 2. WHEN the Delivery is reported done, THE Delivery report SHALL confirm that `npm run dev` was started, that the page loaded, and that the dev server was stopped afterwards.
 3. THE Delivery SHALL be one local commit with the message `GT-04: add local storage with validation and backups`, created with files staged by name, not pushed and not amended.
 4. THE Delivery commit SHALL stage exactly these files: the files under `src/storage/`, `src/domain/index.ts`, `src/domain/test-arbitraries.ts` (comment change of Requirement 10.4), the four local-storage spec files (`.kiro/specs/local-storage/.config.kiro`, `requirements.md`, `design.md` and `tasks.md`), `.kiro/specs/local-storage/tasks.meta.json` (created by the task tracker while the tasks run), and the GT-03 tracking files `.kiro/specs/domain-core/tasks.md` and `.kiro/specs/domain-core/tasks.meta.json`.
-5. THE Delivery commit SHALL leave `.kiro/steering/structure.md` out of the staged files, because that file was committed in `dfc0671`.
+5. THE Delivery commit SHALL leave `.kiro/steering/structure.md` out of the staged files, because that file was committed in `d568cfc`.
 6. WHEN the commit is made, THE Delivery report SHALL show the output of `git status` run after the commit and SHALL list the tracker changes made after the commit.
 7. THE Delivery SHALL add no new dependency.
