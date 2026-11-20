@@ -1,5 +1,5 @@
 import { act, createElement } from 'react'
-import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import {
   DAY_MS,
   HOUR_MS,
@@ -399,5 +399,113 @@ describe('Task_Screen demo past-due checkbox (9.1, 9.2, 9.3), DEMO-ONLY (GT-06 D
     click(buttonNamed(root, 'Edit Essay draft'))
     expect(openDialog(root)).not.toBeNull()
     expect(hasDemoCheckbox(root)).toBe(false)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// GT-08 task 2.3: the Status_Row in its slot and the Scene_Brightness dim.
+
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+
+/** Turns Reduced_Motion on: src/ui/motion.ts reads this media query. */
+function stubReducedMotion(): void {
+  vi.stubGlobal('matchMedia', (query: string) => {
+    const list = {
+      matches: query === REDUCED_MOTION_QUERY,
+      media: query,
+      onchange: null,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      dispatchEvent: () => false,
+    }
+    // Only the members the app reads are provided.
+    return list as unknown as MediaQueryList
+  })
+}
+
+function sceneRoot(root: HTMLElement): HTMLElement {
+  const found = root.querySelector<HTMLElement>('main > [role="group"]')
+  if (found === null) throw new Error('no Graveyard_Scene')
+  return found
+}
+
+function statusRow(root: HTMLElement): HTMLElement {
+  const found = root.querySelector<HTMLElement>('[data-slot="status-row"]')
+  if (found === null) throw new Error('no Status_Row')
+  return found
+}
+
+/** The element carries no filter and no dim style of its own (4.2). */
+function expectUndimmed(element: Element): void {
+  const style = (element as HTMLElement).style
+  expect(style.filter).toBe('')
+  expect(style.opacity).toBe('')
+  expect(element.getAttribute('filter')).toBeNull()
+  expect(element.getAttribute('class') ?? '').not.toMatch(/\b(brightness|grayscale)-/)
+}
+
+/** Soul_Energy 0 with one haunted task, so the scene shows one ghost. */
+function zeroEnergyStorage(): MemoryStorage {
+  const state = buildState({ earlier: [input('haunted', 'Essay draft', -HOUR_MS)] })
+  return seeded({ ...state, soulEnergy: 0 })
+}
+
+describe('Status_Row and Scene_Brightness (GT-08 1.1, 4.1, 4.2, 4.3, 6.3)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('fills the status-row slot between the scene and the Task_List, with nothing aria-hidden (1.1)', () => {
+    const root = renderApp()
+    const row = statusRow(root)
+
+    expect(root.querySelectorAll('[data-slot="status-row"]')).toHaveLength(1)
+    expect(row.previousElementSibling).toBe(sceneRoot(root))
+    expect(row.compareDocumentPosition(heading(root)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(row.textContent).toContain('Soul Energy')
+    expect(row.querySelector('[role="meter"]')).not.toBeNull()
+    expect(row.querySelector('[role="status"]')).not.toBeNull()
+
+    expect(row.closest('[aria-hidden]')).toBeNull()
+    expect(row.querySelector('[aria-hidden]')).toBeNull()
+  })
+
+  it.each([
+    { reduced: false, mode: 'full motion' },
+    { reduced: true, mode: 'Reduced_Motion' },
+  ])('at Soul_Energy 0 dims only the backdrop, opacity 0.5 over 600 ms, in $mode (4.1, 4.2, 4.3, 6.3)', ({ reduced }) => {
+    if (reduced) stubReducedMotion()
+    const root = renderApp(zeroEnergyStorage())
+    const scene = sceneRoot(root)
+    if (reduced) expect(scene.dataset.mode).toBe('reduced')
+    else expect(scene.dataset.mode).not.toBe('reduced')
+
+    const row = statusRow(root)
+    expect(row.querySelector('[role="meter"]')?.getAttribute('aria-valuenow')).toBe('0')
+
+    // The dim rect is the backdrop SVG's own child, not an overlay on the scene.
+    const backdrop = scene.querySelector<SVGSVGElement>(':scope > svg')
+    if (backdrop === null) throw new Error('no backdrop SVG')
+    expect(backdrop.getAttribute('aria-hidden')).toBe('true')
+    const dim = root.querySelectorAll<SVGRectElement>('[data-part="backdrop-dim"]')
+    expect(dim).toHaveLength(1)
+    expect(dim[0].parentElement).toBe(backdrop)
+    expect(dim[0].style.opacity).toBe('0.5')
+    expect(dim[0].style.transition).toContain('opacity')
+    expect(dim[0].style.transition).toContain('600ms')
+
+    // The ghost is drawn outside the backdrop, so the dim never covers it.
+    const ghost = scene.querySelector<HTMLButtonElement>('button[aria-label]')
+    if (ghost === null) throw new Error('no Scene_Ghost')
+    expect(backdrop.contains(ghost)).toBe(false)
+
+    const taskList = heading(root).closest('section')
+    if (taskList === null) throw new Error('no Task_List section')
+    for (const element of [scene, ghost, ghost.parentElement, row, taskList]) {
+      if (element === null) throw new Error('missing element')
+      expectUndimmed(element)
+    }
   })
 })

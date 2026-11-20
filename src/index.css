@@ -809,3 +809,61 @@
     animation-duration: 300ms;
   }
 }
+
+/* Energy_Feedback (GT-08 Requirements 5.1, 5.6, 5.7). StatusRow.tsx sets
+   gt-energy-rise in the full mode and gt-energy-fade under Reduced_Motion or
+   Busy_Mode. Both run once for 1.6 s, as long as the feedback's timeout:
+   opacity 0 to 1 over the first 10%, held until 40%, 0 at the end. The rise
+   also moves up 12 px over the whole run. They start when the slot mounts,
+   so they do not use gt-anim and are not frozen by --gt-t. */
+.gt-energy-rise,
+.gt-energy-fade {
+  animation-duration: 1600ms;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+
+.gt-energy-rise {
+  animation-name: gt-energy-rise;
+}
+
+.gt-energy-fade {
+  animation-name: gt-energy-fade;
+}
+
+@keyframes gt-energy-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  10%,
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes gt-energy-fade {
+  0% {
+    opacity: 0;
+  }
+  10%,
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* CSS fallback: the browser asks for less motion, so the rise becomes the
+   opacity-only fade even before script has switched the mode. */
+@media (prefers-reduced-motion: reduce) {
+  .gt-energy-rise {
+    animation-name: gt-energy-fade;
+  }
+}

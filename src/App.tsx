@@ -1,5 +1,5 @@
-// The Task_Screen (Requirement 1): heading, the Graveyard_Scene (GT-07), an
-// empty slot for the status row (GT-08), the Task_List, the fixed Add_Button
+// The Task_Screen (Requirement 1): heading, the Graveyard_Scene (GT-07), the
+// Status_Row (GT-08), the Task_List, the fixed Add_Button
 // and at most one dialog. App only holds which dialog is open, where focus
 // goes when it closes (design "Behaviour") and which card glows after a tap
 // on its ghost (GT-07 8.7); every rule lives in the domain.
@@ -11,6 +11,7 @@ import { useAppState } from './state/index.ts'
 import { ADD_BUTTON } from './ui/classes.ts'
 import { DeleteDialog } from './ui/DeleteDialog.tsx'
 import { GraveyardScene } from './ui/GraveyardScene.tsx'
+import { StatusRow } from './ui/StatusRow.tsx'
 import { TaskForm } from './ui/TaskForm.tsx'
 import { TaskList } from './ui/TaskList.tsx'
 
@@ -119,9 +120,14 @@ function App(): JSX.Element {
     <div className="min-h-dvh bg-[#171230] font-sans text-[#EDE7FF]">
       <main className="mx-auto w-full max-w-xl px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]">
         <h1 className="text-3xl font-bold">Ghost Tasks</h1>
-        <GraveyardScene ghosts={ghosts} tasks={state.tasks} now={now} onGhostTap={onGhostTap} />
-        {/* Empty until GT-08; no height, so nothing meaningless shows (D13). */}
-        <div data-slot="status-row" aria-hidden="true" />
+        <GraveyardScene
+          ghosts={ghosts}
+          tasks={state.tasks}
+          now={now}
+          onGhostTap={onGhostTap}
+          soulEnergy={state.soulEnergy}
+        />
+        <StatusRow />
         <TaskList
           tasks={state.tasks}
           now={now}

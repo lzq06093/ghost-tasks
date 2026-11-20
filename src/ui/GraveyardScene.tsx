@@ -34,6 +34,7 @@
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, JSX, RefObject } from 'react'
 import type { Ghost, Task, TaskId } from '../domain/index.ts'
+import { sceneBrightness } from './energy-display.ts'
 import { AnimationClockContext } from './flame-loop.ts'
 import {
   exitDurationMs,
@@ -63,6 +64,11 @@ export interface GraveyardSceneProps {
    * Only the Preview_Page sets it (`rm=1`); App leaves it out.
    */
   readonly forceReducedMotion?: boolean
+  /**
+   * Soul_Energy, 0 to 100; sets the backdrop's Scene_Brightness (GT-08 4.1,
+   * D20). The default of 100 keeps callers without it at full brightness.
+   */
+  readonly soulEnergy?: number
 }
 
 /** Scene width before the first measurement: the content width at a 360 px viewport. */
@@ -129,6 +135,7 @@ export function GraveyardScene({
   now,
   onGhostTap,
   forceReducedMotion = false,
+  soulEnergy = 100,
 }: GraveyardSceneProps): JSX.Element {
   const { frozenAt } = useContext(AnimationClockContext)
   const rootRef = useRef<HTMLDivElement>(null)
@@ -215,7 +222,7 @@ export function GraveyardScene({
       className={`relative mt-4 w-full overflow-hidden rounded-3xl gt-mode-${mode}${heightMotion}${frozen ? ' gt-frozen' : ''}`}
       style={style}
     >
-      <SceneBackdrop />
+      <SceneBackdrop brightness={sceneBrightness(soulEnergy)} />
       {entries.map((entry) => (
         <SceneGhost
           key={entry.taskId}

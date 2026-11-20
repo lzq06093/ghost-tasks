@@ -87,7 +87,16 @@ function starStyle(star: SkyStar): CSSProperties {
   return { '--gt-delay': `${star.delayMs}ms`, '--gt-dur': `${star.durationMs}ms` } as CSSProperties
 }
 
-export function SceneBackdrop(): JSX.Element {
+export interface SceneBackdropProps {
+  /**
+   * Scene_Brightness, 0.5 to 1 (GT-08 Requirement 4.1). A black rect with
+   * opacity 1 - brightness dims the backdrop only (D12); the ghosts are drawn
+   * after this SVG, so they are never dimmed (4.2).
+   */
+  readonly brightness?: number
+}
+
+export function SceneBackdrop({ brightness = 1 }: SceneBackdropProps): JSX.Element {
   const base = `gt-sky-${useId().replace(/[^A-Za-z0-9]/g, '-')}`
   const skyId = `${base}-sky`
   const moonGlowId = `${base}-moon-glow`
@@ -143,6 +152,16 @@ export function SceneBackdrop(): JSX.Element {
         ))}
         <path d={FRONT_HILL} fill="#171230" opacity={0.7} />
       </svg>
+
+      {/* Last child, so it dims everything above; the 600 ms fade runs in every mode (4.3, D12). */}
+      <rect
+        data-part="backdrop-dim"
+        width="100%"
+        height="100%"
+        fill="#000000"
+        pointerEvents="none"
+        style={{ opacity: 1 - brightness, transition: 'opacity 600ms ease-out' }}
+      />
     </svg>
   )
 }

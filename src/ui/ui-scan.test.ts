@@ -1,5 +1,6 @@
 // UI_Scan_Test (task-list Requirements 9.6, 10.6; tasks.md 6.3, D20;
-// graveyard-ghosts Requirements 5.11, 10.5, 11.1, 11.6; tasks.md 11.3).
+// graveyard-ghosts Requirements 5.11, 10.5, 11.1, 11.6; tasks.md 11.3;
+// soul-energy-display Requirement 6.1; tasks.md 1.3).
 //
 // Reads src/App.tsx and every file in src/ui/ except this one as raw text
 // through Vite's import.meta.glob, like the storage scan, so no file-system
@@ -52,11 +53,13 @@ const KNOWN_PRODUCTION_MODULES = [
   './Modal.tsx',
   './SceneBackdrop.tsx',
   './SceneGhost.tsx',
+  './StatusRow.tsx',
   './TaskCard.tsx',
   './TaskForm.tsx',
   './TaskList.tsx',
   './classes.ts',
   './easter-egg.ts',
+  './energy-display.ts',
   './figure-geometry.ts',
   './flame-loop.ts',
   './flame-model.ts',
@@ -68,8 +71,15 @@ const KNOWN_PRODUCTION_MODULES = [
   './order.ts',
 ]
 
-// The pure ghost modules of GT-07 (graveyard-ghosts Requirement 11.1).
-const PURE_MODULES = ['./easter-egg.ts', './figure-geometry.ts', './flame-model.ts', './ghost-model.ts']
+// The pure ghost modules of GT-07 (graveyard-ghosts Requirement 11.1) and the
+// pure energy display helper of GT-08 (soul-energy-display Requirement 6.1).
+const PURE_MODULES = [
+  './easter-egg.ts',
+  './energy-display.ts',
+  './figure-geometry.ts',
+  './flame-model.ts',
+  './ghost-model.ts',
+]
 
 const DEMO_MODULES = [
   '../App.test.ts',
@@ -260,7 +270,7 @@ describe('UI_Scan_Test', () => {
     expect(markerViolations(moduleId, demoSources[moduleId] ?? '')).toStrictEqual([])
   })
 
-  it('scans every pure ghost module as a production file (11.1)', () => {
+  it('scans every pure UI module as a production file (11.1, 6.1)', () => {
     expect(productionIds).toEqual(expect.arrayContaining(PURE_MODULES))
   })
 

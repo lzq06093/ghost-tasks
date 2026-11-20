@@ -1,0 +1,272 @@
+{
+  "pbtResults": {
+    "1.4 Write property test for Scene_Brightness": {
+      "status": "passed",
+      "lastRunTimestamp": 1795161424020
+    },
+    "1.5 Write property test for the feedback text": {
+      "status": "passed",
+      "lastRunTimestamp": 1795161673626
+    },
+    "1.6 Write property test for the net change": {
+      "status": "passed",
+      "lastRunTimestamp": 1795161909999
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `src/ui/energy-display.ts`": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199152
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161212453
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161329480
+      }
+    ],
+    "1.2 Create `src/ui/StatusRow.tsx` and the feedback keyframes": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199196
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161337067
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161589819
+      }
+    ],
+    "1.3 Register the new modules in the UI scan": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199224
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161599904
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161790020
+      }
+    ],
+    "1.4 Write property test for Scene_Brightness": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199253
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161337125
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161592448
+      }
+    ],
+    "1.5 Write property test for the feedback text": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199293
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161600528
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161790409
+      }
+    ],
+    "1.6 Write property test for the net change": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199322
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161798499
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795162146472
+      }
+    ],
+    "1.7 Write example tests in `src/ui/energy-display.test.ts`": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199348
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161799445
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795162147517
+      }
+    ],
+    "2.1 Add Backdrop brightness and mount the Status_Row": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199379
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161601378
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161791133
+      }
+    ],
+    "2.2 Write component tests in `src/ui/StatusRow.test.ts`": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199407
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161800008
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795162148251
+      }
+    ],
+    "2.3 Add Status_Row and brightness assertions to `src/App.test.ts`": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199434
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161801410
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795162149618
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199460
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795174047326
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795174095704
+      }
+    ],
+    "4.1 Add the Status_Row views to `src/preview.tsx`": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199489
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161802890
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795162151226
+      }
+    ],
+    "4.2 Run the headless Edge visual check": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199515
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795162170074
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795174034307
+      }
+    ],
+    "5. Final checkpoint and commit": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795161199540
+      },
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795174101961
+      }
+    ],
+    "1. Pure helpers and Status_Row components": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795162147548
+      }
+    ],
+    "2. Wire brightness and the Status_Row into the Task_Screen": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795162149648
+      }
+    ],
+    "4. Preview views and visual check": [
+      {
+        "executionId": "4250dbd7-2b16-4ac6-82af-9233e0235fd4",
+        "chatSessionId": "sess_3f5fc7ee-e3d0-42cb-b4d4-77d4adc392da",
+        "timestamp": 1795174034343
+      }
+    ]
+  }
+}

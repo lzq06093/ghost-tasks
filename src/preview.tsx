@@ -32,6 +32,14 @@
 // shows full ghosts. The edge columns show that each reaction stays inside
 // the scene (task 11.1 note E1).
 //
+// The status views (GT-08 D16) show the Status_Row with motion "still", so
+// nothing animates and no feedback times out: "status-100", "status-50" and
+// "status-0" (streaks 12, 1 and 0) draw a one-row-high Backdrop at that
+// Soul_Energy's Scene_Brightness directly above the row (Requirement 6.4);
+// "status-feedback" shows energy 80, streak 3 and a "+10" feedback;
+// "status-worst" (100, 999, "+100") is the widest row, for measurement only.
+// "main" shows the row at energy 70, streak 2, with the matching brightness.
+//
 // The view components are exported only so React Fast Refresh can update
 // them in the dev server (oxlint react/only-export-components); nothing
 // imports them.
@@ -45,6 +53,7 @@ import type { Ghost, GhostKind, Task } from './domain/index.ts'
 import { toLocalInstant } from './state/index.ts'
 import { ADD_BUTTON } from './ui/classes.ts'
 import type { EggState } from './ui/easter-egg.ts'
+import { sceneBrightness } from './ui/energy-display.ts'
 import type { Expression } from './ui/figure-geometry.ts'
 import { AnimationClockContext } from './ui/flame-loop.ts'
 import { STILL_T, blinkClosed } from './ui/flame-model.ts'
@@ -55,6 +64,8 @@ import type { SceneEntry, SceneMode } from './ui/ghost-model.ts'
 import { GraveyardScene } from './ui/GraveyardScene.tsx'
 import { SceneBackdrop } from './ui/SceneBackdrop.tsx'
 import { SceneGhost } from './ui/SceneGhost.tsx'
+import { StatusRowView } from './ui/StatusRow.tsx'
+import type { ShownFeedback } from './ui/StatusRow.tsx'
 import { TaskList } from './ui/TaskList.tsx'
 
 const VIEWS = [
@@ -75,6 +86,11 @@ const VIEWS = [
   'egg-burst',
   'egg-merge',
   'egg-angry',
+  'status-100',
+  'status-50',
+  'status-0',
+  'status-feedback',
+  'status-worst',
 ] as const
 type View = (typeof VIEWS)[number]
 
@@ -265,7 +281,11 @@ function ignore(): void {
   // The preview has no state to change.
 }
 
-/** The Task_Screen as App lays it out, with the status row still empty (GT-08). */
+/** Soul_Energy and streak of the main view (D16). */
+const MAIN_ENERGY = 70
+const MAIN_STREAK = 2
+
+/** The Task_Screen as App lays it out, with the Status_Row at energy 70, streak 2 (D16). */
 export function MainView({ scene, reduced }: { readonly scene: SampleScene; readonly reduced: boolean }): JSX.Element {
   const headingRef = useRef<HTMLHeadingElement>(null)
   return (
@@ -278,7 +298,9 @@ export function MainView({ scene, reduced }: { readonly scene: SampleScene; read
           now={scene.now}
           onGhostTap={ignore}
           forceReducedMotion={reduced}
+          soulEnergy={MAIN_ENERGY}
         />
+        <StatusRowView soulEnergy={MAIN_ENERGY} streak={MAIN_STREAK} feedback={null} motion="still" />
         <TaskList
           tasks={scene.tasks}
           now={scene.now}
@@ -430,6 +452,49 @@ export function EggView({
   )
 }
 
+type StatusViewName = 'status-100' | 'status-50' | 'status-0' | 'status-feedback' | 'status-worst'
+
+interface StatusSample {
+  readonly soulEnergy: number
+  readonly streak: number
+  readonly feedback: ShownFeedback | null
+  /** Draw a one-row-high Backdrop at this Soul_Energy's brightness above the row (6.4). */
+  readonly backdrop: boolean
+}
+
+/** The fixed values of each status view (D16). */
+const STATUS_VIEWS: Readonly<Record<StatusViewName, StatusSample>> = {
+  'status-100': { soulEnergy: 100, streak: 12, feedback: null, backdrop: true },
+  'status-50': { soulEnergy: 50, streak: 1, feedback: null, backdrop: true },
+  'status-0': { soulEnergy: 0, streak: 0, feedback: null, backdrop: true },
+  'status-feedback': { soulEnergy: 80, streak: 3, feedback: { delta: 10, token: 1 }, backdrop: false },
+  'status-worst': { soulEnergy: 100, streak: 999, feedback: { delta: 100, token: 1 }, backdrop: false },
+}
+
+function isStatusView(view: View): view is StatusViewName {
+  return view in STATUS_VIEWS
+}
+
+/** A Status_Row with motion "still", optionally below a one-row-high Backdrop. */
+export function StatusView({ sample }: { readonly sample: StatusSample }): JSX.Element {
+  const height = sceneHeight(columnWidth(), [0], false)
+  return (
+    <div className="mx-auto w-full max-w-xl px-4 pt-6 font-sans text-[#EDE7FF]">
+      {sample.backdrop ? (
+        <div className="relative mt-4 w-full overflow-hidden rounded-3xl" style={{ height }}>
+          <SceneBackdrop brightness={sceneBrightness(sample.soulEnergy)} />
+        </div>
+      ) : null}
+      <StatusRowView
+        soulEnergy={sample.soulEnergy}
+        streak={sample.streak}
+        feedback={sample.feedback}
+        motion="still"
+      />
+    </div>
+  )
+}
+
 export function ViewList(): JSX.Element {
   return (
     <div className="p-6 text-[#EDE7FF]">
@@ -472,6 +537,9 @@ export function PreviewView({
   }
   if (isEggView(view)) {
     return <EggView egg={EGG_VIEWS[view]} eggT={frozenAt} reduced={reduced} />
+  }
+  if (isStatusView(view)) {
+    return <StatusView sample={STATUS_VIEWS[view]} />
   }
   if (view === 'main') {
     return <MainView scene={MAIN_SCENE} reduced={reduced} />
