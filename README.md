@@ -45,3 +45,13 @@ can show tasks turning into ghosts without waiting.
   is saved while demo time is on.
 - **Back to real time:** returns the app clock to real time and reloads the
   last saved data, so changes made during demo time are dropped.
+
+## Fonts
+
+Both fonts come from Google Fonts, packaged by Fontsource, and ship with the
+build, so the app loads them from its own site.
+
+| Font | Used for | Package | Licence | Licence file in the built site |
+|---|---|---|---|---|
+| Fredoka | headings | `@fontsource-variable/fredoka` 5.3.0 | SIL Open Font License 1.1 | `licenses/fredoka-OFL.txt` |
+| Nunito | all other text | `@fontsource-variable/nunito` 5.3.0 | SIL Open Font License 1.1 | `licenses/nunito-OFL.txt` |

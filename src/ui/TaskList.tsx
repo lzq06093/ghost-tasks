@@ -1,5 +1,5 @@
-// The Task_List (Requirements 2 and 4): a focusable heading (D11), the empty
-// texts, the sorted Open_Tasks and a closed Done_Group for Completed_Tasks (D5).
+// The Task_List (Requirements 2 and 4): a focusable heading (D11), the sorted
+// Open_Tasks and a closed Done_Group for Completed_Tasks (D5).
 
 import type { JSX, RefObject } from 'react'
 import type { Task, TaskId } from '../domain/index.ts'
@@ -46,12 +46,6 @@ export function TaskList({
         Tasks
       </h2>
 
-      {tasks.length === 0 && (
-        <div className={EMPTY_TEXT}>
-          <p>No tasks yet. The graveyard is quiet tonight.</p>
-          <p>Press + to add your first study task.</p>
-        </div>
-      )}
       {tasks.length > 0 && open.length === 0 && (
         <p className={EMPTY_TEXT}>All clear! No open tasks.</p>
       )}

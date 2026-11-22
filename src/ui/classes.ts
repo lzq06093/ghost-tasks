@@ -5,9 +5,21 @@
 export const FOCUS_RING =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9B6FF]'
 
+/**
+ * Hover and press feedback of every Pumpkin_Button (GT-10 Requirement 3, D6,
+ * D24): #FF9C4B while hovered or pressed, and a 100 ms shrink to 0.95 while
+ * pressed unless the browser asks for less motion.
+ */
+export const PRESS =
+  'hover:bg-[#FF9C4B] active:bg-[#FF9C4B] ' +
+  'motion-safe:transition-[scale] motion-safe:duration-100 motion-safe:ease-out motion-safe:active:scale-95'
+
 /** The one pumpkin pill button style, Cancel included (D19). */
 export const PILL =
-  'rounded-full bg-[#FF8A2B] px-4 min-h-11 text-sm font-semibold text-[#3A2028] ' + FOCUS_RING
+  'rounded-full bg-[#FF8A2B] px-4 min-h-11 text-sm font-semibold text-[#3A2028] ' +
+  FOCUS_RING +
+  ' ' +
+  PRESS
 
 /** Card box without its shadow; the shadow is the only part the highlight changes. */
 const CARD_SHELL =
@@ -46,12 +58,15 @@ export const INPUT =
 export const ADD_BUTTON =
   'fixed left-1/2 -translate-x-1/2 bottom-[calc(1rem+env(safe-area-inset-bottom))] ' +
   'size-16 rounded-full bg-[#FF8A2B] text-4xl font-bold text-[#3A2028] shadow-lg ' +
-  FOCUS_RING
+  FOCUS_RING +
+  ' ' +
+  PRESS
 
 /**
- * Modal dialog box. `m-auto` restores the browser's centring, which the
- * Tailwind preflight removes with `margin: 0` on every element.
+ * Modal dialog box. `gt-dialog` fades it and its backdrop in on open
+ * (GT-10 D25, src/index.css). `m-auto` restores the browser's centring,
+ * which the Tailwind preflight removes with `margin: 0` on every element.
  */
 export const DIALOG =
-  'm-auto w-[min(100%_-_2rem,28rem)] rounded-2xl bg-[#2B2257] p-5 text-[#EDE7FF] ' +
+  'gt-dialog m-auto w-[min(100%_-_2rem,28rem)] rounded-2xl bg-[#2B2257] p-5 text-[#EDE7FF] ' +
   'backdrop:bg-[#171230]/80'

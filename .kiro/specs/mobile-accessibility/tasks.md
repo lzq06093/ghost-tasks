@@ -70,7 +70,7 @@ Build the two pure helpers and their tests first, then the StorageNotice and Ove
     - Stop the dev server afterwards
     - _Requirements: 1.7, 3.1, 3.2, 3.3, 4.3, 4.4, 4.5, 4.6, 4.7_
 
-- [-] 5. Final checkpoint and commit
+- [x] 5. Final checkpoint and commit
   - If task 4.2 changed any file, re-run `npm test`, `npm run build` and `npm run lint` and the `git status --porcelain` check from task 3, and show the output
   - Only when task 4.2 and every command passed: stage by name `src/ui/storage-notice.ts`, `src/ui/storage-notice.test.ts`, `src/ui/storage-notice.property.test.ts`, `src/ui/overdue-announcement.ts`, `src/ui/overdue-announcement.test.ts`, `src/ui/overdue-announcement.property.test.ts`, `src/ui/StorageNotice.tsx`, `src/ui/OverdueAnnouncer.tsx`, `src/ui/DemoTimeControl.tsx`, `src/ui/DemoTimeControl.test.ts`, `src/ui/ui-scan.test.ts`, `src/App.tsx`, `src/App.test.ts`, any other file a fix round changed, and `.kiro/specs/mobile-accessibility/` `.config.kiro`, `requirements.md`, `design.md`, `tasks.md`, `tasks.meta.json`; no `git add .` or `git add -A`
   - Commit "GT-09: add storage notices, overdue announcements and 360 px layout fixes"; show `git show --stat HEAD`; never push

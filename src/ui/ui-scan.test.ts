@@ -1,7 +1,8 @@
 // UI_Scan_Test (task-list Requirements 9.6, 10.6; tasks.md 6.3, D20;
 // graveyard-ghosts Requirements 5.11, 10.5, 11.1, 11.6; tasks.md 11.3;
 // soul-energy-display Requirement 6.1; tasks.md 1.3;
-// mobile-accessibility Requirement 4.1; tasks.md 2.2, D18).
+// mobile-accessibility Requirement 4.1; tasks.md 2.2, D18;
+// visual-polish Requirements 6 and 9.1; tasks.md 4.1, 6.1).
 //
 // Reads src/App.tsx and every file in src/ui/ except this one as raw text
 // through Vite's import.meta.glob, like the storage scan, so no file-system
@@ -34,6 +35,7 @@ const demoSources = import.meta.glob<string>(
     './DemoTimeControl.tsx',
     './TaskForm.tsx',
     '../App.test.ts',
+    './scene-polish.test.ts',
   ],
   { query: '?raw', import: 'default', eager: true },
 )
@@ -48,6 +50,7 @@ const KNOWN_PRODUCTION_MODULES = [
   './CardGhost.tsx',
   './DeleteDialog.tsx',
   './DemoTimeControl.tsx',
+  './EmptyState.tsx',
   './GhostDissolve.tsx',
   './GhostFace.tsx',
   './GhostFigure.tsx',
@@ -66,8 +69,10 @@ const KNOWN_PRODUCTION_MODULES = [
   './easter-egg.ts',
   './energy-display.ts',
   './figure-geometry.ts',
+  './first-run.ts',
   './flame-loop.ts',
   './flame-model.ts',
+  './fog-level.ts',
   './form-logic.ts',
   './format.ts',
   './ghost-model.ts',
@@ -80,12 +85,15 @@ const KNOWN_PRODUCTION_MODULES = [
 
 // The pure ghost modules of GT-07 (graveyard-ghosts Requirement 11.1), the
 // pure energy display helper of GT-08 (soul-energy-display Requirement 6.1)
-// and the two Notice_Helpers of GT-09 (mobile-accessibility Requirement 4.1).
+// the two Notice_Helpers of GT-09 (mobile-accessibility Requirement 4.1) and
+// the Fog and First_Run helpers of GT-10 (visual-polish Requirements 6 and 9.1).
 const PURE_MODULES = [
   './easter-egg.ts',
   './energy-display.ts',
   './figure-geometry.ts',
+  './first-run.ts',
   './flame-model.ts',
+  './fog-level.ts',
   './ghost-model.ts',
   './overdue-announcement.ts',
   './storage-notice.ts',
@@ -99,6 +107,7 @@ const DEMO_MODULES = [
   '../state/provider.tsx',
   './DemoTimeControl.tsx',
   './TaskForm.tsx',
+  './scene-polish.test.ts',
 ]
 
 function isTestModule(moduleId: string): boolean {

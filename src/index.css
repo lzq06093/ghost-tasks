@@ -1,5 +1,25 @@
 @import "tailwindcss";
 
+/* Fonts (GT-10 Requirement 2, D23). The @font-face rules come from the
+   Fontsource packages that src/main.tsx imports. */
+@theme {
+  --font-sans: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Fredoka Variable", "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  h1,
+  h2 {
+    @apply font-heading;
+  }
+
+  /* Tab focus scrolls each control clear of the fixed Add_Button
+     (GT-10 Requirement 8, D15, D32). */
+  html {
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* ------------------------------------------------------------------------
    Ghost animations (GT-07 D16, D23)
 
@@ -104,6 +124,24 @@
   }
   50% {
     opacity: 0.25;
+  }
+}
+
+/* Fog drift (GT-10 Requirement 5.6, D10, D26): each band moves left by one
+   400-unit period per loop. */
+.gt-fog-drift {
+  animation-name: gt-fog-drift;
+  animation-duration: var(--gt-dur, 48000ms);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes gt-fog-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-400px);
   }
 }
 
@@ -777,12 +815,15 @@
    The ghosts themselves switch in script: still figures (no frame loop, no
    blink, no Aura classes), no float under Reduced_Motion, fades in place of
    the appear, tier change and exit motions. These rules hold the rest: the
-   backdrop's sky stars, which keep their own twinkle class. */
+   backdrop's sky stars, which keep their own twinkle class, and the Fog
+   drift (GT-10 Requirement 5.7, D10), whose opacity still fades. */
 
 /* Busy_Mode keeps only the ghosts' up-and-down float (9.1); Reduced_Motion
    shows one still frame (9.4). */
 .gt-mode-busy .gt-sky-star,
-.gt-mode-reduced .gt-sky-star {
+.gt-mode-reduced .gt-sky-star,
+.gt-mode-busy .gt-fog-drift,
+.gt-mode-reduced .gt-fog-drift {
   animation-name: none;
 }
 
@@ -794,7 +835,8 @@
   .gt-twinkle,
   .gt-spark,
   .gt-orbit,
-  .gt-sky-star {
+  .gt-sky-star,
+  .gt-fog-drift {
     animation-name: none;
   }
 
@@ -865,5 +907,24 @@
 @media (prefers-reduced-motion: reduce) {
   .gt-energy-rise {
     animation-name: gt-energy-fade;
+  }
+}
+
+/* Dialog fade-in (GT-10 Requirement 3.6, D7, D25): opacity only, 200 ms, in
+   every motion mode. Closing stays instant. */
+.gt-dialog[open],
+.gt-dialog[open]::backdrop {
+  animation-name: gt-dialog-in;
+  animation-duration: 200ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes gt-dialog-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

@@ -137,6 +137,7 @@ function App(): JSX.Element {
           now={now}
           onGhostTap={onGhostTap}
           soulEnergy={state.soulEnergy}
+          history={state.history}
         />
         <StatusRow />
         <TaskList

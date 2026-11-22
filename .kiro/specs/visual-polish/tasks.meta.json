@@ -1,0 +1,473 @@
+{
+  "pbtResults": {
+    "4.2 Write the Fog property tests in `src/ui/fog-level.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1795327645003
+    },
+    "6.2 Write property test for First_Run": {
+      "status": "passed",
+      "lastRunTimestamp": 1795334405753
+    }
+  },
+  "executionHistory": {
+    "1.1 Write `%TEMP%\\gt10-check.ps1` with the shared helpers and the `stack` mode": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280673694
+      },
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280679132
+      },
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795320456944
+      }
+    ],
+    "1.2 Run `stack` against the unfixed code (before-fix proof)": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280673736
+      },
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795320461046
+      },
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795320541464
+      }
+    ],
+    "1.3 Isolate the scene and anchor the sky to the right": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280673780
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327419115
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327531264
+      }
+    ],
+    "2.1 Install the Font_Packages, check them and wire them in": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280673815
+      },
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795320548060
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327325044
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327412803
+      }
+    ],
+    "2.2 Copy the licences and record the fonts in the README": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280673850
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327419945
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327532254
+      }
+    ],
+    "3.1 Add `PRESS`, the dialog fade and the scroll padding": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280673884
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327542497
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327675230
+      }
+    ],
+    "3.2 Set the page title, theme colour and favicon": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280673915
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327421060
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327533251
+      }
+    ],
+    "3.3 Write unit tests in `src/page-identity.test.ts`": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280673951
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327542557
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327676407
+      }
+    ],
+    "4.1 Create `src/ui/fog-level.ts` and register it": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280673984
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327421156
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327533641
+      }
+    ],
+    "4.2 Write the Fog property tests in `src/ui/fog-level.property.test.ts`": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674015
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327542642
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327677409
+      }
+    ],
+    "4.3 Write unit tests in `src/ui/fog-level.test.ts`": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674047
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327543185
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327677910
+      }
+    ],
+    "4.4 Draw the Fog and the Fog_Hint in the scene": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674085
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327682477
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327835983
+      }
+    ],
+    "4.5 Write component tests in `src/ui/scene-polish.test.ts`": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674134
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327840616
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795328605852
+      }
+    ],
+    "5.1 Add the `fonts`, `press`, `fog` and `focus` modes to `%TEMP%\\gt10-check.ps1`": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674164
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327841287
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795328606049
+      }
+    ],
+    "5.2 Run the group A commands and checks": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674198
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795328610639
+      },
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795329078217
+      }
+    ],
+    "5.3 Report to the developer and STOP": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674229
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334218915
+      }
+    ],
+    "6.1 Create the empty state and move the GT-06 texts into the scene": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674262
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334226014
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334358441
+      }
+    ],
+    "6.2 Write property test for First_Run": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674296
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334363373
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334626235
+      }
+    ],
+    "6.3 Write component tests in `src/ui/EmptyState.test.ts`": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674327
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334364216
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334627177
+      }
+    ],
+    "6.4 Add the `empty` mode to `%TEMP%\\gt10-check.ps1`": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674365
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334365207
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334628041
+      }
+    ],
+    "7.1 Add the flame stops to the Phantom and Wraith Outer_Paint": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674399
+      }
+    ],
+    "7.2 Write unit tests in `src/ui/outer-paint.test.ts`": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674430
+      }
+    ],
+    "8.1 Apply the developer's cuts (9.15)": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674465
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334633572
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334839224
+      }
+    ],
+    "8.2 Add the `shots` mode to `%TEMP%\\gt10-check.ps1`": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674501
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334634382
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334840094
+      }
+    ],
+    "8.3 Run the final commands, checks and screenshots": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674534
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334844586
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795335199172
+      }
+    ],
+    "8.4 Make the one local commit": [
+      {
+        "executionId": "48a0746a-86de-4731-9687-22626188d995",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795280674567
+      },
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795335204073
+      }
+    ],
+    "1. Scene stacking and sky crop, proof first": [
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327531312
+      }
+    ],
+    "2. Fonts shipped with the build": [
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327532292
+      }
+    ],
+    "3. Press and hover feedback, dialog fade, focus scroll padding and page identity": [
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795327676449
+      }
+    ],
+    "4. Fog and Fog_Hint": [
+      {
+        "executionId": "9b88940b-5e20-4d0f-8a66-204428a4ded6",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795328605898
+      }
+    ],
+    "5. Group A checkpoint, report and STOP": [
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334218978
+      }
+    ],
+    "6. Requirement 6: first-run hint and empty state (Should have, group B)": [
+      {
+        "executionId": "b2bb26cd-c828-418e-bdfa-249ae7964e42",
+        "chatSessionId": "sess_73b9ce5f-ebfb-4ee9-bc9b-f9d49df71af9",
+        "timestamp": 1795334628098
+      }
+    ]
+  }
+}

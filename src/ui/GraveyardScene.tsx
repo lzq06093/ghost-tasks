@@ -30,12 +30,21 @@
 // animate, and every exit lasts 300 ms: a removal timer started in another
 // mode is restarted with the new mode's length, together with the exit that
 // SceneGhost restarts.
+//
+// Fog (GT-10 Requirement 5, D27, D28): the scene derives the Fog_Level from
+// the tasks and App_Now and passes it to the backdrop, and shows the Fog_Hint
+// while the Fog_Hint_Conditions hold, read from the Fog_Level, the derived
+// ghosts and the optional `history` prop that App fills with state.history.
 
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, JSX, RefObject } from 'react'
-import type { Ghost, Task, TaskId } from '../domain/index.ts'
+import type { DayRecord, Ghost, Task, TaskId } from '../domain/index.ts'
 import { sceneBrightness } from './energy-display.ts'
 import { AnimationClockContext } from './flame-loop.ts'
+// GT-10 Requirement 6: the empty-scene height, First_Run and the Empty_State.
+import { EMPTY_SCENE_PX, isFirstRun } from './first-run.ts'
+import { EmptyState } from './EmptyState.tsx'
+import { FOG_HINT_TEXT, fogLevel, showFogHint } from './fog-level.ts'
 import {
   exitDurationMs,
   ghostBox,
@@ -69,10 +78,27 @@ export interface GraveyardSceneProps {
    * D20). The default of 100 keeps callers without it at full brightness.
    */
   readonly soulEnergy?: number
+  /**
+   * state.history; only its newGhosts and late counts are read, for the
+   * Fog_Hint_Conditions (GT-10 5.10 to 5.12, D27). The default of [] keeps
+   * callers without it, such as the Preview_Page, unchanged.
+   */
+  readonly history?: readonly DayRecord[]
 }
 
 /** Scene width before the first measurement: the content width at a 360 px viewport. */
 const DEFAULT_WIDTH = 328
+
+/**
+ * The Fog_Hint panel (GT-10 5.13 to 5.15, D28): card colour, centred
+ * vertically in the scene at every height, 12 px in from each side, and long
+ * words wrap instead of overflowing.
+ */
+const FOG_HINT_CLASS =
+  'absolute inset-x-3 top-1/2 -translate-y-1/2 rounded-2xl bg-[#2B2257] px-3 py-2 text-center text-sm text-[#EDE7FF] [overflow-wrap:anywhere]'
+
+/** Default history, one shared empty array so the prop default is stable between renders. */
+const NO_HISTORY: readonly DayRecord[] = []
 
 /** Last value of sceneMs, so two exits never share a start time. */
 let lastSceneMs = 0
@@ -136,6 +162,7 @@ export function GraveyardScene({
   onGhostTap,
   forceReducedMotion = false,
   soulEnergy = 100,
+  history = NO_HISTORY,
 }: GraveyardSceneProps): JSX.Element {
   const { frozenAt } = useContext(AnimationClockContext)
   const rootRef = useRef<HTMLDivElement>(null)
@@ -200,13 +227,24 @@ export function GraveyardScene({
   // More than 12 entries use the Busy_Mode grid, as reconcile's slots do (D19).
   const layout = slotLayout(entries.length)
   const mode = sceneMode(entries.length, reducedMotion)
-  const height = sceneHeight(
-    width,
-    entries.map((entry) => entry.slot),
-    layout === 'busy',
-  )
+  // GT-10 Requirement 6 (D11, D30): the empty scene is EMPTY_SCENE_PX high at
+  // every width, so the Empty_State fits; the 400 ms transition still applies.
+  const empty = tasks.length === 0
+  const height = empty
+    ? EMPTY_SCENE_PX
+    : sceneHeight(
+        width,
+        entries.map((entry) => entry.slot),
+        layout === 'busy',
+      )
   const box = { width, height }
   const liveCount = entries.filter((entry) => entry.leaving === null).length
+
+  // Fog and Fog_Hint, derived on every render (GT-10 5.1, 5.12). The hint
+  // counts the derived `ghosts`, not the entries, so a Leaving_Ghost that is
+  // still dissolving does not hide it (No_Scene_Ghost).
+  const level = fogLevel(tasks, now)
+  const hint = showFogHint(level, ghosts.length, history)
 
   const frozen = frozenAt !== null
   const style = (frozen ? { height, '--gt-t': `${frozenAt}ms` } : { height }) as CSSProperties
@@ -219,10 +257,18 @@ export function GraveyardScene({
       role="group"
       aria-label={sceneLabel(liveCount)}
       data-mode={mode}
-      className={`relative mt-4 w-full overflow-hidden rounded-3xl gt-mode-${mode}${heightMotion}${frozen ? ' gt-frozen' : ''}`}
+      className={`relative isolate mt-4 w-full overflow-hidden rounded-3xl gt-mode-${mode}${heightMotion}${frozen ? ' gt-frozen' : ''}`}
       style={style}
     >
-      <SceneBackdrop brightness={sceneBrightness(soulEnergy)} />
+      <SceneBackdrop brightness={sceneBrightness(soulEnergy)} fogLevel={level} />
+      {/* After the backdrop and before the ghosts: above the dim rect, below every Scene_Ghost (D28). */}
+      {hint && (
+        <p data-part="fog-hint" className={FOG_HINT_CLASS}>
+          {FOG_HINT_TEXT}
+        </p>
+      )}
+      {/* GT-10 Requirement 6 (D31): the Empty_State, after the Fog_Hint and before the ghosts. */}
+      {empty && <EmptyState firstRun={isFirstRun(tasks.length, history.length)} />}
       {entries.map((entry) => (
         <SceneGhost
           key={entry.taskId}

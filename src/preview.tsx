@@ -47,6 +47,8 @@
 import { StrictMode, useRef } from 'react'
 import type { CSSProperties, JSX } from 'react'
 import { createRoot } from 'react-dom/client'
+import '@fontsource-variable/fredoka'
+import '@fontsource-variable/nunito'
 import './index.css'
 import { HOUR_MS, MINUTE_MS, addTask, createInitialState, deriveGhosts } from './domain/index.ts'
 import type { Ghost, GhostKind, Task } from './domain/index.ts'

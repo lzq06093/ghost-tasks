@@ -7,10 +7,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { JSX } from 'react'
 import { DEMO_STEPS, useAppState } from '../state/index.ts'
+import { PRESS } from './classes.ts'
 
 const BUTTON_CLASS =
   'rounded-full bg-[#FF8A2B] px-3 py-1 text-sm font-semibold text-[#3A2028] ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9B6FF]'
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9B6FF] ' +
+  PRESS
 
 /** "YYYY-MM-DD HH:MM +HH:MM" from a Local_Instant. */
 function formatAppTime(now: string): string {
