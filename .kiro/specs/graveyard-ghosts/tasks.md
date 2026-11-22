@@ -80,7 +80,7 @@ the commit.
    `Page.captureScreenshot`; save the PNG to `%TEMP%\gt07-shots\<name>.png`.
 5. Write or update `%TEMP%\gt07-shots\compare.html` (outside the repository)
    that shows each shot beside
-   `C:\Users\lzq36\AppData\Local\Temp\gt07-ref\ref-trio.png` or `ref-full.png`.
+   `%TEMP%\gt07-ref\ref-trio.png` or `ref-full.png`.
 6. Report every PNG path and the `compare.html` path so the orchestrator can
    view them next to the reference screenshots.
 7. Look at every shot. If a shot clearly fails the requirements (wrong shape,

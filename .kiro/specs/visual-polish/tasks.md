@@ -142,7 +142,7 @@ All code is TypeScript, CSS and SVG in `src/ui/`, `src/App.tsx`, `src/main.tsx`,
     - The GT-07 outer paints as literals and a `colourAt(paint, y)` helper with pad clamping and per-channel sRGB interpolation; 7.1: y 66 to 145 in 0.5 steps within 1e-6 of GT-07; 7.2: luminance at `(64 + FLAME_TIP_Y[tier]) / 2` at least 1.5 × main[2] and at most main[1]; 7.3: main[2] at `FLAME_TIP_Y[tier]` and every whole y up to 30 above it; 7.4: `TIERS.wisp.paint` and every `paint.middle` deep-equal the GT-07 literals
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 9.3_
 
-- [ ] 8. Final checks, screenshots and commit
+- [x] 8. Final checks, screenshots and commit
   - [x] 8.1 Apply the developer's cuts (9.15)
     - If Requirement 6 is cut: delete `src/ui/first-run.ts`, `src/ui/EmptyState.tsx`, `src/ui/first-run.property.test.ts` and `src/ui/EmptyState.test.ts` if they exist; revert the Requirement 6 edits in `src/ui/GraveyardScene.tsx`, `src/ui/TaskList.tsx` and `src/ui/ui-scan.test.ts` with `git diff` shown before and after; drop the `empty` mode run and shots 02 and 03
     - Requirement 7 is cut (developer decision at 5.3 on 2026-11-22): record in the Notes the cut, its date and the dropped part of Requirement 9 (the Outer_Paint unit test of 9.3); no Requirement 7 code exists, so nothing is deleted or reverted for it, and `git status --short` shows that `src/ui/ghost-model.ts` is unchanged and `src/ui/outer-paint.test.ts` does not exist
@@ -160,7 +160,7 @@ All code is TypeScript, CSS and SVG in `src/ui/`, `src/App.tsx`, `src/main.tsx`,
     - Stop the dev server afterwards
     - Ensure all tests pass, ask the user if questions arise.
     - _Requirements: 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 2.7, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 5.13, 5.14, 5.15, 5.16, 6.6, 6.7, 6.9, 8.1, 9.5, 9.7, 9.8, 9.9, 9.10, 9.11, 9.12, 9.13_
-  - [-] 8.4 Make the one local commit
+  - [x] 8.4 Make the one local commit
     - Only after the developer's reply to 5.3, after 8.1, and when every remaining check of 8.3 passes
     - Stage by path: `src/ui/GraveyardScene.tsx`, `src/ui/SceneBackdrop.tsx`, `src/ui/fog-level.ts`, `src/ui/fog-level.test.ts`, `src/ui/fog-level.property.test.ts`, `src/ui/scene-polish.test.ts`, `src/ui/classes.ts`, `src/ui/DemoTimeControl.tsx`, `src/ui/ui-scan.test.ts`, `src/App.tsx`, `src/index.css`, `src/main.tsx`, `src/preview.tsx`, `src/page-identity.test.ts`, `index.html`, `public/favicon.svg`, `public/licenses/fredoka-OFL.txt`, `public/licenses/nunito-OFL.txt`, `README.md`, `package.json`, `package-lock.json`
     - Unless Requirement 6 was cut: `src/ui/first-run.ts`, `src/ui/first-run.property.test.ts`, `src/ui/EmptyState.tsx`, `src/ui/EmptyState.test.ts`, `src/ui/TaskList.tsx`

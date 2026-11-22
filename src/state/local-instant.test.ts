@@ -38,7 +38,7 @@ describe('toLocalInstant', () => {
   for (const ms of [Date.UTC(2026, 0, 15, 12), Date.UTC(2026, 6, 15, 12)]) {
     it(`writes the host offset for ${new Date(ms).toISOString()}`, () => {
       const result = toLocalInstant(ms)
-      expect(writtenOffset(result)).toBe(-new Date(ms).getTimezoneOffset())
+      expect(writtenOffset(result)).toBe(0 - new Date(ms).getTimezoneOffset()) // 0 - x avoids -0 in UTC, which Object.is rejects
       expect(result.endsWith('Z')).toBe(false)
       expect(parseInstant(result)).toBe(ms)
     })
