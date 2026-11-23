@@ -928,3 +928,21 @@
     opacity: 1;
   }
 }
+
+/* One-time Fog_Hint (GT-10b): condenses over 1.2 s, disperses over 1.6 s. The
+   calm variants (Reduced_Motion, Busy_Mode) change only the opacity, 200 ms. */
+@keyframes gt-fog-hint-in {
+  from { opacity: 0; filter: blur(8px); letter-spacing: 0.2em; transform: translateY(6px); }
+  to { opacity: 1; filter: blur(0); letter-spacing: 0.04em; transform: translateY(0); }
+}
+@keyframes gt-fog-hint-out {
+  from { opacity: 1; filter: blur(0); letter-spacing: 0.04em; transform: translateX(0); }
+  to { opacity: 0; filter: blur(10px); letter-spacing: 0.3em; transform: translateX(16px); }
+}
+@keyframes gt-fog-hint-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gt-fog-hint-fade-out { from { opacity: 1; } to { opacity: 0; } }
+.gt-fog-hint-in { animation: gt-fog-hint-in 1.2s ease-out both; }
+.gt-fog-hint-out { animation: gt-fog-hint-out 1.6s ease-in both; }
+.gt-fog-hint-calm-in { animation: gt-fog-hint-fade-in 200ms linear both; }
+.gt-fog-hint-calm-out { animation: gt-fog-hint-fade-out 200ms linear both; }
+.gt-fog-hint-still { letter-spacing: 0.04em; }

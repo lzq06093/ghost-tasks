@@ -9,6 +9,7 @@
 
 ## Storage
 - localStorage only, key: "ghost-tasks:v1"
+- Other keys: "ghost-tasks:fog-hint-seen" (one-time Fog_Hint flag, value "1") and the "ghost-tasks:corrupt:*" backup keys
 - No IndexedDB
 
 ## Deployment

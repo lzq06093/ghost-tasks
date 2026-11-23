@@ -62,7 +62,8 @@ function scene(root: HTMLElement): HTMLElement {
 }
 
 function ghostButtons(root: HTMLElement): HTMLButtonElement[] {
-  return Array.from(scene(root).querySelectorAll('button'))
+  // The one-time Fog_Hint is a button too, but not a ghost.
+  return Array.from(scene(root).querySelectorAll('button:not([data-part="fog-hint"])'))
 }
 
 function names(buttons: readonly HTMLButtonElement[]): (string | null)[] {

@@ -11,7 +11,7 @@ import {
   parseInstant,
 } from '../domain/index.ts'
 import type { AppState, NewTaskInput, TaskId, TaskPatch } from '../domain/index.ts'
-import { load, save } from '../storage/index.ts'
+import { clearFogHintSeen, load, readFogHintSeen, save, writeFogHintSeen } from '../storage/index.ts'
 import type { LoadResult, SaveResult, StorageLike } from '../storage/index.ts'
 import { systemClock, useClockMs } from './clock.ts'
 import type { ClockSource } from './clock.ts'
@@ -45,6 +45,8 @@ export function StateProvider({
   // DEMO-ONLY (GT-06 D1): Demo_Mode flag, true once the demo panel opens (D3).
   const [demoMode, setDemoMode] = useState(false)
 
+  // GT-10b: read once at mount; kept outside AppState and never paused for demo time.
+  const [fogHintSeen, setFogHintSeen] = useState(() => readFogHintSeen(storage))
   const started = useRef(false)
   const stateRef = useRef(state)
   const lastSaved = useRef<AppState | null>(null)
@@ -167,6 +169,15 @@ export function StateProvider({
     [apply, addTask],
   )
 
+  const markFogHintSeen = useCallback((): void => {
+    setFogHintSeen(true)
+    writeFogHintSeen(storage)
+  }, [storage])
+  // DEMO-ONLY (GT-06 D1): replays the hint.
+  const resetFogHint = useCallback((): void => {
+    setFogHintSeen(false)
+    clearFogHintSeen(storage)
+  }, [storage])
   const ghosts = useMemo(() => deriveGhosts(state.tasks, appNow), [state, appNow])
   const streak = useMemo(() => computeStreak(state.history, localDate(appNow)), [state, appNow])
 
@@ -193,11 +204,15 @@ export function StateProvider({
             demoMode,
             enableDemoMode,
             addTaskBackdated,
+            fogHintSeen,
+            markFogHintSeen,
+            resetFogHint, // DEMO-ONLY (GT-06 D1)
           },
     [
       state, appNow, ghosts, streak, loadResult, saveResult, demoOffsetMs,
       addTask, updateTask, deleteTask, completeTask, advanceDemoTime, backToRealTime,
       demoMode, enableDemoMode, addTaskBackdated, // DEMO-ONLY (GT-06 D1)
+      fogHintSeen, markFogHintSeen, resetFogHint,
     ],
   )
 

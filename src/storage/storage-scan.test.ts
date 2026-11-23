@@ -18,6 +18,7 @@ const BROWSER_MODULE = './browser-storage.ts'
 const EXPECTED_NON_TEST_MODULES = [
   BROWSER_MODULE,
   './fake-storage.ts',
+  './fog-hint.ts',
   './index.ts',
   './json.ts',
   './keys.ts',
@@ -29,6 +30,7 @@ const EXPECTED_NON_TEST_MODULES = [
 
 const EXPECTED_TEST_MODULES = [
   './browser-storage.test.ts',
+  './fog-hint.test.ts',
   './load.test.ts',
   './save.test.ts',
   './storage.property.test.ts',

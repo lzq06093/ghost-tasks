@@ -1,9 +1,9 @@
 import { StrictMode, act, createElement, useEffect } from 'react'
 import type { ReactNode } from 'react'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DAY_MS, HOUR_MS, settleEnergy } from '../domain/index.ts'
 import type { AppState } from '../domain/index.ts'
-import { STORAGE_KEY, load } from '../storage/index.ts'
+import { FOG_HINT_SEEN_KEY, STORAGE_KEY, load } from '../storage/index.ts'
 import type { ClockSource } from './clock.ts'
 import { useAppState } from './context.ts'
 import type { StateContextValue } from './context.ts'
@@ -72,9 +72,12 @@ afterEach(() => {
 describe('StateProvider start (4.1 to 4.3, 2.5)', () => {
   it('calls getItem(STORAGE_KEY) exactly once under StrictMode (4.1)', () => {
     const storage = memoryStorage()
+    const spy = vi.spyOn(storage, 'getItem')
     renderProvider(storage, true)
-    // Empty storage: load reads only STORAGE_KEY, so every getItem call is that read.
-    expect(storage.getItemCalls).toBe(1)
+    const fogReads = spy.mock.calls.filter(([key]) => key === FOG_HINT_SEEN_KEY).length
+    expect(spy.mock.calls.filter(([key]) => key === STORAGE_KEY)).toHaveLength(1)
+    // Empty storage: load reads STORAGE_KEY once. The fog-hint flag read is a separate key (GT-10b).
+    expect(storage.getItemCalls).toBe(1 + fogReads)
   })
 
   it('settles the loaded state once at App_Now and keeps the load result (4.2, 4.3)', () => {
@@ -318,5 +321,31 @@ describe('StateProvider demo-only backdated add and Demo_Mode (9.4, 9.5, D3)', (
       ctx().enableDemoMode()
     })
     expect(ctx().demoMode).toBe(true)
+  })
+})
+
+describe('StateProvider fog hint flag (GT-10b)', () => {
+  it('reads the flag once at mount', () => {
+    renderProvider(memoryStorage())
+    expect(ctx().fogHintSeen).toBe(false)
+    mounted?.unmount()
+    renderProvider(memoryStorage([[FOG_HINT_SEEN_KEY, '1']]))
+    expect(ctx().fogHintSeen).toBe(true)
+  })
+  it('markFogHintSeen sets the flag and writes the key, also during demo time', () => {
+    const storage = memoryStorage()
+    renderProvider(storage)
+    act(() => ctx().advanceDemoTime(HOUR_MS))
+    expect(ctx().savingPausedForDemo).toBe(true)
+    act(() => ctx().markFogHintSeen())
+    expect(ctx().fogHintSeen).toBe(true)
+    expect(storage.peek(FOG_HINT_SEEN_KEY)).toBe('1')
+  })
+  it('resetFogHint clears the flag and the key', () => {
+    const storage = memoryStorage([[FOG_HINT_SEEN_KEY, '1']])
+    renderProvider(storage)
+    act(() => ctx().resetFogHint())
+    expect(ctx().fogHintSeen).toBe(false)
+    expect(storage.peek(FOG_HINT_SEEN_KEY)).toBeNull()
   })
 })

@@ -126,7 +126,8 @@ function fogHint(root: HTMLElement): HTMLElement | null {
 }
 
 function ghostButtons(root: HTMLElement): HTMLButtonElement[] {
-  return Array.from(scene(root).querySelectorAll('button'))
+  // The one-time Fog_Hint is a button too, but not a ghost.
+  return Array.from(scene(root).querySelectorAll('button:not([data-part="fog-hint"])'))
 }
 
 /** The input labelled `label` inside `root`. */
@@ -330,7 +331,8 @@ describe('Fog_Hint (Requirement 5)', () => {
 
     const hint = fogHint(root)
     if (hint === null) throw new Error('no Fog_Hint')
-    expect(hint.textContent).toBe(HINT)
+    expect(hint.textContent).toBe(HINT + ' Dismiss')
+    expect(hint.tagName).toBe('BUTTON')
     expect(hint.closest('[role="group"]')).toBe(scene(root))
     expect(backdrop(root).compareDocumentPosition(hint) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(backdrop(root).contains(hint)).toBe(false)
@@ -386,13 +388,15 @@ describe('Fog_Hint (Requirement 5)', () => {
 
     // An Upcoming_Task and nothing else: the hint shows.
     addThroughForm('Quiz prep', FAKE_MS + 3 * HOUR_MS, false)
-    expect(fogHint(root)?.textContent).toBe(HINT)
+    expect(fogHint(root)?.textContent).toBe(HINT + ' Dismiss')
 
     // A ghost due 2 h ago: hidden.
     addThroughForm('Essay draft', FAKE_MS - 2 * HOUR_MS, true)
     expect(ghostButtons(root).map((button) => button.getAttribute('aria-label'))).toStrictEqual([
       'Essay draft, 2 hours overdue',
     ])
+    // The hint disperses over 1.6 s (GT-10b), then it is gone.
+    advance(1600)
     expect(fogHint(root)).toBeNull()
 
     // Completed late: the ghost dissolves and the hint stays hidden.

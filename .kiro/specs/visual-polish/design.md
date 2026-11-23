@@ -737,3 +737,11 @@ Other notes:
 
 - Flame_Tip_Y depends on the constants in `flame-model.ts`; a later change there should repeat the measurement of D29.
 - The README still says the "Demo time" badge shows in the top right corner, which GT-09 D9 changed; GT-10 leaves that sentence for GT-12.
+
+## Change 2026-11-23: one-time Fog_Hint
+
+- Key: `ghost-tasks:fog-hint-seen`, value '1'. Helpers in `src/storage/fog-hint.ts`: `readFogHintSeen`, `writeFogHintSeen`, `clearFogHintSeen`. None throws; failures return false and show no notice.
+- Why not in AppState: the saved data has an exact-keys check, so a new field would turn every existing save into "recovered".
+- State: `StateProvider` reads the flag once at mount and exposes `fogHintSeen`, `markFogHintSeen()` and DEMO-ONLY `resetFogHint()`. Demo time does not pause this write.
+- Timings: condense 1.2 s, stay 8 s (a 100 ms interval counts the time left, so pause keeps it and no clock is read), disperse 1.6 s. Reduced_Motion and Busy_Mode: opacity only, 200 ms.
+- UI: `src/ui/FogHint.tsx` holds the phases; `GraveyardScene` keeps it mounted until the disperse ends.

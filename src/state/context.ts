@@ -44,6 +44,12 @@ export interface StateContextValue {
    * running addTask with now = dueAt and then tick at App_Now (D12).
    */
   addTaskBackdated(input: Omit<NewTaskInput, 'id'>): boolean
+  /** True once the one-time Fog_Hint was seen in this browser (GT-10b); read once at mount. */
+  readonly fogHintSeen: boolean
+  /** Sets fogHintSeen in memory at once, then writes the separate storage key. */
+  markFogHintSeen(): void
+  /** DEMO-ONLY (GT-06 D1): clears fogHintSeen in memory and the key, so the hint can show again. */
+  resetFogHint(): void
 }
 
 export const StateContext: Context<StateContextValue | null> =

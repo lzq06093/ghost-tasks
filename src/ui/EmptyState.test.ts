@@ -184,7 +184,7 @@ describe('Never both hints (Requirement 5.17)', () => {
 
   it('(b) shows the Fog_Hint and no First_Run_Hint with one task due in 2 h and no history', () => {
     const root = renderApp(seeded(buildState([input('soon', 'Quiz prep', 2 * HOUR_MS)])))
-    expect(fogHint(root)?.textContent).toBe(FOG_HINT)
+    expect(fogHint(root)?.textContent).toBe(FOG_HINT + ' Dismiss')
     expect(firstRunHint(root)).toBeNull()
     expect(root.textContent).not.toContain(FIRST_RUN_HINT)
   })

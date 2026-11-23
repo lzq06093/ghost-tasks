@@ -44,7 +44,8 @@ import { AnimationClockContext } from './flame-loop.ts'
 // GT-10 Requirement 6: the empty-scene height, First_Run and the Empty_State.
 import { EMPTY_SCENE_PX, isFirstRun } from './first-run.ts'
 import { EmptyState } from './EmptyState.tsx'
-import { FOG_HINT_TEXT, fogLevel, showFogHint } from './fog-level.ts'
+import { FogHint } from './FogHint.tsx'
+import { fogLevel, showFogHint } from './fog-level.ts'
 import {
   exitDurationMs,
   ghostBox,
@@ -84,18 +85,14 @@ export interface GraveyardSceneProps {
    * callers without it, such as the Preview_Page, unchanged.
    */
   readonly history?: readonly DayRecord[]
+  /** True once the one-time Fog_Hint was seen (GT-10b); the hint shows only while false. */
+  readonly fogHintSeen?: boolean
+  /** Called once when the Fog_Hint starts to disperse. */
+  readonly onFogHintSeen?: () => void
 }
 
 /** Scene width before the first measurement: the content width at a 360 px viewport. */
 const DEFAULT_WIDTH = 328
-
-/**
- * The Fog_Hint panel (GT-10 5.13 to 5.15, D28): card colour, centred
- * vertically in the scene at every height, 12 px in from each side, and long
- * words wrap instead of overflowing.
- */
-const FOG_HINT_CLASS =
-  'absolute inset-x-3 top-1/2 -translate-y-1/2 rounded-2xl bg-[#2B2257] px-3 py-2 text-center text-sm text-[#EDE7FF] [overflow-wrap:anywhere]'
 
 /** Default history, one shared empty array so the prop default is stable between renders. */
 const NO_HISTORY: readonly DayRecord[] = []
@@ -163,6 +160,8 @@ export function GraveyardScene({
   forceReducedMotion = false,
   soulEnergy = 100,
   history = NO_HISTORY,
+  fogHintSeen = false,
+  onFogHintSeen,
 }: GraveyardSceneProps): JSX.Element {
   const { frozenAt } = useContext(AnimationClockContext)
   const rootRef = useRef<HTMLDivElement>(null)
@@ -244,7 +243,18 @@ export function GraveyardScene({
   // counts the derived `ghosts`, not the entries, so a Leaving_Ghost that is
   // still dissolving does not hide it (No_Scene_Ghost).
   const level = fogLevel(tasks, now)
-  const hint = showFogHint(level, ghosts.length, history)
+  const conditions = showFogHint(level, ghosts.length, history)
+  // GT-10b: the hint is one-time. `localSeen` covers a parent that does not track
+  // the flag; `hintOn` keeps the element mounted while it disperses.
+  const [localSeen, setLocalSeen] = useState(false)
+  const [hintOn, setHintOn] = useState(false)
+  const [prevSeen, setPrevSeen] = useState(fogHintSeen)
+  if (prevSeen !== fogHintSeen) {
+    setPrevSeen(fogHintSeen)
+    setLocalSeen(false)
+  }
+  const hold = conditions && !fogHintSeen && !localSeen
+  if (hold && !hintOn) setHintOn(true)
 
   const frozen = frozenAt !== null
   const style = (frozen ? { height, '--gt-t': `${frozenAt}ms` } : { height }) as CSSProperties
@@ -262,10 +272,17 @@ export function GraveyardScene({
     >
       <SceneBackdrop brightness={sceneBrightness(soulEnergy)} fogLevel={level} />
       {/* After the backdrop and before the ghosts: above the dim rect, below every Scene_Ghost (D28). */}
-      {hint && (
-        <p data-part="fog-hint" className={FOG_HINT_CLASS}>
-          {FOG_HINT_TEXT}
-        </p>
+      {hintOn && (
+        <FogHint
+          hold={hold}
+          calm={mode !== 'full'}
+          frozen={frozen}
+          onDisperse={() => {
+            setLocalSeen(true)
+            onFogHintSeen?.()
+          }}
+          onGone={() => setHintOn(false)}
+        />
       )}
       {/* GT-10 Requirement 6 (D31): the Empty_State, after the Fog_Hint and before the ghosts. */}
       {empty && <EmptyState firstRun={isFirstRun(tasks.length, history.length)} />}

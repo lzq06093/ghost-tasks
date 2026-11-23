@@ -35,7 +35,7 @@ export function DemoPill(): JSX.Element | null {
  * Alt+Shift+T listener keeps working from the keyboard.
  */
 export function DemoTimeControl(): JSX.Element | null {
-  const { now, advanceDemoTime, backToRealTime, enableDemoMode } = useAppState()
+  const { now, advanceDemoTime, backToRealTime, enableDemoMode, resetFogHint } = useAppState()
   const [open, setOpen] = useState(
     () => new URLSearchParams(window.location.search).get('debug') === '1',
   )
@@ -93,6 +93,9 @@ export function DemoTimeControl(): JSX.Element | null {
           ))}
           <button type="button" className={BUTTON_CLASS} onClick={backToRealTime}>
             Back to real time
+          </button>
+          <button type="button" className={BUTTON_CLASS} onClick={resetFogHint}>
+            Replay fog hint
           </button>
           <button type="button" className={BUTTON_CLASS} onClick={() => setOpen(false)}>
             Close

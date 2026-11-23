@@ -42,7 +42,7 @@ interface Highlight {
 const HIGHLIGHT_MS = 1200
 
 function App(): JSX.Element {
-  const { state, now, ghosts, completeTask } = useAppState()
+  const { state, now, ghosts, completeTask, fogHintSeen, markFogHintSeen } = useAppState()
   const [dialog, setDialog] = useState<DialogState>(NO_DIALOG)
   const openerRef = useRef<HTMLElement | null>(null)
   const focusAfterRef = useRef<FocusAfter>('opener')
@@ -138,6 +138,8 @@ function App(): JSX.Element {
           onGhostTap={onGhostTap}
           soulEnergy={state.soulEnergy}
           history={state.history}
+          fogHintSeen={fogHintSeen}
+          onFogHintSeen={markFogHintSeen}
         />
         <StatusRow />
         <TaskList

@@ -110,15 +110,37 @@ Out of scope: deployment (GT-11), the README beyond the font record (GT-12), and
 7. WHILE Reduced_Motion is on or Busy_Mode is on, THE Fog SHALL keep its position and shape still, with only its opacity changing when the Fog_Level changes.
 8. THE Fog SHALL be hidden from assistive technology, because each Task_Card already states its due time as text.
 9. THE Fog_Hint SHALL consist of the text `Fog gathers when a task is due within a day.`
-10. WHILE the Fog_Hint_Conditions hold, THE Graveyard_Scene SHALL show the Fog_Hint.
-11. WHILE at least one of the Fog_Hint_Conditions does not hold, THE Graveyard_Scene SHALL show no Fog_Hint.
-12. THE Graveyard_Scene SHALL derive the Fog_Hint_Conditions on every render, in the Polish_Helper `src/ui/fog-level.ts`, from `state.tasks`, the `newGhosts` and `late` counts of `state.history`, `ghosts` and App_Now of the State_Context, with no new storage key and no new AppState field (D20, D21).
+10. WHILE the Fog_Hint_Conditions hold, THE Graveyard_Scene SHALL show the Fog_Hint. **(Replaced 2026-11-23 by the one-time Fog_Hint below.)**
+11. WHILE at least one of the Fog_Hint_Conditions does not hold, THE Graveyard_Scene SHALL show no Fog_Hint. **(Replaced 2026-11-23.)**
+12. THE Graveyard_Scene SHALL derive the Fog_Hint_Conditions on every render, in the Polish_Helper `src/ui/fog-level.ts`, from `state.tasks`, the `newGhosts` and `late` counts of `state.history`, `ghosts` and App_Now of the State_Context, with no new storage key and no new AppState field (D20, D21). **(The "no new storage key" part is replaced 2026-11-23; "no new AppState field" stays.)**
 13. WHILE the Fog_Hint is shown, THE Graveyard_Scene SHALL draw the Fog_Hint on a panel in the card colour #2B2257 centred vertically in the Graveyard_Scene, with the panel's vertical centre within 1 px of the Graveyard_Scene's vertical centre, the panel's bounding rect inside the Graveyard_Scene's bounding rect and the panel's bottom edge above the top edge of the Fog's bounding rect, so that the Fog_Hint covers none of the Fog it explains, and with the panel painted above the Backdrop (D9), so that Scene_Brightness leaves the Fog_Hint undimmed (GT-08 criterion 4.2).
 14. THE Fog_Hint text SHALL have a contrast of at least 4.5:1 against the Fog_Hint panel.
 15. WHILE the Fog_Hint is shown and the viewport is 360 px wide, THE Fog_Hint SHALL cause no horizontal scrolling (`document.documentElement.scrollWidth` at 360 or less) and no clipped text.
 16. THE Fog_Hint SHALL be exposed to assistive technology as ordinary text, with no element from the Fog_Hint up to the document root carrying `aria-hidden="true"`, an `aria-live` attribute or a live region role (`alert`, `log`, `marquee`, `status` or `timer`).
 17. WHILE the First_Run_Hint is shown, THE Task_Screen SHALL show no Fog_Hint (D20).
 
+**Change 2026-11-23 (developer).** The Fog_Hint is a one-time hint. This replaces criteria 10 and 11 and the "no new storage key" part of criterion 12. Criteria 13 to 17 still apply, except where the Look below changes the panel.
+
+Behaviour
+18. THE Graveyard_Scene SHALL show the Fog_Hint only WHILE showFogHint returns true, the First_Run_Hint is not shown (criterion 17) and the hint was never dismissed in this browser.
+19. WHEN the Fog_Hint appears, THE Fog_Hint SHALL condense over 1.2 s: opacity 0 to 1, filter blur(8px) to blur(0), letter-spacing 0.2em to 0.04em and translateY 6px to 0.
+20. WHEN the condense ends, THE Fog_Hint SHALL stay for 8 s of real time (setTimeout, not App_Now, so the demo time buttons do not dismiss it); WHILE the pointer is over the hint or the hint has keyboard focus, THE timer SHALL pause and SHALL resume when both end.
+21. WHEN the 8 s end, or the user clicks, taps or presses Enter or Space on the Fog_Hint, or the Fog_Hint_Conditions stop holding while it is on screen, THE Fog_Hint SHALL disperse over 1.6 s: opacity 1 to 0, filter blur(0) to blur(10px), letter-spacing 0.04em to 0.3em and translateX 0 to 16px, and THEN the element SHALL be removed.
+22. WHEN the disperse starts, for any reason, THE app SHALL record the hint as seen, and THE Fog_Hint SHALL NOT show again in this browser, including after a reload; only the "Replay fog hint" demo button or clearing the site data brings it back.
+23. WHILE Reduced_Motion or Busy_Mode applies, THE Fog_Hint SHALL change only its opacity (200 ms in, 200 ms out), with no blur, no letter-spacing change and no movement; the 8 s timer, the tap and the once-only rule SHALL stay unchanged.
+24. WHILE the scene is frozen (`gt-frozen`), THE Fog_Hint SHALL be fully visible and still, with no timers.
+
+Look
+25. THE Fog_Hint SHALL use the current font, text colour #EDE7FF, text-shadow `0 0 6px rgba(237,231,255,0.6), 0 0 16px rgba(196,181,253,0.35)` and a lighter weight (400, the lightest Nunito weight shipped), on a misty panel: a radial gradient from #2B2257 at about 90 % opacity in the middle to transparent at the edges, with no hard border.
+26. THE Fog_Hint SHALL keep its position (criterion 13), its 4.5:1 contrast against #2B2257 (criterion 14), a height of at least 44 px, FOCUS_RING on keyboard focus, and no horizontal scrolling or clipped text at 360 px (criterion 15).
+
+Accessibility
+27. THE Fog_Hint SHALL be a `<button type="button">` whose visible text is FOG_HINT_TEXT and whose accessible name is that text followed by "Dismiss" (a `.sr-only` " Dismiss"); criterion 16 stays.
+
+Storage and demo
+28. THE app SHALL keep the flag under the separate key `ghost-tasks:fog-hint-seen` with the value '1', and SHALL NOT change AppState, the `ghost-tasks:v1` data, validateStoredState or the backup logic.
+29. THE storage layer SHALL export readFogHintSeen (true only for exactly '1'), writeFogHintSeen and clearFogHintSeen; none SHALL throw, and each SHALL return false when storage is unavailable or throws. A failed read or write SHALL show no storage notice, and writing is not paused in demo time.
+30. THE Demo_Panel SHALL have a DEMO-ONLY button "Replay fog hint" that clears the flag in memory and the key, so the Fog_Hint can show again.
 ### Requirement 6: First-run hint and empty state (Should have)
 
 **User Story:** As a new student, I want the empty screen to explain what ghosts mean, so that I understand the app before I add a task.
