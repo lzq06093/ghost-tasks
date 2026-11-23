@@ -943,6 +943,6 @@
 @keyframes gt-fog-hint-fade-out { from { opacity: 1; } to { opacity: 0; } }
 .gt-fog-hint-in { animation: gt-fog-hint-in 1.2s ease-out both; }
 .gt-fog-hint-out { animation: gt-fog-hint-out 1.6s ease-in both; }
-.gt-fog-hint-calm-in { animation: gt-fog-hint-fade-in 200ms linear both; }
-.gt-fog-hint-calm-out { animation: gt-fog-hint-fade-out 200ms linear both; }
+.gt-fog-hint-calm-in { animation: gt-fog-hint-fade-in 200ms linear both; letter-spacing: 0.04em; }
+.gt-fog-hint-calm-out { animation: gt-fog-hint-fade-out 200ms linear both; letter-spacing: 0.04em; }
 .gt-fog-hint-still { letter-spacing: 0.04em; }

@@ -248,6 +248,8 @@ export function GraveyardScene({
   // the flag; `hintOn` keeps the element mounted while it disperses.
   const [localSeen, setLocalSeen] = useState(false)
   const [hintOn, setHintOn] = useState(false)
+  // A new key per ended disperse, so a Replay mounts a fresh hint that condenses from the start.
+  const [hintKey, setHintKey] = useState(0)
   const [prevSeen, setPrevSeen] = useState(fogHintSeen)
   if (prevSeen !== fogHintSeen) {
     setPrevSeen(fogHintSeen)
@@ -274,6 +276,7 @@ export function GraveyardScene({
       {/* After the backdrop and before the ghosts: above the dim rect, below every Scene_Ghost (D28). */}
       {hintOn && (
         <FogHint
+          key={hintKey}
           hold={hold}
           calm={mode !== 'full'}
           frozen={frozen}
@@ -281,7 +284,10 @@ export function GraveyardScene({
             setLocalSeen(true)
             onFogHintSeen?.()
           }}
-          onGone={() => setHintOn(false)}
+          onGone={() => {
+            setHintOn(false)
+            setHintKey((k) => k + 1)
+          }}
         />
       )}
       {/* GT-10 Requirement 6 (D31): the Empty_State, after the Fog_Hint and before the ghosts. */}

@@ -121,6 +121,8 @@ Out of scope: deployment (GT-11), the README beyond the font record (GT-12), and
 
 **Change 2026-11-23 (developer).** The Fog_Hint is a one-time hint. This replaces criteria 10 and 11 and the "no new storage key" part of criterion 12. Criteria 13 to 17 still apply, except where the Look below changes the panel.
 
+**Fix 2026-11-23 (Claude review).** (1) A Replay during the disperse mounts a fresh Fog_Hint that condenses from the start; no hint element stays mounted after its disperse ended. (2) The misty panel gradient is closest-side and fully transparent at every edge. (3) The calm fade classes keep letter-spacing 0.04em, so Reduced_Motion and Busy_Mode show no spacing jump.
+
 Behaviour
 18. THE Graveyard_Scene SHALL show the Fog_Hint only WHILE showFogHint returns true, the First_Run_Hint is not shown (criterion 17) and the hint was never dismissed in this browser.
 19. WHEN the Fog_Hint appears, THE Fog_Hint SHALL condense over 1.2 s: opacity 0 to 1, filter blur(8px) to blur(0), letter-spacing 0.2em to 0.04em and translateY 6px to 0.

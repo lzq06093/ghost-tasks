@@ -15,7 +15,7 @@ const TICK_MS = 100
 
 const BASE_CLASS =
   'absolute inset-x-3 top-1/2 -translate-y-1/2 min-h-11 cursor-pointer bg-transparent px-6 py-3 text-center text-sm font-normal text-[#EDE7FF] [overflow-wrap:anywhere] ' +
-  '[background:radial-gradient(ellipse_at_center,rgba(43,34,87,0.9)_0%,rgba(43,34,87,0.9)_45%,transparent_100%)] ' +
+  '[background:radial-gradient(closest-side,rgba(43,34,87,0.9)_0%,rgba(43,34,87,0.9)_50%,transparent_100%)] ' +
   '[text-shadow:0_0_6px_rgba(237,231,255,0.6),0_0_16px_rgba(196,181,253,0.35)] ' +
   FOCUS_RING
 

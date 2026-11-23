@@ -162,3 +162,31 @@ describe('one-time Fog_Hint', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 })
+
+// Built at run time so the type check needs no Node types (same approach as scene-polish.test.ts).
+const NODE_FS = 'node:fs'
+const NODE_URL = 'node:url'
+
+describe('Fog_Hint remount and calm spacing', () => {
+  it('Replay during the disperse mounts one fresh hint that condenses from the start', () => {
+    const root = render()
+    tap(root)
+    mounted?.rerender(scene({ fogHintSeen: true }))
+    advance(400)
+    mounted?.rerender(scene({ fogHintSeen: false }))
+    advance(1200)
+    expect(root.querySelectorAll('[data-part="fog-hint"]')).toHaveLength(1)
+    expect(hint(root)?.dataset.phase).toBe('in')
+    advance(1200)
+    expect(hint(root)?.dataset.phase).toBe('stay')
+  })
+  it('both calm classes keep letter-spacing 0.04em', async () => {
+    const fs = (await import(/* @vite-ignore */ NODE_FS)) as { readFileSync(p: unknown, e: string): string }
+    const url = (await import(/* @vite-ignore */ NODE_URL)) as { URL: new (p: string, b: string) => unknown }
+    const css = fs.readFileSync(new url.URL('../index.css', import.meta.url), 'utf8')
+    for (const name of ['gt-fog-hint-calm-in', 'gt-fog-hint-calm-out']) {
+      const rule = css.split('\n').find((l) => l.startsWith(`.${name} `))
+      expect(rule).toContain('letter-spacing: 0.04em')
+    }
+  })
+})
