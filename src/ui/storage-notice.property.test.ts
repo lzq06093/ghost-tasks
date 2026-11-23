@@ -13,6 +13,8 @@ const UNAVAILABLE =
 const RECOVERED_NO_BACKUP =
   "We couldn't read your saved tasks, so nothing will be saved in this session to keep them safe."
 const SAVE_FAILED = "We couldn't save your latest change. We'll try again with your next one."
+const DEMO_NOT_SAVED =
+  "Demo time: changes aren't saved. Back to real time or a reload returns to your saved tasks."
 const RECOVERED_PREFIX = 'We couldn\'t read your saved tasks, so we kept a copy under "'
 const RECOVERED_SUFFIX = '" and started a fresh list.'
 
@@ -21,9 +23,10 @@ interface NoticeInput {
   readonly loadKind: NoticeLoadKind
   readonly backupKey: string | null
   readonly saveFailed: boolean
+  readonly savingPausedForDemo: boolean
 }
 
-type NoticeCase = 'unavailable' | 'recovered-null-key' | 'save-failed' | 'recovered-with-key'
+type NoticeCase = 'unavailable' | 'recovered-null-key' | 'save-failed' | 'recovered-with-key' | 'demo-paused'
 
 interface PriorityRow {
   readonly name: NoticeCase
@@ -35,7 +38,7 @@ interface PriorityRow {
 }
 
 /**
- * Requirement 1.6, highest priority first: 1.3, 1.2, 1.4, 1.1. Each row states
+ * Requirement 1.6, highest priority first: 1.3, 1.2, 1.4, 1.1, then 1.9. Each row states
  * its criterion's whole condition, so several rows can hold at once; the
  * expected notice is the first row that holds, and '' when none holds (1.8).
  */
@@ -64,6 +67,12 @@ const PRIORITY_TABLE: readonly PriorityRow[] = [
     holds: ({ loadKind, backupKey }) => loadKind === 'recovered' && typeof backupKey === 'string',
     // holds() has ruled out null, so `?? ''` never applies.
     text: ({ backupKey }) => `${RECOVERED_PREFIX}${backupKey ?? ''}${RECOVERED_SUFFIX}`,
+  },
+  {
+    name: 'demo-paused',
+    criterion: '1.9',
+    holds: ({ savingPausedForDemo }) => savingPausedForDemo,
+    text: () => DEMO_NOT_SAVED,
   },
 ]
 
@@ -130,12 +139,13 @@ describe('storage-notice properties', () => {
         // every combination of them with the generated key.
         for (const loadKind of LOAD_KINDS) {
           for (const saveFailed of [false, true]) {
-            const input: NoticeInput = { loadKind, backupKey, saveFailed }
+           for (const savingPausedForDemo of [false, true]) {
+            const input: NoticeInput = { loadKind, backupKey, saveFailed, savingPausedForDemo }
             const expected = expectedNotice(input)
-            const actual = storageNoticeText(loadKind, backupKey, saveFailed)
+            const actual = storageNoticeText(loadKind, backupKey, saveFailed, savingPausedForDemo)
             seen.add(expected.name)
 
-            expect(actual, `${loadKind}, saveFailed ${String(saveFailed)}: criterion ${expected.criterion}`).toBe(
+            expect(actual, `${loadKind}, saveFailed ${String(saveFailed)}, demo ${String(savingPausedForDemo)}: criterion ${expected.criterion}`).toBe(
               expected.text,
             )
 
@@ -146,6 +156,7 @@ describe('storage-notice properties', () => {
                 backupKey,
               )
             }
+           }
           }
         }
       }),
@@ -153,7 +164,7 @@ describe('storage-notice properties', () => {
     )
     // Every row of the table and the empty case were exercised.
     expect([...seen].sort()).toStrictEqual(
-      ['none', 'recovered-null-key', 'recovered-with-key', 'save-failed', 'unavailable'].sort(),
+      ['demo-paused', 'none', 'recovered-null-key', 'recovered-with-key', 'save-failed', 'unavailable'].sort(),
     )
   })
 })

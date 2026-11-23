@@ -18,11 +18,12 @@ const NOTICE =
   '[overflow-wrap:anywhere]'
 
 export function StorageNotice(): JSX.Element {
-  const { loadResult, saveResult } = useAppState()
+  const { loadResult, saveResult, savingPausedForDemo } = useAppState()
   const text = storageNoticeText(
     loadResult.kind,
     loadResult.kind === 'recovered' ? loadResult.backupKey : null,
     saveResult !== null && !saveResult.ok,
+    savingPausedForDemo,
   )
 
   // The polite region is always present, so a later save failure is

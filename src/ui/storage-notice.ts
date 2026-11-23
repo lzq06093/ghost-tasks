@@ -22,20 +22,25 @@ export function recoveredText(backupKey: string): string {
   return `We couldn't read your saved tasks, so we kept a copy under "${backupKey}" and started a fresh list.`
 }
 
+/** Saving paused in demo time (1.9), the lowest-priority case. */
+export const DEMO_NOT_SAVED_TEXT =
+  "Demo time: changes aren't saved. Back to real time or a reload returns to your saved tasks."
 /**
  * The one notice to show, or '' when no case holds (1.1 to 1.6, 1.8).
  * First match wins (D2): unavailable, recovered with a null key, save failed,
- * recovered with a string key. `backupKey` is ignored unless `loadKind` is
+ * recovered with a string key, then saving paused in demo time. `backupKey` is ignored unless `loadKind` is
  * 'recovered'.
  */
 export function storageNoticeText(
   loadKind: NoticeLoadKind,
   backupKey: string | null,
   saveFailed: boolean,
+  savingPausedForDemo: boolean,
 ): string {
   if (loadKind === 'unavailable') return UNAVAILABLE_TEXT
   if (loadKind === 'recovered' && backupKey === null) return RECOVERED_NO_BACKUP_TEXT
   if (saveFailed) return SAVE_FAILED_TEXT
   if (loadKind === 'recovered' && backupKey !== null) return recoveredText(backupKey)
+  if (savingPausedForDemo) return DEMO_NOT_SAVED_TEXT
   return ''
 }

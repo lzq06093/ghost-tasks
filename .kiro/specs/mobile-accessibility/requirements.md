@@ -37,6 +37,10 @@ Out of scope: fonts and fog (GT-10), deployment (GT-11), the real-phone test and
 7. THE Task_Screen SHALL place the Storage_Notice in the page flow, not as an overlay, directly below the page heading and above the Graveyard_Scene, inside a polite live region, with no dismiss control, with text contrast of at least 4.5:1 against the notice background and, at 360 px viewport width, no horizontal scrolling and no clipped text (D3, D4).
 8. WHILE none of the cases in criteria 1 to 4 holds, THE Task_Screen SHALL show no Storage_Notice text.
 
+9. WHILE saving is paused in demo time and none of the cases in criteria 1 to 4 holds, THE Storage_Notice SHALL show `Demo time: changes aren't saved. Back to real time or a reload returns to your saved tasks.` This case has the lowest priority, after criterion 1 (D2).
+
+> Change 2026-11-23 (developer): criterion 1.9 is new. Criterion 1.5 holds only while no save failure is held; in demo time the notice of 1.9 is shown instead. Criterion 1.6 keeps its order and 1.9 comes last. Criterion 1.8 reads as: none of the cases in criteria 1 to 4 and 9 holds.
+
 ### Requirement 2: Overdue announcements
 
 **User Story:** As a student using a screen reader, I want to hear when a task turns overdue, so that I notice a new ghost without seeing it.

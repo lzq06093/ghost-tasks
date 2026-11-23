@@ -522,6 +522,8 @@ const RECOVERED_NO_BACKUP_NOTICE =
   "We couldn't read your saved tasks, so nothing will be saved in this session to keep them safe."
 const SAVE_FAILED_NOTICE = "We couldn't save your latest change. We'll try again with your next one."
 
+const DEMO_NOT_SAVED =
+  "Demo time: changes aren't saved. Back to real time or a reload returns to your saved tasks."
 function recoveredNotice(backupKey: string): string {
   return `We couldn't read your saved tasks, so we kept a copy under "${backupKey}" and started a fresh list.`
 }
@@ -724,7 +726,7 @@ describe('Storage_Notice (GT-09 1.1 to 1.8, 4.2)', () => {
     expect(region.textContent).toBe(SAVE_FAILED_NOTICE)
   })
 
-  it('demo pause: "+1 hour" then an add saves nothing and shows no notice (1.5), DEMO-ONLY (GT-06 D1)', () => {
+  it('demo pause: "+1 hour" then an add saves nothing and shows no save-failure notice (1.5, 1.9), DEMO-ONLY (GT-06 D1)', () => {
     window.history.replaceState(null, '', '/?debug=1')
     const storage = memoryStorage()
     const root = renderWithDemoControl(storage)
@@ -736,9 +738,20 @@ describe('Storage_Notice (GT-09 1.1 to 1.8, 4.2)', () => {
     // Saving is paused in demo time, so the add was not written.
     expect(openCards(root).map(cardTitle)).toStrictEqual(['Lab report'])
     expect(storage.setItemCalls).toBe(savesBefore)
+    // Only the demo-time text shows, never the save-failure text.
     const region = storageNotice(root)
-    expect(region.textContent).toBe('')
-    expect(region.querySelector('p')).toBeNull()
+    expect(region.textContent).toBe(DEMO_NOT_SAVED)
+    expect(region.textContent).not.toContain(SAVE_FAILED_NOTICE)
+    expect(region.querySelectorAll('p')).toHaveLength(1)
+  })
+  it('demo time shows the not-saved text and Back to real time clears it (1.9), DEMO-ONLY (GT-06 D1)', () => {
+    window.history.replaceState(null, '', '/?debug=1')
+    const root = renderWithDemoControl()
+    expect(storageNotice(root).textContent).toBe('')
+    click(buttonNamed(root, '+1 hour'))
+    expect(storageNotice(root).textContent).toBe(DEMO_NOT_SAVED)
+    click(buttonNamed(root, 'Back to real time'))
+    expect(storageNotice(root).textContent).toBe('')
   })
 
   it.each([
