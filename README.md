@@ -10,8 +10,8 @@ Built for the Kiroween 2026 hackathon.
 
 1. Open the live app and press the round **+** button. Add a task due in a couple of hours. Fog gathers over the graveyard, because a task is now due within a day.
 2. Add `?debug=1` to the URL (or press Alt+Shift+T) and press **+1 day**. The task is now overdue and turns into a ghost.
-3. Close the panel and complete the task in the list. The ghost dissolves and the Soul Energy bar changes.
-4. Open the panel again and press **Back to real time**. The app returns to your saved tasks.
+3. Complete the task in the list. The ghost dissolves and Soul Energy goes up by 4, the reward for a late completion.
+4. Press **Back to real time** in the panel. The app returns to your saved tasks, so the task is open again: changes made in demo time aren't saved.
 
 ## How it works
 
@@ -27,7 +27,7 @@ Built for the Kiroween 2026 hackathon.
 - **Streak.** A good day is a day with at least one task completed on time and no new ghost. The streak counts good days in a row. Every third day of a streak gives a +5 bonus.
 - **Scene brightness.** The graveyard gets brighter as Soul Energy rises and dimmer as it falls.
 - **Fog.** The fog level is the number of open tasks due within the next 24 hours, capped at 3. The fog gets thicker at each level.
-- **Fog hint.** The first time fog appears, the line "Fog gathers when a task is due within a day." condenses out of it. It disperses after about 8 seconds or when tapped, and never shows again.
+- **Fog hint.** The first time fog appears for a new user, the line "Fog gathers when a task is due within a day." condenses out of it. It disperses after about 8 seconds or when tapped, and never shows again. It shows only while no ghost is on screen, and only before the first ghost or late completion.
 
 There is also a small easter egg in the graveyard. It never changes your data.
 
@@ -88,7 +88,7 @@ Ghost Tasks has a hidden control that moves the app clock forward, so a demo can
 - **Open it:** add `?debug=1` to the URL, or press Alt+Shift+T anywhere in the app. Press Alt+Shift+T again, press Escape or press **Close** to hide it.
 - **+1 hour, +1 day, +3 days:** each button moves the app clock forward by that amount. The steps add up, and the panel shows the current app time.
 - **Back to real time:** returns the app clock to real time and reloads the last saved tasks, so changes made during demo time are dropped.
-- **Replay fog hint:** clears the "seen" flag, so the one-time fog hint shows again the next time fog appears.
+- **Replay fog hint:** clears the "seen" flag, so the hint can show again. The same conditions apply: fog, no ghost on screen, and no ghost or late completion so far. If a ghost appeared in demo time, press **Back to real time** and the hint shows there.
 - **Close:** hides the panel. Demo time stays on.
 - **Demo time badge:** while the app clock is ahead of real time, a "Demo time" badge shows next to the "Ghost Tasks" heading, also when the panel is closed.
 - **Not saved:** while demo time is on, a line below the heading says changes aren't saved. **Back to real time** or a page reload returns to the saved tasks.
@@ -110,8 +110,8 @@ Ghost Tasks has a hidden control that moves the app clock forward, so a demo can
 | Spec change notes | Later small changes went in as dated change notes in the existing specs, not as new specs: the fog hint redesign and the demo-time notice. | [visual-polish](.kiro/specs/visual-polish/requirements.md), [mobile-accessibility](.kiro/specs/mobile-accessibility/requirements.md) |
 | Roadmap-driven work | For GT-05 to GT-07 the developer let Kiro work from the roadmap on its own. Kiro opened each spec itself, kept one commit per task and never pushed. The developer approved each document. When a change would have broken an approved rule (GT-06, decision D1), Kiro stopped and asked. | [roadmap.md](.kiro/steering/roadmap.md), [task-list requirements](.kiro/specs/task-list/requirements.md) |
 | Steering | Five files, listed below. `roadmap.md` was added later, together with the explicit import rules in `structure.md`. | [.kiro/steering/](.kiro/steering/) |
-| Agent hook | After the agent saves a file in `src/domain/` or `src/storage/`, the hook runs the tests of both core layers. | [core-tests-on-save.json](.kiro/hooks/core-tests-on-save.json) |
-| Property-based testing | fast-check, in 21 of the 60 test files. Examples are listed below. | [src/domain/](src/domain/) |
+| Agent hook | After the agent saves a TypeScript file in `src/domain/` or `src/storage/`, the hook runs the tests of both core layers. | [core-tests-on-save.json](.kiro/hooks/core-tests-on-save.json) |
+| Property-based testing | fast-check, in 22 of the 60 test files: 21 property test files plus the first example property from GT-01. Examples are listed below. | [src/domain/](src/domain/) |
 | Command policy | Kiro ran under an allow / ask / deny command policy. `git push`, `git config` and `npm install` were denied to the agent, so the human kept those steps. | Not in the repository |
 
 ### Specs
@@ -153,7 +153,7 @@ This project did not use MCP servers, custom agents, Powers, Kiro CLI or Kiro We
 
 ## AI assistance and outside help
 
-All code, tests, specs, steering files and the hook in this repository were written by Kiro (Kiro IDE and Kiro Crew). The developer also used Claude (Anthropic) outside this repository as a planning partner and reviewer. Claude wrote most of the task briefs that were pasted into Kiro and checked the results independently: tests on a clean copy, browser checks at 360 px and Lighthouse accessibility audits. From GT-05 to GT-07, Kiro worked from the roadmap instead, and the developer approved its specs directly. Claude did not write or change any file in this repository. The visual reference drafts for the ghosts and the graveyard scene were designed with Claude's help; they are not part of this repository, and .kiro/steering/ui-style.md and the visual-polish spec describe what was taken from them. The project started from the official Vite React + TypeScript template.
+All code, tests, specs, steering files and the hook in this repository were written by Kiro (Kiro IDE and Kiro Crew). The developer also used Claude (Anthropic) outside this repository as a planning partner and reviewer. Claude wrote most of the task briefs that were pasted into Kiro and checked the results independently: tests on a clean copy, browser checks at 360 px and Lighthouse accessibility audits. From GT-05 to GT-07, Kiro worked from the roadmap instead, and the developer approved its specs directly. Claude did not write or change any file in this repository. The visual reference drafts for the ghosts and the graveyard scene were designed with Claude's help; they are not part of this repository, and `.kiro/steering/ui-style.md` and the visual-polish spec describe what was taken from them. The project started from the official Vite React + TypeScript template.
 
 ## Stack
 
