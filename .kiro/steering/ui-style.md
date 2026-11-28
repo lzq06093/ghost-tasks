@@ -36,6 +36,15 @@ Top to bottom:
 - Shape: pill
 - Never white text on orange
 
+#### Primary and secondary (added 2026-11-28, developer)
+- Primary buttons use the pumpkin pill above: Add_Button, Task_Form Save, Delete_Dialog Delete
+- Secondary buttons use an outline pill: Task_Card Edit and Delete, Task_Form Cancel, Delete_Dialog Cancel
+- Outline pill: transparent background, 2 px lavender #C9B6FF border, body text #EDE7FF
+- Same shape, padding, font, 44 px minimum height and focus ring as the pumpkin pill
+- Hovered or pressed: background #43377F; pressing shrinks it to 0.95 like the pumpkin pill, not with reduced motion
+- Card Delete stays secondary, never blush: blush means overdue
+- Complete ring on the task card: mint #9FF0D0, because completing a task gives Soul Energy
+
 ## Fonts
 - Fredoka (500, 600, 700) for headings
 - Nunito (400, 600, 700) for body

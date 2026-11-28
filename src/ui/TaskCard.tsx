@@ -12,7 +12,7 @@ import type { JSX } from 'react'
 import { ghostKind, parseInstant } from '../domain/index.ts'
 import type { Task, TaskId } from '../domain/index.ts'
 import { CardGhost } from './CardGhost.tsx'
-import { CARD, CARD_HIGHLIGHTED, CHECK_CIRCLE, CHECK_MARK, PILL } from './classes.ts'
+import { CARD, CARD_HIGHLIGHTED, CHECK_CIRCLE, CHECK_MARK, SECONDARY_PILL } from './classes.ts'
 import { dueLabel, statusLine } from './format.ts'
 
 export interface TaskCardProps {
@@ -27,9 +27,10 @@ export interface TaskCardProps {
   readonly highlighted?: boolean
 }
 
-const RING = '#C9B6FF'
+/** Mint, the Soul Energy colour: completing a task gives energy (GT-10d). About 10.8:1 on the card. */
+const RING = '#9FF0D0'
 
-/** 26 px ring with a 2 px lavender stroke and a check mark that brightens on hover and focus. */
+/** 26 px ring with a 2 px mint stroke and a check mark that brightens on hover and focus. */
 function CheckRing(): JSX.Element {
   return (
     <svg viewBox="0 0 26 26" width={26} height={26} aria-hidden="true" focusable="false" className="block">
@@ -90,7 +91,7 @@ export function TaskCard({
         {isOpen && (
           <button
             type="button"
-            className={PILL}
+            className={SECONDARY_PILL}
             aria-label={`Edit ${task.title}`}
             onClick={(event) => onEdit(task.id, event.currentTarget)}
           >
@@ -99,7 +100,7 @@ export function TaskCard({
         )}
         <button
           type="button"
-          className={PILL}
+          className={SECONDARY_PILL}
           aria-label={`Delete ${task.title}`}
           onClick={(event) => onDelete(task.id, event.currentTarget)}
         >

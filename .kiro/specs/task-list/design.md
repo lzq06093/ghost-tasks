@@ -243,6 +243,7 @@ PBT applies to the pure helpers (Properties 1 to 6), with fast-check, `NUM_RUNS`
 - D17: curly quotes in the delete text are `\u201C` and `\u201D` escapes, so source files stay ASCII.
 - D18: `statusLine` takes App_Now as a Local_Instant instead of `nowMs`, because `taskStatus` takes an instant and the roadmap forbids "Z" instants for `now`.
 - D19: every button, Cancel included, uses the one pumpkin pill style, because ui-style.md defines only that style.
+  - **Change 2026-11-28 (developer).** GT-10d adds a secondary outline pill (`SECONDARY_PILL`: transparent, 2 px #C9B6FF border, #EDE7FF text, #43377F on hover and press) to ui-style.md. The Task_Card's Edit and Delete, the Task_Form's Cancel and the Delete_Dialog's Cancel use it; the Add_Button, Save and the dialog's Delete keep the pumpkin pill.
 - D20: the dialog polyfill lives in `src/ui/test-dom.ts`, installs only when `showModal` is missing, and is imported only by tests (checked by the scan test).
 - D21: `checkNew` validates `{ ...input, id: '' }`, because `validateTaskInput` ignores the id and the provider makes it.
 - D22: inputs get a lavender #C9B6FF border, because the #43377F divider is 1.42:1 and form fields need 3:1 against the dialog.
@@ -251,6 +252,7 @@ PBT applies to the pure helpers (Properties 1 to 6), with fast-check, `NUM_RUNS`
 
 - D18 departs from the brief's "takes nowMs". The done text is "Done on time", as Requirement 3.4 fixes, not the brief's "Done".
 - D19: judges see pumpkin Cancel buttons; a lavender outline style would need approval as a ui-style addition.
+  - **Change 2026-11-28 (developer).** Approved and shipped in GT-10d; see D19 above.
 - D15: dates follow `en-US` order even for users in other locales, because all UI text is English.
 - Escape in a dialog also closes the demo panel (Error Handling); harmless, but visible in a demo.
 - The headless Edge check with a task needs either seeded storage in a temporary profile or a demo step; the tasks document will pick one.

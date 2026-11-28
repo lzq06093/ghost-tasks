@@ -6,20 +6,40 @@ export const FOCUS_RING =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9B6FF]'
 
 /**
- * Hover and press feedback of every Pumpkin_Button (GT-10 Requirement 3, D6,
- * D24): #FF9C4B while hovered or pressed, and a 100 ms shrink to 0.95 while
- * pressed unless the browser asks for less motion.
+ * 100 ms shrink to 0.95 while pressed, unless the browser asks for less
+ * motion (GT-10 Requirement 3, D24). Shared by PRESS and SECONDARY_PILL.
  */
-export const PRESS =
-  'hover:bg-[#FF9C4B] active:bg-[#FF9C4B] ' +
+const PRESS_SHRINK =
   'motion-safe:transition-[scale] motion-safe:duration-100 motion-safe:ease-out motion-safe:active:scale-95'
 
-/** The one pumpkin pill button style, Cancel included (D19). */
+/**
+ * Hover and press feedback of every Pumpkin_Button (GT-10 Requirement 3, D6,
+ * D24): #FF9C4B while hovered or pressed, plus PRESS_SHRINK.
+ */
+export const PRESS = 'hover:bg-[#FF9C4B] active:bg-[#FF9C4B] ' + PRESS_SHRINK
+
+/**
+ * Pumpkin pill of the primary buttons: the Task_Form's Save and the
+ * Delete_Dialog's Delete (D19, changed 2026-11-28 in GT-10d).
+ */
 export const PILL =
   'rounded-full bg-[#FF8A2B] px-4 min-h-11 text-sm font-semibold text-[#3A2028] ' +
   FOCUS_RING +
   ' ' +
   PRESS
+
+/**
+ * Outline pill of the secondary buttons (GT-10d, ui-style "Buttons"): the
+ * Task_Card's Edit and Delete, the Task_Form's Cancel and the
+ * Delete_Dialog's Cancel. Same shape, padding, font and 44 px height as PILL,
+ * a 2 px lavender border (about 7.9:1 on the card) and body text; #43377F
+ * while hovered or pressed (about 8.3:1 with the text), plus PRESS_SHRINK.
+ */
+export const SECONDARY_PILL =
+  'rounded-full border-2 border-[#C9B6FF] bg-transparent px-4 min-h-11 text-sm font-semibold text-[#EDE7FF] ' +
+  FOCUS_RING +
+  ' hover:bg-[#43377F] active:bg-[#43377F] ' +
+  PRESS_SHRINK
 
 /** Card box without its shadow; the shadow is the only part the highlight changes. */
 const CARD_SHELL =

@@ -7,7 +7,7 @@ import type { FormEvent, JSX, RefObject } from 'react'
 import { taskStatus } from '../domain/index.ts'
 import type { Task } from '../domain/index.ts'
 import { nextFullHourInput, useAppState } from '../state/index.ts'
-import { FOCUS_RING, INPUT, PILL } from './classes.ts'
+import { FOCUS_RING, INPUT, PILL, SECONDARY_PILL } from './classes.ts'
 import { checkEdit, checkNew, valuesOf } from './form-logic.ts'
 import type { FormValues } from './form-logic.ts'
 import { fieldMessages, HAUNTED_DUE_NOTE, SAVE_FAILED_MESSAGE } from './messages.ts'
@@ -213,7 +213,7 @@ export function TaskForm({ mode, onClose }: TaskFormProps): JSX.Element {
         </p>
 
         <div className="flex flex-wrap justify-end gap-2">
-          <button type="button" className={PILL} onClick={close}>
+          <button type="button" className={SECONDARY_PILL} onClick={close}>
             Cancel
           </button>
           <button type="submit" className={PILL}>

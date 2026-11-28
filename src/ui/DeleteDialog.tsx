@@ -5,7 +5,7 @@ import { useId, useRef } from 'react'
 import type { JSX } from 'react'
 import type { Task } from '../domain/index.ts'
 import { useAppState } from '../state/index.ts'
-import { PILL } from './classes.ts'
+import { PILL, SECONDARY_PILL } from './classes.ts'
 import { Modal } from './Modal.tsx'
 
 export interface DeleteDialogProps {
@@ -37,7 +37,7 @@ export function DeleteDialog({ task, onDeleted, onClose }: DeleteDialogProps): J
         <button
           ref={cancelRef}
           type="button"
-          className={PILL}
+          className={SECONDARY_PILL}
           onClick={() => dialogRef.current?.close()}
         >
           Cancel

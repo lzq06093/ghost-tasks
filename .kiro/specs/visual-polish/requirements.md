@@ -18,6 +18,7 @@ Out of scope: deployment (GT-11), the README beyond the font record (GT-12), and
 - **Demo_Panel**: the open panel of the Demo_Time_Control, fixed at the top right, with the buttons "+1 hour", "+1 day", "+3 days", "Back to real time" and "Close".
 - **Sample_Points**: for one button, three points at half the button's height: at one quarter, one half and three quarters of its width.
 - **Pumpkin_Button**: every button with the pumpkin #FF8A2B background: the Add_Button, the buttons with the shared `PILL` style (Task_Card Edit and Delete, Task_Form Cancel and Save, Delete_Dialog Cancel and Delete) and the Demo_Panel buttons.
+  - **Change 2026-11-28 (developer).** GT-10d moves the Task_Card's Edit and Delete, the Task_Form's Cancel and the Delete_Dialog's Cancel to the secondary outline pill. The Pumpkin_Buttons are now the Add_Button, the Task_Form's Save, the Delete_Dialog's Delete and the Demo_Panel buttons.
 - **Font_Packages**: the npm packages `@fontsource-variable/fredoka` and `@fontsource-variable/nunito` at version 5.3.0 (see "Dependency request").
 - **Heading_Font**: Fredoka from `@fontsource-variable/fredoka`.
 - **Body_Font**: Nunito from `@fontsource-variable/nunito`.
@@ -83,6 +84,8 @@ Out of scope: deployment (GT-11), the README beyond the font record (GT-12), and
 4. WHILE Reduced_Motion is off, WHEN a pressed Pumpkin_Button is released, THE Pumpkin_Button SHALL return to its full size within 100 ms.
 5. WHILE Reduced_Motion is on, WHEN a Pumpkin_Button is pressed, THE Pumpkin_Button SHALL keep the computed `transform`, `scale` and `translate` values that the Pumpkin_Button has when not pressed.
 6. WHEN a Task_Form or a Delete_Dialog opens, THE Task_Form or Delete_Dialog and its backdrop SHALL fade in from opacity 0 to full opacity over 200 ms, animating only opacity, in every motion mode (D7).
+
+**Change 2026-11-28 (developer).** Criteria 1 to 5 also apply to the secondary outline pills (Task_Card Edit and Delete, Task_Form Cancel, Delete_Dialog Cancel), except that their hover and pressed background is #43377F with their text in #EDE7FF, in place of #FF9C4B and #3A2028. The shrink of criteria 3 to 5 is the same.
 
 ### Requirement 4: Page identity
 
